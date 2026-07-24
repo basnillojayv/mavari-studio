@@ -1,14 +1,18 @@
+"use client";
+
 import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
-import { Slot } from "@/components/ui/slot";
 
 /**
- * Button — quiet, architectural, square (blueprint 11 §4.1, developer-handoff
- * §4). Geist medium, 0.02em tracking, olive focus ring inherited from the base
- * layer, and a 44px minimum height on coarse pointers. Use `asChild` to render
- * a real link for navigation rather than an onClick handler.
+ * Button - quiet, architectural, square (blueprint 11 sec 4.1,
+ * developer-handoff sec 4). Geist medium, 0.02em tracking, olive focus ring
+ * inherited from the base layer, and a 44px minimum height on coarse pointers.
+ * Use `asChild` to render a real link for navigation rather than an onClick
+ * handler; Radix Slot merges className, refs, events, and a11y attributes onto
+ * the child.
  */
 const buttonVariants = cva(
   "inline-flex select-none items-center justify-center gap-2.5 rounded-none font-interface text-base font-medium leading-none tracking-[0.02em] transition-colors duration-[var(--duration-fast)] ease-standard disabled:pointer-events-none disabled:opacity-40 [@media(pointer:coarse)]:min-h-11",
