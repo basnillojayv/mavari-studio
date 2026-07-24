@@ -27,7 +27,7 @@ export default async function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <HomeHero />
         <Manifesto />
         <SelectedWork projects={projects} />

@@ -29,7 +29,7 @@ export default function ContactPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="pt-[clamp(150px,16vw,220px)] pb-[clamp(60px,7vw,110px)]">
           <Container>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-start gap-[clamp(40px,6vw,90px)]">

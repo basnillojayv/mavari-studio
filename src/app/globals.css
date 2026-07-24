@@ -302,6 +302,24 @@
     }
   }
 
+  /* Skip link (blueprint 20 sec 4 / 26): hidden until focused. */
+  .skip-link {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    transform: translateY(-120%);
+    background-color: var(--color-surface-inverse);
+    padding: 12px 20px;
+    font-family: var(--font-interface);
+    font-size: 13px;
+    color: var(--color-text-on-dark);
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
   /* Scroll reveal (site.css .reveal). No-JS safe: the hidden state is applied
      only after JS adds .is-armed, so content stays visible without JavaScript
      and for reduced motion (blueprint 13 sec 8). */

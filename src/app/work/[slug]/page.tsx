@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="pt-[clamp(150px,16vw,220px)] pb-[clamp(40px,5vw,70px)]">
           <Container>
             <Breadcrumb items={[{ label: "Work", href: "/work" }, { label: project.title }]} />

@@ -43,7 +43,7 @@ export default function SpecimenPage() {
   const buttonSizes = ["sm", "md", "lg"] as const;
 
   return (
-    <main>
+    <main id="main-content">
       <Section spacing="medium" tone="page">
         <Container>
           <Eyebrow number="00" rule>

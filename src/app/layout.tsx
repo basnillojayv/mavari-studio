@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
+import { Analytics } from "@/components/site/analytics";
+import { publicEnvironment } from "@/lib/env";
 import "./globals.css";
 
 // Agatha display face. The source OTF (Fontself Maker output) is rejected by
@@ -27,12 +29,24 @@ const geist = localFont({
   display: "swap",
 });
 
+const description =
+  "A boutique husband-and-wife creative studio building brand identity, websites, creative marketing and automation for the long term.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(publicEnvironment.NEXT_PUBLIC_SITE_URL),
   title: {
     default: "MAVARI Creative Studio",
     template: "%s — MAVARI Creative Studio",
   },
-  description: "A creative studio for the long term.",
+  description,
+  openGraph: {
+    type: "website",
+    siteName: "MAVARI Creative Studio",
+    title: "MAVARI Creative Studio",
+    description,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -42,7 +56,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${agata.variable} ${geist.variable}`}>{children}</body>
+      <body className={`${agata.variable} ${geist.variable}`}>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

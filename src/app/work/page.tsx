@@ -21,7 +21,7 @@ export default async function WorkPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <PageHero
           eyebrow="Selected Work"
           titleClassName="text-[clamp(3rem,7vw,6.4rem)]"

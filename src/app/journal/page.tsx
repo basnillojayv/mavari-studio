@@ -24,7 +24,7 @@ export default async function JournalPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <PageHero
           eyebrow="Journal"
           title={

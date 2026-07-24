@@ -14,7 +14,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="flex min-h-[70svh] items-center pt-[clamp(150px,16vw,220px)] pb-[clamp(60px,7vw,110px)]">
           <Container>
             <Eyebrow tone="olive" rule>

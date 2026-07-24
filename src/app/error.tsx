@@ -17,7 +17,7 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <main>
+    <main id="main-content">
       <section className="flex min-h-[80svh] items-center pt-[clamp(120px,14vw,180px)] pb-[clamp(60px,7vw,110px)]">
         <Container>
           <Eyebrow tone="olive" rule>

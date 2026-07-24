@@ -37,7 +37,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <article>
           <section className="pt-[clamp(150px,16vw,220px)] pb-[clamp(30px,4vw,50px)]">
             <Container size="reading">

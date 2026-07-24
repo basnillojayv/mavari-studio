@@ -27,7 +27,7 @@ export default async function StudioPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <PageHero
           eyebrow="The Studio"
           title={

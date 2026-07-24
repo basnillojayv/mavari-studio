@@ -55,7 +55,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="pt-[clamp(150px,16vw,220px)] pb-[clamp(70px,8vw,120px)]">
           <Container size="reading">
             <Eyebrow tone="olive" rule>
