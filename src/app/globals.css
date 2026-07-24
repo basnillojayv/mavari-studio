@@ -124,19 +124,21 @@
   --breakpoint-2xl: 1440px;
 }
 
-/* Font families reference next/font variables set on <body>; `inline` keeps the
-   utility value dynamic so it resolves at the element, not at :root. */
+/* Map the font-family utilities to the brand stacks. `inline` keeps the value
+   dynamic so it resolves at the element (where next/font's vars cascade from
+   <body>), not at :root. The theme token and its backing var use distinct names
+   to avoid a self-referential declaration. */
 @theme inline {
-  --font-display: var(--font-display);
-  --font-interface: var(--font-interface);
-  --font-sans: var(--font-interface);
+  --font-display: var(--font-display-stack);
+  --font-interface: var(--font-body-stack);
+  --font-sans: var(--font-body-stack);
 }
 
 :root {
   /* Brand font stacks (blueprint 10 §5.1). --font-agata / --font-geist are
      injected by next/font/local in the root layout. */
-  --font-display: var(--font-agata), "Times New Roman", serif;
-  --font-interface: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-display-stack: var(--font-agata), "Times New Roman", serif;
+  --font-body-stack: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
 
   /* Spacing — 8px base grid with 4px half-step (blueprint 10 §6). Consumed via
      var() in layout/section formulas; kept off Tailwind's numeric scale. */
@@ -191,7 +193,7 @@
   body {
     background-color: var(--color-surface-page);
     color: var(--color-text-body);
-    font-family: var(--font-interface);
+    font-family: var(--font-body-stack);
     font-size: var(--text-md);
     font-weight: 400;
     line-height: var(--leading-normal);
@@ -207,7 +209,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-display);
+    font-family: var(--font-display-stack);
     font-weight: 400;
     line-height: var(--leading-snug);
     letter-spacing: var(--tracking-display);
