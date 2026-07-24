@@ -1,1 +1,247 @@
 @import "tailwindcss";
+
+/* =============================================================================
+   MAVARI Creative Studio — Design tokens
+   Source of truth: Claude Design export (`MAVARI Design System.zip`) as codified
+   by blueprints/design-system/10_DESIGN_TOKENS.md.
+
+   Layers:
+   1. @theme  — Tailwind v4 theme tokens (emit :root vars + generate utilities).
+   2. @theme inline (fonts) — reference next/font variables applied on <body>.
+   3. :root   — non-Tailwind design vars consumed via var() (spacing grid, layout,
+                durations, composition type). Blueprint 10 §13 permits arbitrary
+                values only when they encode an exported formula recorded here.
+   Reconciled export conflicts (blueprint 10 decisions 002): container is 1320px
+   and the page gutter is clamp(20px, 5vw, 56px).
+   ============================================================================= */
+
+@theme {
+  /* ---- Approved brand palette (blueprint 10 §4.1 — brand constants) ---- */
+  --color-navy: #28384e;
+  --color-slate: #44506a;
+  --color-linen: #f7f4ee;
+  --color-stone: #d9d0c4;
+  --color-sand: #d3b99d;
+  --color-olive: #66735f;
+
+  /* ---- Navy scale (blueprint 10 §4.2) ---- */
+  --color-navy-900: #1b2733;
+  --color-navy-800: #22303f;
+  --color-navy-700: #28384e;
+  --color-navy-600: #33435c;
+  --color-navy-500: #44506a;
+
+  /* ---- Warm neutral scale ---- */
+  --color-paper: #fdfcfa;
+  --color-white: #ffffff;
+  --color-linen-100: #f7f4ee;
+  --color-linen-200: #f0ebe2;
+  --color-stone-300: #e4dcd1;
+  --color-stone-400: #d9d0c4;
+  --color-stone-500: #c4b8a8;
+
+  /* ---- Sand & olive tints ---- */
+  --color-sand-300: #e3d2be;
+  --color-sand-400: #d3b99d;
+  --color-sand-500: #bfa083;
+  --color-olive-400: #66735f;
+  --color-olive-300: #828e7c;
+  --color-olive-200: #a7afa1;
+
+  /* ---- Semantic text (blueprint 10 §4.3) ---- */
+  --color-text-strong: #1b2733;
+  --color-text-body: #28384e;
+  --color-text-muted: #5c6577;
+  --color-text-faint: #8a8578;
+  --color-text-on-dark: #f7f4ee;
+  --color-text-on-dark-muted: #aeb4bf;
+
+  /* ---- Semantic surfaces ---- */
+  --color-surface-page: #f7f4ee;
+  --color-surface-paper: #fdfcfa;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #f0ebe2;
+  --color-surface-inverse: #28384e;
+  --color-surface-inverse-deep: #1b2733;
+  --color-surface-sand: #f1e7da;
+
+  /* ---- Borders / lines ---- */
+  --color-line-hairline: #e4dcd1;
+  --color-line-soft: #d9d0c4;
+  --color-line-strong: #c4b8a8;
+  --color-line-on-dark: rgb(247 244 238 / 16%);
+
+  /* ---- Accent semantic ---- */
+  --color-accent: #66735f;
+  --color-accent-warm: #d3b99d;
+  --color-focus-ring: rgb(102 115 95 / 45%);
+
+  /* ---- Type scale (blueprint 10 §5.2 — foundational scale) ---- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-display-sm: 2rem;
+  --text-display-md: 2.5rem;
+  --text-display-lg: 3.25rem;
+  --text-display-xl: clamp(3rem, 6vw, 5rem);
+  --text-display-2xl: clamp(4rem, 9vw, 7.5rem);
+
+  /* ---- Line height (blueprint 10 §5.3) ---- */
+  --leading-tight: 1.04;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* ---- Tracking ---- */
+  --tracking-display: -0.02em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-eyebrow: 0.22em;
+
+  /* ---- Radius (blueprint 10 §8 — production surfaces are square) ---- */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ---- Shadow (exceptional; structure comes from whitespace + hairlines) ---- */
+  --shadow-xs: 0 1px 2px rgb(40 56 78 / 5%);
+  --shadow-sm: 0 1px 3px rgb(40 56 78 / 6%), 0 1px 2px rgb(40 56 78 / 4%);
+  --shadow-md: 0 6px 20px -6px rgb(40 56 78 / 12%);
+  --shadow-lg: 0 24px 48px -12px rgb(40 56 78 / 16%);
+
+  /* ---- Motion easing (blueprint 10 §9) ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Breakpoints (blueprint 12 §5 — 2xl differs from Tailwind default) ---- */
+  --breakpoint-2xl: 1440px;
+}
+
+/* Font families reference next/font variables set on <body>; `inline` keeps the
+   utility value dynamic so it resolves at the element, not at :root. */
+@theme inline {
+  --font-display: var(--font-display);
+  --font-interface: var(--font-interface);
+  --font-sans: var(--font-interface);
+}
+
+:root {
+  /* Brand font stacks (blueprint 10 §5.1). --font-agata / --font-geist are
+     injected by next/font/local in the root layout. */
+  --font-display: var(--font-agata), "Times New Roman", serif;
+  --font-interface: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing — 8px base grid with 4px half-step (blueprint 10 §6). Consumed via
+     var() in layout/section formulas; kept off Tailwind's numeric scale. */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+  --space-12: 200px;
+
+  /* Layout containers (blueprint 10 §7 — 1320px wins the export conflict) */
+  --layout-container: 1320px;
+  --layout-editorial: 1180px;
+  --layout-reading: 760px;
+  --layout-gutter: clamp(20px, 5vw, 56px);
+
+  /* Interaction durations (blueprint 10 §9) */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 520ms;
+
+  /* Composition type — page-specific fluid display formulas (blueprint 10 §5.2).
+     Reserved for section work; not foundational utilities. */
+  --type-hero-home: clamp(3.2rem, 8.4vw, 8.6rem);
+  --type-hero-page: clamp(2.8rem, 6.4vw, 6rem);
+  --type-hero-work: clamp(3rem, 7vw, 6.4rem);
+  --type-section-display: clamp(2.2rem, 4vw, 3.6rem);
+  --type-lead-fluid: clamp(1rem, 1.4vw, 1.1875rem);
+}
+
+@layer base {
+  /* Tailwind v4 defaults borders to currentColor; hairline is the brand's
+     primary structural separator (blueprint 10 §11). */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line-hairline);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface-page);
+    color: var(--color-text-body);
+    font-family: var(--font-interface);
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Agata for every heading; Geist stays for body/UI (blueprint 10 §11). */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-text-strong);
+  }
+
+  ::selection {
+    background-color: var(--color-olive-200);
+    color: var(--color-navy-900);
+  }
+
+  /* Visible olive focus ring on every interactive element (blueprint 10 §11,
+     developer-handoff §4). Components may refine but must not remove it. */
+  :focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+  }
+}
+
+@layer utilities {
+  /* Expands an interactive control's hit area to at least 44×44px without
+     changing its visual size (blueprint 11 §9 — MUST for touch targets). */
+  .touch-target {
+    position: relative;
+  }
+
+  .touch-target::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
