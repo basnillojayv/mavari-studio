@@ -27,5 +27,9 @@ export default defineConfig({
     // Hide singletons from the global "create new" menu; they are edited in place.
     newDocumentOptions: (previous) =>
       previous.filter((item) => !singletonTypes.has(item.templateId)),
+    actions: (previous, context) =>
+      singletonTypes.has(context.schemaType)
+        ? previous.filter((action) => action.action !== "delete" && action.action !== "duplicate")
+        : previous,
   },
 });

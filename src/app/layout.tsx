@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Fraunces } from "next/font/google";
 import localFont from "next/font/local";
 
 import { Analytics } from "@/components/site/analytics";
@@ -7,19 +6,15 @@ import { ScrollProgress } from "@/components/site/scroll-progress";
 import { publicEnvironment } from "@/lib/env";
 import "./globals.css";
 
-// Display face: TEMPORARY stand-in. The licensed Agatha web font is not
-// rendering reliably across browsers, so headings use Fraunces - a warm,
-// old-style editorial serif (self-hosted by next/font, so no external request
-// and no OTS-sanitizer risk) - as a close-in-spirit substitute until the
-// Agatha web licence and file are sorted. Kept on the --font-agata variable so
-// every token and class is unchanged; its true italic also gives the hero's
-// one italic display line a real cut instead of a synthesised slant. Optical
-// sizing is left to the browser (font-optical-sizing: auto) so large headings
-// pick up the display cut automatically. See KNOWN_ISSUES.md sec 2.
-const agata = Fraunces({
-  subsets: ["latin"],
+// Approved display face. The source's Fontself OTF is rejected by browser font
+// sanitizers, so this WOFF2 is built from its native TrueType outlines with a
+// correct TrueType sfnt signature (scripts/build-agatha-font.py). The supplied
+// file is for local review only until MAVARI obtains a commercial web licence.
+const agata = localFont({
+  src: "./fonts/agata.woff2",
   variable: "--font-agata",
-  style: ["normal", "italic"],
+  weight: "400",
+  style: "normal",
   display: "swap",
 });
 
@@ -62,8 +57,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${agata.variable} ${geist.variable}`}>
+    <html lang="en" className={`${agata.variable} ${geist.variable}`}>
+      <body>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

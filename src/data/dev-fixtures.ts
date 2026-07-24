@@ -130,6 +130,7 @@ export interface JournalPostFixture {
   year: string;
   excerpt: string;
   featured: boolean;
+  imageSrc?: string;
   imageAlt: string;
 }
 
@@ -219,6 +220,57 @@ export const journalPosts: JournalPostFixture[] = [
     imageAlt: "",
   },
 ];
+
+/* ------------------------------------------- page copy (APPROVED) --------- */
+
+export interface PageContent {
+  eyebrow: string;
+  heroLines: string[];
+  lead?: string;
+  responsePromise?: string;
+  availability?: string;
+}
+
+export type PageContentKey =
+  "homePage" | "workIndexPage" | "studioPage" | "servicesPage" | "journalIndexPage" | "contactPage";
+
+/**
+ * Approved route copy used until the matching Sanity singleton is populated.
+ * The CMS changes words and selected references; the exported composition stays
+ * fixed in code.
+ */
+export const pageContent: Record<PageContentKey, PageContent> = {
+  homePage: {
+    eyebrow: "Creative Studio",
+    heroLines: ["A creative studio", "for the long term."],
+    lead: "We help growing businesses build, market, and manage their digital presence — thoughtfully, and for years. Not a vendor. A partner.",
+  },
+  workIndexPage: {
+    eyebrow: "Selected Work",
+    heroLines: ["Work made", "to last."],
+    lead: "A small, considered portfolio. We take on a handful of clients each year and stay with them — so the work compounds.",
+  },
+  studioPage: {
+    eyebrow: "The Studio",
+    heroLines: ["A small studio,", "quietly ambitious."],
+  },
+  servicesPage: {
+    eyebrow: "Services",
+    heroLines: ["What we do,", "and how we help."],
+    lead: "Every discipline your brand needs, held by one team. We can lead a single piece of work — or become the creative partner behind everything you make.",
+  },
+  journalIndexPage: {
+    eyebrow: "Journal",
+    heroLines: ["Notes on craft", "and the long game."],
+  },
+  contactPage: {
+    eyebrow: "Contact",
+    heroLines: ["Let’s start", "a conversation."],
+    lead: "We take on a handful of new partners each year. Tell us what you’re building — we reply to every enquiry within two working days.",
+    responsePromise: "Within two working days",
+    availability: "A handful of new partners each year",
+  },
+};
 
 /* --------------------------------------------------- services (APPROVED) --- */
 

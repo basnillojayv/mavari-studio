@@ -17,6 +17,7 @@ const PROJECT_CARD = `
   summary,
   "aspect": select(defined(aspect) => aspect, "wide"),
   featured,
+  "imageSrc": heroImage.asset->url,
   "imageAlt": heroImage.alt,
   leadCreative
 `;
@@ -57,6 +58,7 @@ const JOURNAL_CARD = `
   "year": string(dateTime(publishedAt).year),
   excerpt,
   featured,
+  "imageSrc": coverImage.asset->url,
   "imageAlt": coverImage.alt
 `;
 
@@ -87,7 +89,8 @@ export const servicesQuery = defineQuery(`
 
 export const foundersQuery = defineQuery(`
   *[_type == "person" && kind == "founder" && active == true] | order(order asc){
-    "id": _id, attributionKey, name, role, disciplines, bio, "portraitAlt": portrait.alt
+    "id": _id, attributionKey, name, role, disciplines, bio,
+    "portraitSrc": portrait.asset->url, "portraitAlt": portrait.alt
   }
 `);
 
@@ -99,3 +102,13 @@ export const globalSettingsQuery = defineQuery(`
 
 export const navigationQuery = defineQuery(`*[_type == "navigation"][0]`);
 export const footerQuery = defineQuery(`*[_type == "footer"][0]`);
+
+export const pageContentQuery = defineQuery(`
+  *[_id == $id][0]{
+    eyebrow,
+    heroLines,
+    lead,
+    responsePromise,
+    availability
+  }
+`);

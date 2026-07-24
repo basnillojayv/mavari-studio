@@ -19,6 +19,17 @@ export type PageHeroProps = {
   titleClassName?: string;
 };
 
+export function PageHeroLines({ lines }: { lines: string[] }) {
+  return lines.map((line, index) => (
+    <React.Fragment key={`${line}-${index}`}>
+      {index > 0 && <br />}
+      <span className={index === lines.length - 1 && lines.length > 1 ? "text-slate italic" : ""}>
+        {line}
+      </span>
+    </React.Fragment>
+  ));
+}
+
 export function PageHero({ eyebrow, eyebrowNumber, title, lead, titleClassName }: PageHeroProps) {
   return (
     <section className="pt-[clamp(150px,16vw,220px)] pb-[clamp(40px,5vw,70px)]">

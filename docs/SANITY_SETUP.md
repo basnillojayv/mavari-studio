@@ -1,8 +1,9 @@
 # Sanity + integrations setup
 
 The application runs from development fixtures (`src/data/content.ts` ->
-`src/data/dev-fixtures.ts`) until these external services are configured. No
-credentials are committed. Fill `.env.local` (copy from `.env.example`).
+`src/data/dev-fixtures.ts`) until a Sanity project ID is configured. Supplying
+the project ID activates the published CMS queries automatically. No credentials
+are committed. Fill `.env.local` (copy from `.env.example`).
 
 ## 1. Sanity (content)
 
@@ -28,9 +29,18 @@ npm run sanity            # http://localhost:3333
 npm run sanity:typegen
 ```
 
-Then set `USING_DEV_FIXTURES = false` in `src/data/content.ts` and replace each
-getter body with its query from `src/sanity/lib/queries.ts` (the schemas,
-structure, client, and queries are already implemented).
+The content getters, image projections, cache tags, page singletons, draft-mode
+routes, and revalidation handler are already wired.
+
+Configure a Sanity webhook for `POST /api/revalidate` with:
+
+- header `x-sanity-secret` matching `SANITY_REVALIDATE_SECRET`
+- a JSON projection containing `_type` and `slug`
+
+Draft preview enables through
+`/api/draft-mode/enable?secret=...&redirect=/target-route` and disables through
+`/api/draft-mode/disable`. Preview reads require `SANITY_API_READ_TOKEN`; public
+queries never receive that token.
 
 ## 2. Resend (enquiry email)
 

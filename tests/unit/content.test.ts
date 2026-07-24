@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   getFeaturedProjects,
   getJournalSlugs,
+  getPageContent,
   getProjectBySlug,
   getServices,
   getTestimonials,
@@ -36,5 +37,11 @@ describe("content access layer", () => {
 
   it("exposes journal slugs for static generation", async () => {
     expect((await getJournalSlugs()).length).toBeGreaterThan(0);
+  });
+
+  it("returns approved page copy while the Sanity singleton is not configured", async () => {
+    const home = await getPageContent("homePage");
+    expect(home.heroLines).toEqual(["A creative studio", "for the long term."]);
+    expect(home.lead).toContain("Not a vendor. A partner.");
   });
 });

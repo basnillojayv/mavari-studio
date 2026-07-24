@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
@@ -11,7 +12,9 @@ import { getJournalPostBySlug, getJournalSlugs } from "@/data/content";
 
 type ArticlePageProps = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+// Keep post-build Sanity publishing and draft preview routable. Missing or
+// future slugs still resolve through the shared getter and call notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const slugs = await getJournalSlugs();
@@ -58,7 +61,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </section>
           <section className="pb-[clamp(70px,8vw,120px)]">
             <Container size="reading">
-              <div className="mb-[clamp(40px,5vw,70px)] aspect-[16/10] w-full bg-stone-300" />
+              {post.imageSrc && (
+                <div className="relative mb-[clamp(40px,5vw,70px)] aspect-[16/10] w-full bg-stone-300">
+                  <Image
+                    src={post.imageSrc}
+                    alt={post.imageAlt}
+                    fill
+                    sizes="760px"
+                    priority
+                    className="object-cover"
+                  />
+                </div>
+              )}
               <p className="text-navy text-[clamp(1.125rem,1.6vw,1.375rem)] leading-[1.5]">
                 {post.excerpt}
               </p>

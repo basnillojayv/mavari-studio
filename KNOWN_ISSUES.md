@@ -11,10 +11,12 @@ placeholder pages or invented content.
 
 ## 1. Missing credentials (code complete; supply env values - see docs/SANITY_SETUP.md)
 
-- **Sanity** - schemas, Studio structure, client and typed GROQ queries are done;
-  the site serves development fixtures until `NEXT_PUBLIC_SANITY_PROJECT_ID` +
-  tokens are set and `USING_DEV_FIXTURES` is switched off in
-  `src/data/content.ts`.
+- **Sanity** - schemas, protected page singletons, Studio structure, published
+  content/page-copy queries, draft mode, image projections, cache tags, and the
+  revalidation webhook are wired. The site serves approved development content
+  until `NEXT_PUBLIC_SANITY_PROJECT_ID` is set; no source-code switch is
+  required. Draft preview additionally requires the server-only read and preview
+  tokens.
 - **Resend** - the enquiry route and adapter are complete; without
   `RESEND_API_KEY` / `RESEND_FROM_EMAIL` / `RESEND_TO_EMAIL` submissions are
   accepted but not emailed (safe local behaviour). Needs a verified sending
@@ -26,30 +28,19 @@ placeholder pages or invented content.
 - **Site URL** - set `NEXT_PUBLIC_SITE_URL` to the real origin for canonical
   URLs, sitemap and robots. No production domain is assumed.
 
-## 2. Display font - temporary Google-font stand-in (Fraunces)
+## 2. Display font - correct face restored; commercial licence required
 
-**Current state:** headings use **Fraunces** (Google Fonts), self-hosted by
-`next/font/google` in `src/app/layout.tsx` on the `--font-agata` variable. This
-is a deliberate temporary substitute: the Agatha web font did not render
-reliably across browsers, and Fraunces is a warm old-style editorial serif in
-the same spirit that renders dependably (self-hosted, no external request, no
-OTS-sanitizer risk) and provides a true italic for the hero's one italic
-display line. Every token, class and component is unchanged - only the family
-behind `--font-agata` differs.
+**Current state:** headings use the approved Agatha/Agata display face through
+`next/font/local`. The browser asset is a structurally valid TrueType WOFF2 built
+from the supplied native `agatha.ttf`; the original Fontself OTF is not used
+because its CFF/DSIG structure is rejected by browser sanitizers. Fraunces has
+been removed because substituting the approved brand typeface is not an
+implementation decision.
 
-**Why Agatha was dropped for now:** the original `agatha.otf` (Fontself output)
-has a CFF/DSIG structure browser sanitizers reject; the native TrueType
-`agatha.ttf` -> WOFF2 conversion (`scripts/build-agatha-font.py`, output
-`src/app/fonts/agata.woff2`) is valid but still did not render for the founder
-in practice. The file and build script are retained for when the licence is
-resolved.
-
-**Before launch:** decide the final display face. If Agatha is chosen, the
-supplied `iFonts-License.txt` says **"Demo for Personal Use"** - MAVARI is a
-commercial site, so a proper web/commercial Agatha licence must be purchased and
-the source replaced with the foundry copy before deploying it, then swap
-`Fraunces(...)` back to the `localFont` import. If Fraunces stays, it is
-OFL-licensed and free for commercial use (no action needed).
+**Before launch:** the supplied `iFonts-License.txt` says **"Demo for Personal
+Use"**. MAVARI is a commercial site, so purchase the appropriate commercial
+webfont licence and replace the review source before deployment. Keep the same
+`--font-agata` integration so no component or token changes are needed.
 
 ## 3. Content pending founder approval / migration
 
@@ -81,15 +72,18 @@ OFL-licensed and free for commercial use (no action needed).
 - Unverified footer contact data (Stockholm, hello@mavari.studio) is intentionally
   omitted pending `globalSettings`.
 
-## 4. Testing not fully executed here
+## 4. Verification status
 
-- **Unit tests run and pass** (Vitest: enquiry schema + content access layer).
-- **Playwright E2E, axe accessibility, and four-viewport visual-regression** specs
-  are authored and typechecked but **not executed** in this environment (they need
-  `npx playwright install` and a running server; visual baselines must be generated
-  and reviewed in a consistent environment). No claim is made that axe or visual
-  regression has passed. Accessibility to date is verified structurally + by the
-  authored axe suite awaiting a run.
+- **Unit tests pass** (Vitest: enquiry schema + content access layer).
+- **Playwright E2E and axe pass:** 70 tests across 375, 768, 1280, 1440, and
+  reduced-motion projects. The suite covers every primary route, keyboard
+  navigation, the contact flow, route navigation, and WCAG A/AA axe scans.
+- **Visual review completed** at 375 and 1440 for the homepage, portfolio work,
+  and founder section. Agata/Geist computed-family checks pass and no horizontal
+  mobile overflow was found.
+- **Snapshot baselines are still pending.** The repository does not yet contain
+  approved visual-regression images; create and review them in the agreed CI
+  environment before treating pixel-diff checks as authoritative.
 
 ## 5. Provisional / deferred (documented, not blocking)
 

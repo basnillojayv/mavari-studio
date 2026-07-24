@@ -16,9 +16,27 @@ import { testimonial } from "./documents/testimonial";
 import { footer } from "./singletons/footer";
 import { globalSettings } from "./singletons/globalSettings";
 import { navigation } from "./singletons/navigation";
+import {
+  contactPage,
+  homePage,
+  journalIndexPage,
+  servicesPage,
+  studioPage,
+  workIndexPage,
+} from "./singletons/pages";
 
 /** Singleton document type names (one editable instance each). */
-export const SINGLETON_TYPES = ["globalSettings", "navigation", "footer"] as const;
+export const SINGLETON_TYPES = [
+  "homePage",
+  "workIndexPage",
+  "studioPage",
+  "servicesPage",
+  "journalIndexPage",
+  "contactPage",
+  "globalSettings",
+  "navigation",
+  "footer",
+] as const;
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Objects
@@ -35,6 +53,12 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   testimonial,
   faq,
   // Singletons
+  homePage,
+  workIndexPage,
+  studioPage,
+  servicesPage,
+  journalIndexPage,
+  contactPage,
   globalSettings,
   navigation,
   footer,

@@ -9,7 +9,12 @@ import { MediaBand } from "@/components/sections/media-band";
 import { Testimonials } from "@/components/sections/testimonials";
 import { JournalTeaser } from "@/components/sections/journal-teaser";
 import { StudioTeaser } from "@/components/sections/studio-teaser";
-import { getFeaturedProjects, getRecentJournalPosts, getTestimonials } from "@/data/content";
+import {
+  getFeaturedProjects,
+  getPageContent,
+  getRecentJournalPosts,
+  getTestimonials,
+} from "@/data/content";
 
 /**
  * Home - the complete exported homepage composition (blueprint 12 sec 7.2), in
@@ -18,7 +23,8 @@ import { getFeaturedProjects, getRecentJournalPosts, getTestimonials } from "@/d
  * Sprint 3 replaces with Sanity queries without changing these components.
  */
 export default async function HomePage() {
-  const [projects, testimonials, posts] = await Promise.all([
+  const [hero, projects, testimonials, posts] = await Promise.all([
+    getPageContent("homePage"),
     getFeaturedProjects(),
     getTestimonials(),
     getRecentJournalPosts(3),
@@ -28,7 +34,7 @@ export default async function HomePage() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <HomeHero />
+        <HomeHero content={hero} />
         <Manifesto />
         <SelectedWork projects={projects} />
         <Capabilities />

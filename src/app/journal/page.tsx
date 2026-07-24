@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import { PageHero } from "@/components/sections/page-hero";
+import { PageHero, PageHeroLines } from "@/components/sections/page-hero";
 import { JournalFeature } from "@/components/sections/journal-feature";
 import { JournalGrid } from "@/components/sections/journal-grid";
-import { getFeaturedJournalPost, getJournalPosts } from "@/data/content";
+import { getFeaturedJournalPost, getJournalPosts, getPageContent } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Journal",
@@ -18,7 +18,11 @@ export const metadata: Metadata = {
  * (see src/data/dev-fixtures.ts); article bodies are authored in the CMS.
  */
 export default async function JournalPage() {
-  const [feature, allPosts] = await Promise.all([getFeaturedJournalPost(), getJournalPosts()]);
+  const [hero, feature, allPosts] = await Promise.all([
+    getPageContent("journalIndexPage"),
+    getFeaturedJournalPost(),
+    getJournalPosts(),
+  ]);
   const rest = allPosts.filter((post) => !post.featured);
 
   return (
@@ -26,14 +30,9 @@ export default async function JournalPage() {
       <SiteHeader />
       <main id="main-content">
         <PageHero
-          eyebrow="Journal"
-          title={
-            <>
-              Notes on craft
-              <br />
-              <span className="text-slate italic">and the long game.</span>
-            </>
-          }
+          eyebrow={hero.eyebrow}
+          title={<PageHeroLines lines={hero.heroLines} />}
+          lead={hero.lead}
         />
         {feature && <JournalFeature post={feature} />}
         <JournalGrid posts={rest} />

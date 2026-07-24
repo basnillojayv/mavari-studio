@@ -10,6 +10,33 @@ export const structure: StructureResolver = (S) =>
     .title("MAVARI")
     .items([
       S.listItem()
+        .title("Pages")
+        .child(
+          S.list()
+            .title("Pages")
+            .items([
+              S.listItem()
+                .title("Home")
+                .child(S.document().schemaType("homePage").documentId("homePage")),
+              S.listItem()
+                .title("Work index")
+                .child(S.document().schemaType("workIndexPage").documentId("workIndexPage")),
+              S.listItem()
+                .title("Studio")
+                .child(S.document().schemaType("studioPage").documentId("studioPage")),
+              S.listItem()
+                .title("Services")
+                .child(S.document().schemaType("servicesPage").documentId("servicesPage")),
+              S.listItem()
+                .title("Journal index")
+                .child(S.document().schemaType("journalIndexPage").documentId("journalIndexPage")),
+              S.listItem()
+                .title("Contact")
+                .child(S.document().schemaType("contactPage").documentId("contactPage")),
+            ]),
+        ),
+      S.divider(),
+      S.listItem()
         .title("Global settings")
         .id("globalSettings")
         .child(S.document().schemaType("globalSettings").documentId("globalSettings")),

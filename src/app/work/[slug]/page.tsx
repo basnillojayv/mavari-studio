@@ -19,7 +19,9 @@ const LEAD_CREATIVE_LABEL: Record<string, string> = {
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+// Keep post-build Sanity publishing and draft preview routable. Missing or
+// archived slugs still resolve through the shared getter and call notFound().
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const slugs = await getProjectSlugs();

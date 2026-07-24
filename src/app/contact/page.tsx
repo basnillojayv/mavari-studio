@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ContactForm } from "@/components/forms/contact-form";
+import { PageHeroLines } from "@/components/sections/page-hero";
+import { getPageContent } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -20,12 +22,13 @@ export const metadata: Metadata = {
  * time is the export's stated promise and is pending founder confirmation
  * (KNOWN_ISSUES.md).
  */
-const DETAILS: { term: string; value: string }[] = [
-  { term: "Response", value: "Within two working days" },
-  { term: "Availability", value: "A handful of new partners each year" },
-];
+export default async function ContactPage() {
+  const content = await getPageContent("contactPage");
+  const details = [
+    content.responsePromise && { term: "Response", value: content.responsePromise },
+    content.availability && { term: "Availability", value: content.availability },
+  ].filter((detail): detail is { term: string; value: string } => Boolean(detail));
 
-export default function ContactPage() {
   return (
     <>
       <SiteHeader />
@@ -35,19 +38,16 @@ export default function ContactPage() {
             <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-start gap-[clamp(40px,6vw,90px)]">
               <div>
                 <Eyebrow tone="olive" rule>
-                  Contact
+                  {content.eyebrow}
                 </Eyebrow>
                 <h1 className="text-navy mt-[26px] text-[clamp(2.8rem,6vw,5.4rem)] leading-none tracking-[-0.025em]">
-                  Let&rsquo;s start
-                  <br />
-                  <span className="text-slate italic">a conversation.</span>
+                  <PageHeroLines lines={content.heroLines} />
                 </h1>
                 <p className="text-text-muted mt-[30px] max-w-[30em] text-[clamp(1rem,1.4vw,1.1875rem)] leading-[1.6]">
-                  We take on a handful of new partners each year. Tell us what you&rsquo;re building
-                  &mdash; we reply to every enquiry within two working days.
+                  {content.lead}
                 </p>
                 <dl className="mt-[50px] grid max-w-[460px] grid-cols-2 gap-x-[30px] gap-y-7">
-                  {DETAILS.map((detail) => (
+                  {details.map((detail) => (
                     <div key={detail.term} className="border-line-hairline border-t pt-3.5">
                       <dt className="text-text-muted mb-2 text-[11px] tracking-[0.16em] uppercase">
                         {detail.term}

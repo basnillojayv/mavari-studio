@@ -40,6 +40,7 @@ function WorkRow({
             alt={project.imageAlt}
             fill
             sizes="(min-width: 1024px) 62vw, 100vw"
+            priority={index === 0}
             className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.015]"
           />
         </div>

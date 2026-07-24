@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
@@ -18,7 +19,20 @@ export function JournalFeature({ post }: { post: JournalPostFixture }) {
           className="mv-card border-line-hairline grid grid-cols-1 items-center gap-[clamp(24px,4vw,56px)] border-t pt-[clamp(30px,4vw,50px)] lg:grid-cols-[1.4fr_1fr]"
         >
           <div className="mv-media aspect-[16/10]">
-            <div className="h-full w-full bg-stone-300" />
+            {post.imageSrc ? (
+              <div className="relative h-full w-full bg-stone-300">
+                <Image
+                  src={post.imageSrc}
+                  alt={post.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            ) : (
+              <div className="h-full w-full bg-stone-300" aria-hidden />
+            )}
           </div>
           <Reveal>
             <div className="text-olive text-[11px] tracking-[0.16em] uppercase">

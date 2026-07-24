@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import { PageHero } from "@/components/sections/page-hero";
+import { PageHero, PageHeroLines } from "@/components/sections/page-hero";
 import { ProjectIndex } from "@/components/sections/project-index";
-import { getProjects } from "@/data/content";
+import { getPageContent, getProjects } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -17,27 +17,16 @@ export const metadata: Metadata = {
  * clients (see src/data/dev-fixtures.ts).
  */
 export default async function WorkPage() {
-  const projects = await getProjects();
+  const [hero, projects] = await Promise.all([getPageContent("workIndexPage"), getProjects()]);
   return (
     <>
       <SiteHeader />
       <main id="main-content">
         <PageHero
-          eyebrow="Selected Work"
+          eyebrow={hero.eyebrow}
           titleClassName="text-[clamp(3rem,7vw,6.4rem)]"
-          title={
-            <>
-              Work made
-              <br />
-              <span className="text-slate italic">to last.</span>
-            </>
-          }
-          lead={
-            <>
-              A small, considered portfolio. We take on a handful of clients each year and stay with
-              them &mdash; so the work compounds.
-            </>
-          }
+          title={<PageHeroLines lines={hero.heroLines} />}
+          lead={hero.lead}
         />
         <ProjectIndex projects={projects} />
       </main>
