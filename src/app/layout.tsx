@@ -11,18 +11,14 @@ const agata = localFont({
   display: "swap",
 });
 
+// Geist static weights, matching the export's tokens/fonts.css (300-700).
 const geist = localFont({
   src: [
-    {
-      path: "./fonts/geist-variable.ttf",
-      weight: "100 900",
-      style: "normal",
-    },
-    {
-      path: "./fonts/geist-italic-variable.ttf",
-      weight: "100 900",
-      style: "italic",
-    },
+    { path: "./fonts/geist-light.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/geist-regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/geist-medium.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/geist-semibold.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/geist-bold.ttf", weight: "700", style: "normal" },
   ],
   variable: "--font-geist",
   display: "swap",
