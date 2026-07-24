@@ -10,35 +10,71 @@ not be changed to avoid the temporary 404s.
 
 ## Blockers
 
-### 1. `/contact` route not implemented (currently 404)
+### 1. Primary route pages not implemented (currently 404)
 
-- **Referenced by:** the Home hero primary action "Start a project"
-  (`src/components/sections/home-hero.tsx`), which links to the canonical
-  `/contact` destination.
-- **Also pending:** the exported "Start a project" enquiry panel
-  (blueprint 11 sec 5.3, `EnquiryPanel`) is not built; the hero CTA links to
-  `/contact` in the interim.
-- **Impact:** activating the primary hero CTA currently 404s.
-- **Resolution:** implement the Contact route (blueprint 12 sec 7.7) and/or the
-  enquiry panel before deployment. Keep the destination as `/contact`.
+The complete Home page links to the canonical top-level routes. Only `/` exists;
+the rest 404 until built.
 
-### 2. `/work` route not implemented (currently 404)
+| Route       | Linked from                                           | Blueprint  |
+| ----------- | ----------------------------------------------------- | ---------- |
+| `/work`     | header/footer nav, Selected Work rows, "All projects" | 12 sec 7.3 |
+| `/studio`   | header/footer nav, "About the studio"                 | 12 sec 7.4 |
+| `/journal`  | header/footer nav, Journal cards, "Read all"          | 12 sec 7.6 |
+| `/contact`  | header/footer nav, every "Start a project" action     | 12 sec 7.7 |
+| `/services` | Capabilities "Explore"                                | 12 sec 7.5 |
 
-- **Referenced by:** the Home hero secondary action "View the work", which links
-  to the canonical `/work` destination.
-- **Impact:** activating the secondary hero CTA currently 404s.
-- **Resolution:** implement the Work route (blueprint 12 sec 7.3) before
-  deployment. Keep the destination as `/work`.
+Keep the destinations as-is; implement the routes before deployment.
 
-## Related open items (pre-launch, not route-404 blockers)
+### 2. Enquiry panel not implemented
 
-- **Site header / mobile navigation:** the Claude Design export has no authored
-  mobile-menu composition. Implementing the header responsively requires a design
-  decision (blueprint 11, Decision 005) and must not be invented. The header is
-  therefore not yet part of the public pages.
-- **Automated accessibility and visual-regression testing:** axe and
-  four-viewport (375 / 768 / 1280 / 1440) visual-regression checks are not yet
-  wired (blueprint 28). Verification to date is structural only.
+The exported "Start a project" action opens a slide-in enquiry panel (blueprint
+11 sec 5.3, `EnquiryPanel`) backed by the lead pipeline (blueprint 24). It is out
+of the current scope, so every "Start a project" action links to `/contact`
+instead. Build the panel (or the Contact route) before deployment.
+
+## Content not production-approved (must be replaced before launch)
+
+- **Development fixtures.** Selected Work, Testimonials, and the Journal teaser
+  render mock content from `src/data/home-fixtures.ts` (the export's prototype
+  data - "Nordstrom & Co.", "Elin Nordstrom", etc.). It is NOT real and must be
+  replaced by Sanity queries in Sprint 3 (blueprint 15 secs 4.1 / 4.3 / 4.4;
+  MUST NOT publish fictional case studies or testimonials).
+- **Capabilities disciplines.** The four home capability groupings are the
+  export's prototype buckets (blueprint 10 Decision 005), shown for layout only.
+  The Services page uses the approved nine-service list (blueprint 12 sec 7.5).
+- **Imagery is placeholder.** Selected Work and Journal media are the exported
+  stone blocks, and the immersive band is a flat navy surface (no gradient, per
+  blueprint 13 Decision 006) - all await Sanity images.
+- **Omitted unverified data.** The exported footer "Stockholm - Est. 2026" and
+  `hello@mavari.studio` are intentionally NOT shown; they must come from the
+  Sanity `globalSettings` singleton once verified (blueprint 11 sec 5.2,
+  blueprint 15 sec 5.1).
+
+## Provisional, pending design approval
+
+- **Mobile navigation.** The export has no authored mobile menu. Below `lg` the
+  header uses a provisional accessible disclosure (blueprint 11 Decision 005):
+  button semantics, `aria-expanded` / `aria-controls`, Escape-to-close, focus
+  move-in and return, a simple focus trap, and body-scroll lock, with no
+  speculative animation. It needs final design sign-off. It is also
+  JS-dependent: with JavaScript disabled the mobile menu will not open (the
+  desktop nav is CSS-visible without JS).
+
+## Deferred exported motion (progressive enhancements, not yet built)
+
+Implemented: scroll reveal (no-JS/reduced-motion safe), header scroll-solidify,
+animated underline, and card hover-zoom. Not yet implemented: the intro curtain,
+custom cursor, parallax, the scroll-progress bar, and per-line ("Lines") heading
+reveals. All are optional enhancements (blueprint 13); the page is complete and
+readable without them.
+
+## Testing gaps
+
+- **Automated accessibility and visual-regression testing are not wired**
+  (blueprint 28). Verification to date is structural (headings, labels, roles,
+  landmarks) plus the production build; axe and four-viewport
+  (375 / 768 / 1280 / 1440) visual-regression coverage remain outstanding. This
+  work does **not** claim automated axe or visual-regression coverage.
 
 ## Notes
 

@@ -247,3 +247,75 @@
     transform: translate(-50%, -50%);
   }
 }
+
+@layer components {
+  /* Site experience layer - ports the exported site.css hover/reveal patterns to
+     MAVARI tokens (blueprint 13). Every effect is a progressive enhancement: the
+     no-JS and reduced-motion state is the final, visible state. */
+
+  /* Animated underline for nav and inline links (site.css .navlink / .uline). */
+  .mv-underline {
+    position: relative;
+  }
+  .mv-underline::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -4px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .mv-underline[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+  @media (hover: hover) {
+    .mv-underline:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Arrow nudge paired with an underline link (site.css .work-arrow). */
+  .mv-underline .mv-arrow {
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .mv-underline:hover .mv-arrow {
+      transform: translate(5px, -5px);
+    }
+  }
+
+  /* Media hover zoom (site.css .hoverzoom .zoom): the whole card triggers, the
+     media box clips. Hover-capable pointers only; keyboard focus uses the
+     standard ring, not zoom (blueprint 13 sec 5.7). */
+  .mv-media {
+    overflow: hidden;
+  }
+  .mv-media > :first-child {
+    transition: transform 1100ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .mv-card:hover .mv-media > :first-child {
+      transform: scale(1.045);
+    }
+  }
+
+  /* Scroll reveal (site.css .reveal). No-JS safe: the hidden state is applied
+     only after JS adds .is-armed, so content stays visible without JavaScript
+     and for reduced motion (blueprint 13 sec 8). */
+  @media (prefers-reduced-motion: no-preference) {
+    .mv-reveal.is-armed {
+      opacity: 0;
+      transform: translateY(30px);
+      transition:
+        opacity 1s var(--ease-out),
+        transform 1s var(--ease-out);
+    }
+    .mv-reveal.is-armed.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
