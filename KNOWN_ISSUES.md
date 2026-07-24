@@ -10,20 +10,31 @@ not be changed to avoid the temporary 404s.
 
 ## Blockers
 
+### 0. Display font (Agatha) does not render; headings fall back to a serif
+
+The Agatha heading face (`Fonts/agatha-serif-font/agatha.otf`) is Fontself Maker
+output that Chrome's OpenType Sanitizer rejects; the browser then silently uses a
+metrics-adjusted serif, so headings render as a generic serif rather than Agatha.
+Rebuilding it into a clean WOFF2 (CFF desubroutinized, DSIG dropped) did not clear
+it. Body/UI (Geist) is unaffected. Resolution: supply an OTS-clean, web-ready
+Agatha (WOFF2/TTF), or run a proper CFF->glyf (TrueType outline) conversion via a
+font compiler (e.g. fontmake), then re-verify in a browser. Until then every
+page's headings show the fallback serif; this is a single centralized fix.
+
 ### 1. Primary route pages not implemented (currently 404)
 
-The complete Home page links to the canonical top-level routes. Only `/` exists;
-the rest 404 until built.
+Top-level routes still linked from the nav/CTAs but not yet built. `/` and `/work`
+are implemented.
 
-| Route       | Linked from                                           | Blueprint  |
-| ----------- | ----------------------------------------------------- | ---------- |
-| `/work`     | header/footer nav, Selected Work rows, "All projects" | 12 sec 7.3 |
-| `/studio`   | header/footer nav, "About the studio"                 | 12 sec 7.4 |
-| `/journal`  | header/footer nav, Journal cards, "Read all"          | 12 sec 7.6 |
-| `/contact`  | header/footer nav, every "Start a project" action     | 12 sec 7.7 |
-| `/services` | Capabilities "Explore"                                | 12 sec 7.5 |
+| Route       | Linked from                                       | Blueprint  |
+| ----------- | ------------------------------------------------- | ---------- |
+| `/studio`   | header/footer nav, "About the studio"             | 12 sec 7.4 |
+| `/journal`  | header/footer nav, Journal cards, "Read all"      | 12 sec 7.6 |
+| `/contact`  | header/footer nav, every "Start a project" action | 12 sec 7.7 |
+| `/services` | Capabilities "Explore"                            | 12 sec 7.5 |
 
-Keep the destinations as-is; implement the routes before deployment.
+Detail routes are also pending: `/work/{slug}` (project cards) and `/journal/{slug}`
+(blueprint 15 sec 6). Keep destinations as-is; build the routes before deployment.
 
 ### 2. Enquiry panel not implemented
 

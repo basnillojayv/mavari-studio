@@ -13,7 +13,7 @@ import { StudioTeaser } from "@/components/sections/studio-teaser";
 /**
  * Home - the complete exported homepage composition (blueprint 12 sec 7.2), in
  * the exported section order. Some sections render development-fixture content
- * (Selected Work, Testimonials, Journal - see src/data/home-fixtures.ts), which
+ * (Selected Work, Testimonials, Journal - see src/data/dev-fixtures.ts), which
  * Sprint 3 replaces with Sanity queries without changing these components.
  */
 export default function HomePage() {

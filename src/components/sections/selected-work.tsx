@@ -4,17 +4,25 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/site/reveal";
-import { homeProjects, type HomeProject } from "@/data/home-fixtures";
+import { featuredProjects, type ProjectFixture } from "@/data/dev-fixtures";
 import { cn } from "@/lib/utils";
 
 /**
  * SelectedWork - the exported selected-work rows (blueprint 12 sec 7.2 / 7.3):
  * alternating wide 16/10 media and a 34% text column. Projects come from the
- * development fixture (see src/data/home-fixtures.ts) and are NOT real clients;
+ * development fixture (see src/data/dev-fixtures.ts) and are NOT real clients;
  * Sprint 3 replaces them with a Sanity query returning the same shape. Media is
  * the exported stone placeholder until hero images exist in the CMS.
  */
-function WorkRow({ project, index, flip }: { project: HomeProject; index: number; flip: boolean }) {
+function WorkRow({
+  project,
+  index,
+  flip,
+}: {
+  project: ProjectFixture;
+  index: number;
+  flip: boolean;
+}) {
   const number = String(index + 1).padStart(2, "0");
   return (
     <Reveal>
@@ -63,7 +71,7 @@ export function SelectedWork() {
             All projects
           </Link>
         </Reveal>
-        {homeProjects.map((project, index) => (
+        {featuredProjects.map((project, index) => (
           <WorkRow key={project.id} project={project} index={index} flip={index % 2 === 1} />
         ))}
       </Container>
