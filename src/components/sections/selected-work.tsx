@@ -44,7 +44,9 @@ function WorkRow({
           />
         </div>
         <div className="flex flex-col justify-center gap-[14px] lg:basis-[34%]">
-          <div className="font-display text-sand-500 text-[20px]">{number}</div>
+          <div aria-hidden className="font-display text-sand-500 text-[20px]">
+            {number}
+          </div>
           <h3 className="font-display text-navy text-[clamp(2rem,3vw,2.9rem)] leading-[1.02] tracking-[-0.02em]">
             {project.titleLines.map((line, i) => (
               <span key={i} className="block">

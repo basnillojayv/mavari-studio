@@ -42,14 +42,16 @@ function ProjectRow({ project, index }: { project: ProjectFixture; index: number
           />
         </div>
         <div className={flip ? "lg:order-1" : "lg:order-2"}>
-          <div className="font-display text-sand-500 text-[20px]">{number}</div>
+          <div aria-hidden className="font-display text-sand-500 text-[20px]">
+            {number}
+          </div>
           <h2 className="font-display text-navy mt-[10px] mb-[14px] text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.02] tracking-[-0.02em]">
             {project.title}
           </h2>
           <p className="text-text-muted mb-4 max-w-[26em] text-[16px] leading-[1.6]">
             {project.summary}
           </p>
-          <div className="text-text-faint text-[11.5px] tracking-[0.16em] uppercase">
+          <div className="text-text-muted text-[11.5px] tracking-[0.16em] uppercase">
             {project.category}
             {project.year && (
               <>

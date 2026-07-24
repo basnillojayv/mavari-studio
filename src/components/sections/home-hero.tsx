@@ -56,10 +56,11 @@ export function HomeHero() {
         </div>
       </div>
       <div
+        aria-hidden
         className="mv-enter text-text-faint tracking-eyebrow pointer-events-none absolute bottom-[42px] left-[var(--layout-gutter)] flex items-center gap-3 text-[11px] uppercase"
         style={{ animationDelay: "1300ms" }}
       >
-        <span aria-hidden className="h-px w-[34px] bg-stone-500" />
+        <span className="h-px w-[34px] bg-stone-500" />
         Scroll
       </div>
     </section>

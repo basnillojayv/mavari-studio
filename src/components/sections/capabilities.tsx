@@ -40,7 +40,7 @@ export function Capabilities() {
               delay={index * 70}
               className={cnRow(index === CAPABILITIES.length - 1)}
             >
-              <div className="font-display text-sand-500 text-[18px]">
+              <div aria-hidden className="font-display text-sand-500 text-[18px]">
                 {String(index + 1).padStart(2, "0")}
               </div>
               <h3 className="font-display text-navy text-[clamp(1.6rem,2.6vw,2.4rem)]">

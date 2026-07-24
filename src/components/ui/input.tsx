@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * the border to navy; the error is conveyed by message + aria, not colour alone.
  */
 const inputVariants = cva(
-  "w-full rounded-none font-interface text-[15px] text-navy placeholder:text-text-faint transition-colors duration-[var(--duration-fast)] ease-standard disabled:cursor-not-allowed disabled:opacity-40",
+  "w-full rounded-none font-interface text-[15px] text-navy placeholder:text-text-muted transition-colors duration-[var(--duration-fast)] ease-standard disabled:cursor-not-allowed disabled:opacity-40",
   {
     variants: {
       variant: {

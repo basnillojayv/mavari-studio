@@ -50,7 +50,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <h1 className="text-navy mt-4 text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.06] tracking-[-0.02em]">
                 {post.title}
               </h1>
-              <div className="text-text-faint mt-6 text-[12px] tracking-[0.14em] uppercase">
+              <div className="text-text-muted mt-6 text-[12px] tracking-[0.14em] uppercase">
                 {post.format} <span aria-hidden>&middot;</span> {post.readingTimeMinutes} min{" "}
                 <span aria-hidden>&middot;</span> {post.year}
               </div>

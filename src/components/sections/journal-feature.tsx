@@ -30,7 +30,7 @@ export function JournalFeature({ post }: { post: JournalPostFixture }) {
             <p className="text-text-muted mb-[18px] max-w-[28em] text-[16.5px] leading-[1.6]">
               {post.excerpt}
             </p>
-            <div className="text-text-faint text-[12px] tracking-[0.14em] uppercase">
+            <div className="text-text-muted text-[12px] tracking-[0.14em] uppercase">
               {post.readingTimeMinutes} min <span aria-hidden>&middot;</span> {post.year}
             </div>
             <span className="mv-underline text-navy mt-5 inline-flex items-center gap-[9px] text-[13px]">

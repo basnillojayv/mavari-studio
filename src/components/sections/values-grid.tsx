@@ -22,7 +22,7 @@ export function ValuesGrid({ values }: { values: { title: string; description: s
               delay={index * 60}
               className="border-line-hairline border-t pt-[22px]"
             >
-              <div className="font-display text-sand-500 text-[18px]">
+              <div aria-hidden className="font-display text-sand-500 text-[18px]">
                 {String(index + 1).padStart(2, "0")}
               </div>
               <h3 className="font-display text-navy mt-3 mb-2 text-[1.7rem]">{value.title}</h3>

@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <section className="pt-[clamp(150px,16vw,220px)] pb-[clamp(40px,5vw,70px)]">
           <Container>
             <Breadcrumb items={[{ label: "Work", href: "/work" }, { label: project.title }]} />
-            <div className="text-text-faint mt-8 text-[11.5px] tracking-[0.16em] uppercase">
+            <div className="text-text-muted mt-8 text-[11.5px] tracking-[0.16em] uppercase">
               {project.category}
               {project.year && (
                 <>

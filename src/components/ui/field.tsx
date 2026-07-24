@@ -47,7 +47,7 @@ export function Field({
       </label>
       {children}
       {description && (
-        <p id={descriptionId} className="text-text-faint text-[12.5px]">
+        <p id={descriptionId} className="text-text-muted text-[12.5px]">
           {description}
         </p>
       )}

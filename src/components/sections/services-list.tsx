@@ -11,7 +11,9 @@ function ServiceRow({ service, index }: { service: ServiceContent; index: number
   const number = String(index + 1).padStart(2, "0");
   return (
     <Reveal className="border-line-hairline grid grid-cols-1 gap-[clamp(20px,4vw,60px)] border-t py-[clamp(34px,4vw,56px)] lg:grid-cols-[80px_minmax(0,1.1fr)_minmax(0,1.3fr)]">
-      <div className="font-display text-sand-500 text-[20px]">{number}</div>
+      <div aria-hidden className="font-display text-sand-500 text-[20px]">
+        {number}
+      </div>
       <div>
         <h2 className="font-display text-navy text-[clamp(2rem,3.4vw,3rem)] tracking-[-0.02em]">
           {service.title}

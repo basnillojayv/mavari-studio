@@ -10,7 +10,9 @@ test("home renders the full exported page with one H1", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  for (const text of ["Selected Work", "Capabilities", "The Process", "In their words"]) {
+  // Note: the testimonials section is hidden while there are no consent-approved
+  // testimonials, so it is not asserted here.
+  for (const text of ["Selected Work", "Capabilities", "The Process", "From the Journal"]) {
     await expect(page.getByText(text, { exact: false }).first()).toBeVisible();
   }
   await expect(page).not.toHaveTitle(/Application foundation/);
