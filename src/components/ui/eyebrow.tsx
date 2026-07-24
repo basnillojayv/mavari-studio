@@ -3,7 +3,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Eyebrow — uppercase wide-tracked label above headings (blueprint 11 §4.1).
+ * Eyebrow - uppercase wide-tracked label above headings (blueprint 11 4.1).
  * Geist 12px, 0.22em tracking, with an optional two-digit number and 28px lead
  * rule. The number and rule are decorative and hidden from assistive tech.
  */

@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Section — full-bleed vertical rhythm + surface tone (blueprint 12 §6.2, §7.1).
+ * Section - full-bleed vertical rhythm + surface tone (blueprint 12 6.2, 7.1).
  * Spacing variants encode the exported per-band clamp formulas; do not replace
  * them with a universal padding. Tone switches between the linen and navy
  * surfaces that drive the page's editorial rhythm. Content returns to a

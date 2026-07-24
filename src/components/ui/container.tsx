@@ -4,9 +4,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Container — horizontal measure + shared page gutter (blueprint 12 §3).
+ * Container - horizontal measure + shared page gutter (blueprint 12 3).
  * Sizes map to the reconciled 1320 / 1180 / 760px hierarchy. Pair with
- * `Section` for full-bleed bands: `<Section><Container>…</Container></Section>`.
+ * `Section` for full-bleed bands: `<Section><Container>...</Container></Section>`.
  */
 const containerVariants = cva("mx-auto w-full px-[var(--layout-gutter)]", {
   variants: {

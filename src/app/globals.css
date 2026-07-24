@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 /* =============================================================================
-   MAVARI Creative Studio — Design tokens
+   MAVARI Creative Studio - Design tokens
    Source of truth: Claude Design export (`MAVARI Design System.zip`) as codified
    by blueprints/design-system/10_DESIGN_TOKENS.md.
 
    Layers:
-   1. @theme  — Tailwind v4 theme tokens (emit :root vars + generate utilities).
-   2. @theme inline (fonts) — reference next/font variables applied on <body>.
-   3. :root   — non-Tailwind design vars consumed via var() (spacing grid, layout,
-                durations, composition type). Blueprint 10 §13 permits arbitrary
+   1. @theme  - Tailwind v4 theme tokens (emit :root vars + generate utilities).
+   2. @theme inline (fonts) - reference next/font variables applied on <body>.
+   3. :root   - non-Tailwind design vars consumed via var() (spacing grid, layout,
+                durations, composition type). Blueprint 10 13 permits arbitrary
                 values only when they encode an exported formula recorded here.
    Reconciled export conflicts (blueprint 10 decisions 002): container is 1320px
    and the page gutter is clamp(20px, 5vw, 56px).
    ============================================================================= */
 
 @theme {
-  /* ---- Approved brand palette (blueprint 10 §4.1 — brand constants) ---- */
+  /* ---- Approved brand palette (blueprint 10 4.1 - brand constants) ---- */
   --color-navy: #28384e;
   --color-slate: #44506a;
   --color-linen: #f7f4ee;
@@ -24,7 +24,7 @@
   --color-sand: #d3b99d;
   --color-olive: #66735f;
 
-  /* ---- Navy scale (blueprint 10 §4.2) ---- */
+  /* ---- Navy scale (blueprint 10 4.2) ---- */
   --color-navy-900: #1b2733;
   --color-navy-800: #22303f;
   --color-navy-700: #28384e;
@@ -48,7 +48,7 @@
   --color-olive-300: #828e7c;
   --color-olive-200: #a7afa1;
 
-  /* ---- Semantic text (blueprint 10 §4.3) ---- */
+  /* ---- Semantic text (blueprint 10 4.3) ---- */
   --color-text-strong: #1b2733;
   --color-text-body: #28384e;
   --color-text-muted: #5c6577;
@@ -76,7 +76,7 @@
   --color-accent-warm: #d3b99d;
   --color-focus-ring: rgb(102 115 95 / 45%);
 
-  /* ---- Type scale (blueprint 10 §5.2 — foundational scale) ---- */
+  /* ---- Type scale (blueprint 10 5.2 - foundational scale) ---- */
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
   --text-base: 0.9375rem;
@@ -89,7 +89,7 @@
   --text-display-xl: clamp(3rem, 6vw, 5rem);
   --text-display-2xl: clamp(4rem, 9vw, 7.5rem);
 
-  /* ---- Line height (blueprint 10 §5.3) ---- */
+  /* ---- Line height (blueprint 10 5.3) ---- */
   --leading-tight: 1.04;
   --leading-snug: 1.2;
   --leading-normal: 1.5;
@@ -102,7 +102,7 @@
   --tracking-wide: 0.08em;
   --tracking-eyebrow: 0.22em;
 
-  /* ---- Radius (blueprint 10 §8 — production surfaces are square) ---- */
+  /* ---- Radius (blueprint 10 8 - production surfaces are square) ---- */
   --radius-none: 0;
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -116,11 +116,11 @@
   --shadow-md: 0 6px 20px -6px rgb(40 56 78 / 12%);
   --shadow-lg: 0 24px 48px -12px rgb(40 56 78 / 16%);
 
-  /* ---- Motion easing (blueprint 10 §9) ---- */
+  /* ---- Motion easing (blueprint 10 9) ---- */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* ---- Breakpoints (blueprint 12 §5 — 2xl differs from Tailwind default) ---- */
+  /* ---- Breakpoints (blueprint 12 5 - 2xl differs from Tailwind default) ---- */
   --breakpoint-2xl: 1440px;
 }
 
@@ -135,12 +135,12 @@
 }
 
 :root {
-  /* Brand font stacks (blueprint 10 §5.1). --font-agata / --font-geist are
+  /* Brand font stacks (blueprint 10 5.1). --font-agata / --font-geist are
      injected by next/font/local in the root layout. */
   --font-display-stack: var(--font-agata), "Times New Roman", serif;
   --font-body-stack: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
 
-  /* Spacing — 8px base grid with 4px half-step (blueprint 10 §6). Consumed via
+  /* Spacing - 8px base grid with 4px half-step (blueprint 10 6). Consumed via
      var() in layout/section formulas; kept off Tailwind's numeric scale. */
   --space-0: 0;
   --space-1: 4px;
@@ -156,18 +156,18 @@
   --space-11: 160px;
   --space-12: 200px;
 
-  /* Layout containers (blueprint 10 §7 — 1320px wins the export conflict) */
+  /* Layout containers (blueprint 10 7 - 1320px wins the export conflict) */
   --layout-container: 1320px;
   --layout-editorial: 1180px;
   --layout-reading: 760px;
   --layout-gutter: clamp(20px, 5vw, 56px);
 
-  /* Interaction durations (blueprint 10 §9) */
+  /* Interaction durations (blueprint 10 9) */
   --duration-fast: 160ms;
   --duration-base: 280ms;
   --duration-slow: 520ms;
 
-  /* Composition type — page-specific fluid display formulas (blueprint 10 §5.2).
+  /* Composition type - page-specific fluid display formulas (blueprint 10 5.2).
      Reserved for section work; not foundational utilities. */
   --type-hero-home: clamp(3.2rem, 8.4vw, 8.6rem);
   --type-hero-page: clamp(2.8rem, 6.4vw, 6rem);
@@ -178,7 +178,7 @@
 
 @layer base {
   /* Tailwind v4 defaults borders to currentColor; hairline is the brand's
-     primary structural separator (blueprint 10 §11). */
+     primary structural separator (blueprint 10 11). */
   *,
   ::before,
   ::after {
@@ -202,7 +202,7 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Agata for every heading; Geist stays for body/UI (blueprint 10 §11). */
+  /* Agata for every heading; Geist stays for body/UI (blueprint 10 11). */
   h1,
   h2,
   h3,
@@ -221,8 +221,8 @@
     color: var(--color-navy-900);
   }
 
-  /* Visible olive focus ring on every interactive element (blueprint 10 §11,
-     developer-handoff §4). Components may refine but must not remove it. */
+  /* Visible olive focus ring on every interactive element (blueprint 10 11,
+     developer-handoff 4). Components may refine but must not remove it. */
   :focus-visible {
     outline: 2px solid transparent;
     outline-offset: 2px;
@@ -231,8 +231,8 @@
 }
 
 @layer utilities {
-  /* Expands an interactive control's hit area to at least 44×44px without
-     changing its visual size (blueprint 11 §9 — MUST for touch targets). */
+  /* Expands an interactive control's hit area to at least 44x44px without
+     changing its visual size (blueprint 11 9 - MUST for touch targets). */
   .touch-target {
     position: relative;
   }

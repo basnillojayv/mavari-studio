@@ -4,9 +4,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Card — flat editorial surface defined by a hairline and/or soft shadow
- * (blueprint 11 §4.1). Every card is square (Decision 003); no colored accents
- * or heavy elevation. Use only for a real grouped unit — do not wrap every
+ * Card - flat editorial surface defined by a hairline and/or soft shadow
+ * (blueprint 11 4.1). Every card is square (Decision 003); no colored accents
+ * or heavy elevation. Use only for a real grouped unit - do not wrap every
  * section in a card.
  */
 const cardVariants = cva("rounded-none", {

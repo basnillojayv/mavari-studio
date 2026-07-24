@@ -4,8 +4,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * IconButton — square icon-only control (blueprint 11 §4.1). Visible glyph box
- * is 32/40/48px; the `.touch-target` helper guarantees a ≥44px effective hit
+ * IconButton - square icon-only control (blueprint 11 4.1). Visible glyph box
+ * is 32/40/48px; the `.touch-target` helper guarantees a >=44px effective hit
  * area. A `label` is required and becomes the accessible name. Provide a Lucide
  * icon (1.5 stroke, currentColor) as the child.
  */
@@ -33,7 +33,7 @@ const iconButtonVariants = cva(
 
 export type IconButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "aria-label"> &
   VariantProps<typeof iconButtonVariants> & {
-    /** Accessible name for the icon-only control (blueprint 11 §4.1). */
+    /** Accessible name for the icon-only control (blueprint 11 4.1). */
     label: string;
   };
 

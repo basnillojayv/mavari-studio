@@ -4,8 +4,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Tag / Badge — small uppercase Geist label for category, meta, or status
- * (blueprint 11 §4.1). Non-interactive; never a primary action. Tags may be
+ * Tag / Badge - small uppercase Geist label for category, meta, or status
+ * (blueprint 11 4.1). Non-interactive; never a primary action. Tags may be
  * pill-shaped; badges stay square.
  */
 const tagVariants = cva(
@@ -42,7 +42,7 @@ export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(function Tag(
 export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> &
   Omit<VariantProps<typeof tagVariants>, "shape">;
 
-/** Badge — the square-cornered variant of {@link Tag}. */
+/** Badge - the square-cornered variant of {@link Tag}. */
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   { variant, className, ...props },
   ref,

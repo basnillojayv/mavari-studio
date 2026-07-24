@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 /**
  * Development-only specimen route for the foundational token + component layer
- * (blueprint 10 §13, blueprint 11 §11). Not shipped to production or search
+ * (blueprint 10 13, blueprint 11 11). Not shipped to production or search
  * engines; assemble real pages from the exported compositions, not from here.
  */
 function Specimen({ title, children }: { title: string; children: React.ReactNode }) {
@@ -60,11 +60,11 @@ export default function SpecimenPage() {
         <Container className="flex flex-col gap-12">
           <Specimen title="Type scale">
             <div className="flex flex-col gap-3">
-              <p className="text-display-lg">Display lg — Agata</p>
-              <p className="text-display-sm">Display sm — Agata</p>
-              <p className="text-xl">Text xl subhead — Geist</p>
-              <p className="text-md">Text md body — Geist</p>
-              <p className="text-text-muted text-sm">Text sm caption — Geist</p>
+              <p className="text-display-lg">Display lg - Agata</p>
+              <p className="text-display-sm">Display sm - Agata</p>
+              <p className="text-xl">Text xl subhead - Geist</p>
+              <p className="text-md">Text md body - Geist</p>
+              <p className="text-text-muted text-sm">Text sm caption - Geist</p>
             </div>
           </Specimen>
 
@@ -147,7 +147,7 @@ export default function SpecimenPage() {
       <Section spacing="compact" tone="inverse">
         <Container>
           <Eyebrow rule tone="on-dark">
-            Layout · EditorialSplit
+            Layout - EditorialSplit
           </Eyebrow>
           <EditorialSplit ratio="label" className="mt-8">
             <Eyebrow tone="on-dark">Label rail</Eyebrow>

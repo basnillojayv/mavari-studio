@@ -3,8 +3,8 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Divider — 1px hairline rule, the brand's primary compositional separator
- * (blueprint 11 §4.1). Decorative by default and hidden from assistive tech;
+ * Divider - 1px hairline rule, the brand's primary compositional separator
+ * (blueprint 11 4.1). Decorative by default and hidden from assistive tech;
  * pass `decorative={false}` only when the rule conveys a meaningful thematic
  * break.
  */
