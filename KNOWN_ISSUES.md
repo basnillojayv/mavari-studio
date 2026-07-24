@@ -26,20 +26,30 @@ placeholder pages or invented content.
 - **Site URL** - set `NEXT_PUBLIC_SITE_URL` to the real origin for canonical
   URLs, sitemap and robots. No production domain is assumed.
 
-## 2. Display font (Agatha) - rendering repaired; commercial licence required
+## 2. Display font - temporary Google-font stand-in (Fraunces)
 
-The original `agatha.otf` (Fontself output) has a CFF/DSIG structure that browser
-sanitizers reject, so headings fell back to a serif. The display face is now
-built from the **native TrueType source `agatha.ttf`** - clean `glyf` outlines,
-correct sfnt version, proper `cmap`/`post`, no `CFF`, no `DSIG` - converted
-straight to WOFF2 by `scripts/build-agatha-font.py` (no table surgery). The
-served file is a valid TrueType `glyf` WOFF2. Hard-refresh once to clear the
-previously rejected font from the browser cache.
+**Current state:** headings use **Fraunces** (Google Fonts), self-hosted by
+`next/font/google` in `src/app/layout.tsx` on the `--font-agata` variable. This
+is a deliberate temporary substitute: the Agatha web font did not render
+reliably across browsers, and Fraunces is a warm old-style editorial serif in
+the same spirit that renders dependably (self-hosted, no external request, no
+OTS-sanitizer risk) and provides a true italic for the hero's one italic
+display line. Every token, class and component is unchanged - only the family
+behind `--font-agata` differs.
 
-The supplied `iFonts-License.txt` says **"Demo for Personal Use."** MAVARI is a
-commercial business website, so the demo font must not be deployed to production.
-Purchase the appropriate Agatha web/commercial licence and replace the source
-file with the licensed foundry copy before launch.
+**Why Agatha was dropped for now:** the original `agatha.otf` (Fontself output)
+has a CFF/DSIG structure browser sanitizers reject; the native TrueType
+`agatha.ttf` -> WOFF2 conversion (`scripts/build-agatha-font.py`, output
+`src/app/fonts/agata.woff2`) is valid but still did not render for the founder
+in practice. The file and build script are retained for when the licence is
+resolved.
+
+**Before launch:** decide the final display face. If Agatha is chosen, the
+supplied `iFonts-License.txt` says **"Demo for Personal Use"** - MAVARI is a
+commercial site, so a proper web/commercial Agatha licence must be purchased and
+the source replaced with the foundry copy before deploying it, then swap
+`Fraunces(...)` back to the `localFont` import. If Fraunces stays, it is
+OFL-licensed and free for commercial use (no action needed).
 
 ## 3. Content pending founder approval / migration
 
