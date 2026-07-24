@@ -28,27 +28,30 @@ placeholder pages or invented content.
 
 ## 2. Display font (Agatha) - rendering repaired; commercial licence required
 
-The source `agatha.otf` is Fontself output. The first conversion retained the
-source font's `OTTO` sfnt version while replacing its outlines with TrueType
-`glyf` data, producing an internally inconsistent WOFF2 that browser sanitizers
-rejected. `scripts/build-agatha-font.py` now writes the correct TrueType sfnt
-version and validates the rebuilt tables. The resulting file is accepted by the
-system TrueType parser. Hard-refresh once to clear the previously rejected font
-from the browser cache.
+The original `agatha.otf` (Fontself output) has a CFF/DSIG structure that browser
+sanitizers reject, so headings fell back to a serif. The display face is now
+built from the **native TrueType source `agatha.ttf`** - clean `glyf` outlines,
+correct sfnt version, proper `cmap`/`post`, no `CFF`, no `DSIG` - converted
+straight to WOFF2 by `scripts/build-agatha-font.py` (no table surgery). The
+served file is a valid TrueType `glyf` WOFF2. Hard-refresh once to clear the
+previously rejected font from the browser cache.
 
 The supplied `iFonts-License.txt` says **"Demo for Personal Use."** MAVARI is a
-commercial business website, so the demo font must not be deployed to
-production. Purchase the appropriate Agatha web/commercial licence and replace
-the source file with the licensed foundry copy before launch.
+commercial business website, so the demo font must not be deployed to production.
+Purchase the appropriate Agatha web/commercial licence and replace the source
+file with the licensed foundry copy before launch.
 
 ## 3. Content pending founder approval / migration
 
-- **Testimonials and journal entries** remain development fixtures from the
-  Claude export (`src/data/dev-fixtures.ts`), clearly marked not production.
-- **Selected work** now uses founder-portfolio source material rather than
-  fictional clients: three verified Jayvee portfolio titles/images and one
-  Pamela social-design collection. Dates, case-study narratives and client
-  results remain pending founder approval.
+- **Testimonials removed.** The fabricated home testimonials (Elin Nordstrom /
+  Johan Sandberg) are deleted; the section auto-hides while there are no
+  consent-approved testimonials. Nothing fabricated is published.
+- **Journal entries** remain development fixtures from the Claude export
+  (`src/data/dev-fixtures.ts`), clearly marked not production; article bodies are
+  CMS-authored.
+- **Selected work** uses founder-portfolio source material, not fictional clients:
+  verified Jayvee portfolio titles/images and one Pamela social-design collection.
+  Dates, case-study narratives and client results remain pending founder approval.
 - **Jayvee's portfolio** (17 real projects) is inventoried and mapped; each needs
   a founder-verified client/year/summary and confirmed asset rights before import.
   The source "10+ years of experience" claim is unverified - do not publish as-is.
@@ -87,10 +90,10 @@ the source file with the licensed foundry copy before launch.
   It is JS-dependent (no-JS mobile users cannot open it).
 - **Enquiry slide-in panel** (blueprint 11 sec 5.3) is not built; all "Start a
   project" actions link to `/contact` (which exists).
-- **Deferred exported motion**: intro curtain, custom cursor, parallax, scroll
-  progress bar, and per-line heading reveals. Implemented: scroll reveal
-  (no-JS/reduced-motion safe), header scroll-solidify, animated underline, card
-  hover-zoom.
+- **Deferred exported motion**: intro curtain, custom cursor, parallax, and
+  per-line heading reveals. Implemented: scroll reveal (no-JS/reduced-motion
+  safe), staggered hero entrance (pure CSS), scroll-progress bar, header
+  scroll-solidify, animated underline, and card hover-zoom.
 - **Service detail routes** (`/services/[slug]`) are intentionally not built
   (blueprint 20 Decision 002 - no thin SEO pages).
 
