@@ -110,24 +110,12 @@ export interface TestimonialFixture {
   consent: "approved";
 }
 
-export const testimonials: TestimonialFixture[] = [
-  {
-    id: "fixture-testimonial-1",
-    quote: "They didn't build us a website. They built us a partner.",
-    authorName: "Elin Nordstr\u00f6m",
-    authorRole: "Founder",
-    company: "Nordstr\u00f6m & Co.",
-    consent: "approved",
-  },
-  {
-    id: "fixture-testimonial-2",
-    quote: "Calm, exact, and quietly ambitious. The work still feels new two years on.",
-    authorName: "Johan Sandberg",
-    authorRole: "CEO",
-    company: "Atelier Nine",
-    consent: "approved",
-  },
-];
+/**
+ * Empty until real, consent-approved testimonials exist. The exported fictional
+ * quotes (Elin Nordstrom, Johan Sandberg) are removed - never publish fabricated
+ * testimonials (blueprint 15 sec 9). The home page hides the section while empty.
+ */
+export const testimonials: TestimonialFixture[] = [];
 
 /* ------------------------------------------------------------------- journal */
 

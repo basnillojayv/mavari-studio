@@ -34,7 +34,7 @@ export default async function HomePage() {
         <Capabilities />
         <Process />
         <MediaBand />
-        <Testimonials testimonials={testimonials} />
+        {testimonials.length > 0 && <Testimonials testimonials={testimonials} />}
         <JournalTeaser posts={posts} />
         <StudioTeaser />
       </main>

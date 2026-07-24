@@ -25,20 +25,26 @@ export function HomeHero() {
     >
       <div className="mx-auto w-full max-w-[var(--layout-container)]">
         <div className="max-w-[var(--layout-editorial)]">
-          <Eyebrow tone="olive" rule className="mb-8">
+          <Eyebrow tone="olive" rule className="mv-enter mb-8" style={{ animationDelay: "80ms" }}>
             Creative Studio
           </Eyebrow>
-          <h1 className="text-navy m-0 text-[clamp(3.2rem,8.4vw,8.6rem)] leading-[0.98] tracking-[-0.025em]">
+          <h1
+            className="mv-enter text-navy m-0 text-[clamp(3.2rem,8.4vw,8.6rem)] leading-[0.98] tracking-[-0.025em]"
+            style={{ animationDelay: "200ms" }}
+          >
             A creative studio
             <br />
             <span className="text-slate italic">for the long term.</span>
           </h1>
           <div className="mt-12 flex flex-wrap items-end gap-11">
-            <p className="text-text-muted m-0 max-w-[30em] text-[clamp(1rem,1.4vw,1.1875rem)] leading-[1.55]">
+            <p
+              className="mv-enter text-text-muted m-0 max-w-[30em] text-[clamp(1rem,1.4vw,1.1875rem)] leading-[1.55]"
+              style={{ animationDelay: "700ms" }}
+            >
               We help growing businesses build, market, and manage their digital presence &mdash;
               thoughtfully, and for years. Not a vendor. A partner.
             </p>
-            <div className="flex gap-3.5">
+            <div className="mv-enter flex gap-3.5" style={{ animationDelay: "1050ms" }}>
               <Button asChild variant="primary" size="lg">
                 <Link href="/contact">Start a project</Link>
               </Button>
@@ -49,7 +55,10 @@ export function HomeHero() {
           </div>
         </div>
       </div>
-      <div className="text-text-faint tracking-eyebrow pointer-events-none absolute bottom-[42px] left-[var(--layout-gutter)] flex items-center gap-3 text-[11px] uppercase">
+      <div
+        className="mv-enter text-text-faint tracking-eyebrow pointer-events-none absolute bottom-[42px] left-[var(--layout-gutter)] flex items-center gap-3 text-[11px] uppercase"
+        style={{ animationDelay: "1300ms" }}
+      >
         <span aria-hidden className="h-px w-[34px] bg-stone-500" />
         Scroll
       </div>

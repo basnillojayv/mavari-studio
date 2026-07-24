@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 import { Analytics } from "@/components/site/analytics";
+import { ScrollProgress } from "@/components/site/scroll-progress";
 import { publicEnvironment } from "@/lib/env";
 import "./globals.css";
 
@@ -62,6 +63,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
+        <ScrollProgress />
         {children}
         <Analytics />
       </body>
