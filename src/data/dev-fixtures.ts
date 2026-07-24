@@ -32,6 +32,7 @@ export interface ProjectFixture {
   summary: string;
   aspect: "wide" | "tall";
   featured: boolean;
+  imageSrc: string;
   imageAlt: string;
   /** Optional attribution (blueprint project model extension). */
   leadCreative?: "jayvee" | "pamela" | "collaboration";
@@ -40,81 +41,60 @@ export interface ProjectFixture {
 export const projects: ProjectFixture[] = [
   {
     id: "fixture-project-1",
-    slug: "nordstrom-and-co",
-    title: "Nordstr\u00f6m & Co.",
-    titleLines: ["Nordstr\u00f6m", "& Co."],
-    category: "Brand Identity \u00b7 Website Design",
-    year: "2026",
-    summary: "A heritage furniture maker, reintroduced to a new generation.",
+    slug: "harbor-institute",
+    title: "Harbor Institute",
+    titleLines: ["Harbor", "Institute"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary: "Website design work presented in Jayvee's founder portfolio.",
     aspect: "wide",
     featured: true,
-    imageAlt: "",
-    leadCreative: "collaboration",
+    imageSrc: "/projects/jayvee/harbor-institute.jpg",
+    imageAlt: "Harbor Institute website design presented across desktop layouts",
+    leadCreative: "jayvee",
   },
   {
     id: "fixture-project-2",
-    slug: "atelier-nine",
-    title: "Atelier Nine",
-    titleLines: ["Atelier", "Nine"],
-    category: "GoHighLevel Automation",
-    year: "2025",
-    summary: "Quiet operational tooling for a growing design practice.",
-    aspect: "tall",
+    slug: "people-for-housing",
+    title: "People for Housing",
+    titleLines: ["People for", "Housing"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary: "Website design work presented in Jayvee's founder portfolio.",
+    aspect: "wide",
     featured: true,
-    imageAlt: "",
+    imageSrc: "/projects/jayvee/people-for-housing.jpg",
+    imageAlt: "People for Housing website design presented across desktop layouts",
     leadCreative: "jayvee",
   },
   {
     id: "fixture-project-3",
-    slug: "form-and-field",
-    title: "Form & Field",
-    titleLines: ["Form", "& Field"],
-    category: "Creative Marketing",
-    year: "2025",
-    summary: "An editorial content engine for a landscape studio.",
-    aspect: "tall",
+    slug: "social-media-design-collection",
+    title: "Social Media Design Collection",
+    titleLines: ["Social Media", "Design Collection"],
+    category: "Creative Marketing \u00b7 Canva Graphic Design",
+    year: "",
+    summary:
+      "Selected social media graphics for businesses and brands across food, beauty, wellness, and marketing.",
+    aspect: "wide",
     featured: true,
-    imageAlt: "",
+    imageSrc: "/projects/pamela/social-media-design.jpg",
+    imageAlt: "A social media campaign design featuring food photography and editorial typography",
     leadCreative: "pamela",
   },
   {
     id: "fixture-project-4",
-    slug: "kinhouse",
-    title: "Kinhouse",
-    titleLines: ["Kinhouse"],
-    category: "Brand Identity \u00b7 Canva Graphic Design",
-    year: "2024",
-    summary: "Warm, tactile identity for a small-batch homeware label.",
+    slug: "happening-now-with-hammer",
+    title: "Happening Now with Hammer",
+    titleLines: ["Happening Now", "with Hammer"],
+    category: "Website Design",
+    year: "",
+    summary: "Website design work presented in Jayvee's founder portfolio.",
     aspect: "wide",
     featured: false,
-    imageAlt: "",
-    leadCreative: "collaboration",
-  },
-  {
-    id: "fixture-project-5",
-    slug: "meridian",
-    title: "Meridian",
-    titleLines: ["Meridian"],
-    category: "Website Design \u00b7 Web Development",
-    year: "2024",
-    summary: "A considered digital home for an architecture firm.",
-    aspect: "tall",
-    featured: false,
-    imageAlt: "",
+    imageSrc: "/projects/jayvee/happening-now-with-hammer.jpg",
+    imageAlt: "Happening Now with Hammer website design presented across desktop layouts",
     leadCreative: "jayvee",
-  },
-  {
-    id: "fixture-project-6",
-    slug: "ore-coffee",
-    title: "\u00d6re Coffee",
-    titleLines: ["\u00d6re", "Coffee"],
-    category: "Brand Identity \u00b7 Social Media Management",
-    year: "2023",
-    summary: "Scandinavian calm for a specialty roaster.",
-    aspect: "tall",
-    featured: false,
-    imageAlt: "",
-    leadCreative: "pamela",
   },
 ];
 
@@ -401,6 +381,7 @@ export interface FounderProfile {
   role: string;
   disciplines: string[];
   bio: string;
+  portraitSrc: string;
   portraitAlt: string;
 }
 
@@ -418,6 +399,7 @@ export const founders: FounderProfile[] = [
       "Sanity CMS",
     ],
     bio: "Jayvee leads design and build - brand identity, websites, and the systems that hold them together, from first sketch to a maintainable, accessible product.",
+    portraitSrc: "/founders/jayvee-basnillo.png",
     portraitAlt: "Portrait of Jayvee Basnillo",
   },
   {
@@ -433,6 +415,7 @@ export const founders: FounderProfile[] = [
       "Content Planning",
     ],
     bio: "Pamela leads marketing and story - campaigns, social, and the everyday presence that keeps a brand alive and speaking clearly to the people it is for.",
+    portraitSrc: "/founders/pamela-basnillo.jpg",
     portraitAlt: "Portrait of Pamela Basnillo",
   },
 ];

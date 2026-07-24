@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
@@ -51,7 +52,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Container>
             <Breadcrumb items={[{ label: "Work", href: "/work" }, { label: project.title }]} />
             <div className="text-text-faint mt-8 text-[11.5px] tracking-[0.16em] uppercase">
-              {project.category} <span aria-hidden>&middot;</span> {project.year}
+              {project.category}
+              {project.year && (
+                <>
+                  {" "}
+                  <span aria-hidden>&middot;</span> {project.year}
+                </>
+              )}
             </div>
             <h1 className="text-navy mt-4 text-[clamp(2.8rem,6.4vw,6rem)] leading-none tracking-[-0.025em]">
               {project.title}
@@ -71,10 +78,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Container>
             <div
               className={cn(
-                "w-full bg-stone-300",
+                "relative w-full overflow-hidden bg-stone-300",
                 project.aspect === "tall" ? "aspect-[4/5] max-w-[760px]" : "aspect-[16/10]",
               )}
-            />
+            >
+              <Image
+                src={project.imageSrc}
+                alt={project.imageAlt}
+                fill
+                priority
+                sizes={project.aspect === "tall" ? "760px" : "100vw"}
+                className="object-cover"
+              />
+            </div>
             <div className="mx-auto mt-[clamp(60px,8vw,110px)] max-w-[var(--layout-reading)]">
               <p className="text-text-muted text-[16px] leading-[1.7]">
                 The full case study for this project is authored in the CMS. This page renders its

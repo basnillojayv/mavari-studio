@@ -26,32 +26,43 @@ placeholder pages or invented content.
 - **Site URL** - set `NEXT_PUBLIC_SITE_URL` to the real origin for canonical
   URLs, sitemap and robots. No production domain is assumed.
 
-## 2. Display font (Agatha) - needs a browser confirmation
+## 2. Display font (Agatha) - rendering repaired; commercial licence required
 
-The source `agatha.otf` is Fontself output that Chrome's OTS rejects; headings
-then fall back to a serif. It has been rebuilt to a TrueType-`glyf` WOFF2 via
-`scripts/build-agatha-font.py` (the most OTS-lenient format). This could not be
-pixel-verified here (the Chrome automation extension is unavailable). **Please
-hard-refresh and confirm headings render in Agatha.** If they still fall back,
-supply a web-ready Agatha (WOFF2/TTF) from the foundry.
+The source `agatha.otf` is Fontself output. The first conversion retained the
+source font's `OTTO` sfnt version while replacing its outlines with TrueType
+`glyf` data, producing an internally inconsistent WOFF2 that browser sanitizers
+rejected. `scripts/build-agatha-font.py` now writes the correct TrueType sfnt
+version and validates the rebuilt tables. The resulting file is accepted by the
+system TrueType parser. Hard-refresh once to clear the previously rejected font
+from the browser cache.
+
+The supplied `iFonts-License.txt` says **"Demo for Personal Use."** MAVARI is a
+commercial business website, so the demo font must not be deployed to
+production. Purchase the appropriate Agatha web/commercial licence and replace
+the source file with the licensed foundry copy before launch.
 
 ## 3. Content pending founder approval / migration
 
-- **Projects, testimonials, journal entries** are development fixtures from the
-  Claude export (`src/data/dev-fixtures.ts`), clearly marked not production. They
-  are replaced by verified content per `docs/PORTFOLIO_MIGRATION.md` before launch.
+- **Testimonials and journal entries** remain development fixtures from the
+  Claude export (`src/data/dev-fixtures.ts`), clearly marked not production.
+- **Selected work** now uses founder-portfolio source material rather than
+  fictional clients: three verified Jayvee portfolio titles/images and one
+  Pamela social-design collection. Dates, case-study narratives and client
+  results remain pending founder approval.
 - **Jayvee's portfolio** (17 real projects) is inventoried and mapped; each needs
   a founder-verified client/year/summary and confirmed asset rights before import.
   The source "10+ years of experience" claim is unverified - do not publish as-is.
-- **Pamela's portfolio** (Canva) could not be read programmatically (client-side
-  render); a founder-provided export is required. Her Studio presence uses the
-  approved positioning only.
-- **Founder portraits** are placeholders. Use approved founder photography only -
-  never stock or AI-generated.
+- **Pamela's portfolio** public Canva payload has been inventoried (186 raster
+  assets plus video variants). Confirm client permissions and provide original
+  exports before individual pieces are promoted to production case studies.
+- **Founder portraits** are migrated from the founders' public portfolios and
+  rendered on the Studio page. Confirm these are the preferred final portraits
+  before importing them into Sanity.
 - **Contact response-time promise** ("two working days") is the export's copy;
   confirm and move it to Sanity `globalSettings`.
-- **Studio media / project / journal imagery** are stone placeholders pending CMS
-  images; the immersive band is a flat navy surface (no gradient, Decision 006).
+- **Journal imagery** remains a stone placeholder pending CMS assets. Founder
+  portraits and selected project imagery are now present; the immersive band
+  uses founder-portfolio work with a flat navy scrim (no gradient, Decision 006).
 - **Privacy notice** is a draft describing actual data practices; needs legal
   review and the confirmed legal entity + retention periods.
 - Unverified footer contact data (Stockholm, hello@mavari.studio) is intentionally

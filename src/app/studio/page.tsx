@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
  * cohesive founders narrative: page hero, workspace media, story, values, and the
  * two founders with balanced importance. The export's fabricated stats band,
  * fictional team, and invented timeline are omitted (blueprint 10 Decision 005;
- * no fabricated history or statistics). Founder portraits are pending approved
- * photography (never stock or AI-generated).
+ * no fabricated history or statistics). Founder-owned portraits are presented
+ * through the centralized content layer and will move to Sanity in production.
  */
 export default async function StudioPage() {
   const [{ story, values }, founders] = await Promise.all([getStudioContent(), getFounders()]);
@@ -38,8 +39,15 @@ export default async function StudioPage() {
             </>
           }
         />
-        {/* Full-width workspace media - placeholder until an approved image exists. */}
-        <div className="h-[70svh] w-full bg-stone-300" role="presentation" />
+        <div className="relative h-[70svh] w-full overflow-hidden bg-stone-300" role="presentation">
+          <Image
+            src="/projects/jayvee/happening-now-with-hammer.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
         <StudioStory story={story} />
         <ValuesGrid values={values} />
         <FoundersGrid founders={founders} />

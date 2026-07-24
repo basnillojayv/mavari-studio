@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
@@ -9,8 +10,8 @@ import { cn } from "@/lib/utils";
 /**
  * ProjectIndex - the exported Work index (blueprint 12 sec 7.3): alternating
  * 1.4fr/0.9fr media/text rows, wide (16/11) or tall (4/5) media per project.
- * Projects come from the development fixture (src/data/dev-fixtures.ts) and are
- * NOT real. Cards link to /work/{slug}; those detail routes are pending.
+ * Projects come from the centralized content layer. Founder-owned portfolio
+ * imagery is used in development and is replaced by Sanity image data.
  */
 function ProjectRow({ project, index }: { project: ProjectFixture; index: number }) {
   const number = String(index + 1).padStart(2, "0");
@@ -21,18 +22,24 @@ function ProjectRow({ project, index }: { project: ProjectFixture; index: number
         href={`/work/${project.slug}`}
         aria-label={`${project.title} - view project`}
         className={cn(
-          "mv-card grid grid-cols-1 items-center gap-[clamp(24px,4vw,64px)] py-[clamp(40px,6vw,80px)]",
+          "mv-card group grid grid-cols-1 items-center gap-[clamp(24px,4vw,64px)] py-[clamp(40px,6vw,80px)]",
           flip ? "lg:grid-cols-[0.9fr_1.4fr]" : "lg:grid-cols-[1.4fr_0.9fr]",
         )}
       >
         <div
           className={cn(
-            "mv-media",
+            "mv-media relative overflow-hidden bg-stone-300",
             flip ? "lg:order-2" : "lg:order-1",
             project.aspect === "tall" ? "aspect-[4/5]" : "aspect-[16/11]",
           )}
         >
-          <div className="h-full w-full bg-stone-300" />
+          <Image
+            src={project.imageSrc}
+            alt={project.imageAlt}
+            fill
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.015]"
+          />
         </div>
         <div className={flip ? "lg:order-1" : "lg:order-2"}>
           <div className="font-display text-sand-500 text-[20px]">{number}</div>
@@ -43,7 +50,13 @@ function ProjectRow({ project, index }: { project: ProjectFixture; index: number
             {project.summary}
           </p>
           <div className="text-text-faint text-[11.5px] tracking-[0.16em] uppercase">
-            {project.category} <span aria-hidden>&middot;</span> {project.year}
+            {project.category}
+            {project.year && (
+              <>
+                {" "}
+                <span aria-hidden>&middot;</span> {project.year}
+              </>
+            )}
           </div>
           <span className="mv-underline text-navy mt-5 inline-flex items-center gap-[9px] text-[13px]">
             View project

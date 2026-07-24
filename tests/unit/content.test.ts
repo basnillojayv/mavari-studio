@@ -30,7 +30,7 @@ describe("content access layer", () => {
   });
 
   it("resolves a known project slug and returns null for an unknown one", async () => {
-    expect(await getProjectBySlug("nordstrom-and-co")).not.toBeNull();
+    expect(await getProjectBySlug("harbor-institute")).not.toBeNull();
     expect(await getProjectBySlug("does-not-exist")).toBeNull();
   });
 

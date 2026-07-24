@@ -53,16 +53,31 @@ def main() -> None:
     maxp.maxComponentElements = maxp.maxComponentDepth = 0
 
     font["head"].indexToLocFormat = 0
+    # post format 3.0 stores no glyph names - the OTS-safe choice for web fonts.
+    # (An empty format-2.0 mapping is malformed and is rejected by OTS.)
     post = font["post"]
-    post.formatType = 2.0
-    post.extraNames = []
-    post.mapping = {}
+    post.formatType = 3.0
+    for attr in ("extraNames", "mapping", "glyphOrder"):
+        if hasattr(post, attr):
+            try:
+                delattr(post, attr)
+            except AttributeError:
+                pass
     for tag in ("CFF ", "VORG"):
         if tag in font:
             del font[tag]
 
+    # The source is an OpenType/CFF font, so TTFont keeps the `OTTO` sfnt
+    # version unless it is changed explicitly. A WOFF2 tagged as `OTTO` while
+    # containing `glyf` outlines is internally inconsistent and rejected by
+    # browser font sanitizers. Mark the rebuilt font as TrueType-flavoured.
+    font.sfntVersion = "\x00\x01\x00\x00"
     font.flavor = "woff2"
     font.save(OUT)
+
+    rebuilt = TTFont(OUT)
+    assert rebuilt.sfntVersion == "\x00\x01\x00\x00"
+    assert "glyf" in rebuilt and "CFF " not in rebuilt
     print(f"Wrote {OUT} ({len(order)} glyphs, glyf outlines).")
 
 

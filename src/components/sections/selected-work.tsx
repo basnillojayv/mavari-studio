@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
@@ -10,9 +11,8 @@ import { cn } from "@/lib/utils";
 /**
  * SelectedWork - the exported selected-work rows (blueprint 12 sec 7.2 / 7.3):
  * alternating wide 16/10 media and a 34% text column. Projects come from the
- * development fixture (see src/data/dev-fixtures.ts) and are NOT real clients;
- * Sprint 3 replaces them with a Sanity query returning the same shape. Media is
- * the exported stone placeholder until hero images exist in the CMS.
+ * development content layer (see src/data/dev-fixtures.ts). Founder-owned
+ * portfolio images are used until Sanity returns the same view-model shape.
  */
 function WorkRow({
   project,
@@ -27,15 +27,21 @@ function WorkRow({
   return (
     <Reveal>
       <Link
-        href="/work"
+        href={`/work/${project.slug}`}
         aria-label={`${project.title} - view project`}
         className={cn(
-          "mv-card flex flex-col gap-[clamp(24px,4vw,56px)] py-[50px] lg:items-stretch",
+          "mv-card group flex flex-col gap-[clamp(24px,4vw,56px)] py-[50px] lg:items-stretch",
           flip ? "lg:flex-row-reverse" : "lg:flex-row",
         )}
       >
-        <div className="mv-media aspect-[16/10] flex-1">
-          <div className="h-full w-full bg-stone-300" />
+        <div className="mv-media relative aspect-[16/10] flex-1 overflow-hidden bg-stone-300">
+          <Image
+            src={project.imageSrc}
+            alt={project.imageAlt}
+            fill
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.015]"
+          />
         </div>
         <div className="flex flex-col justify-center gap-[14px] lg:basis-[34%]">
           <div className="font-display text-sand-500 text-[20px]">{number}</div>
@@ -47,7 +53,13 @@ function WorkRow({
             ))}
           </h3>
           <div className="text-text-muted mt-1 text-[11.5px] tracking-[0.16em] uppercase">
-            {project.category} <span aria-hidden>&middot;</span> {project.year}
+            {project.category}
+            {project.year && (
+              <>
+                {" "}
+                <span aria-hidden>&middot;</span> {project.year}
+              </>
+            )}
           </div>
           <span className="mv-underline text-navy mt-4 inline-flex items-center gap-[9px] text-[13px]">
             View project

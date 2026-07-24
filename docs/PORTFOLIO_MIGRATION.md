@@ -1,6 +1,6 @@
 # Founder Portfolio Migration Inventory
 
-**Status:** audit complete for Jayvee; blocked for Pamela (see below)
+**Status:** public-asset audit complete for both founders; content approval and rights review pending
 **Last updated:** 2026-07-24
 
 Both founder portfolios are treated as **content sources only** - never visual
@@ -73,19 +73,32 @@ UX/UI, brand & visual design, logo/print/social design.
 
 ## 2. Pamela Basnillo - https://basnillopamela.my.canva.site/pamela-portfolio
 
-**BLOCKER (external dependency):** the Canva site renders its content entirely on
-the client, so an automated fetch returns only the page title
-("Pamela-Portfolio") with no readable projects, services, copy, or assets. It
-could not be inventoried programmatically in this environment.
+The Canva bootstrap payload exposes 186 raster assets plus several video
+variants. The audit recovered the public founder portrait and work samples
+covering social graphics, food, beauty, wellness, events and brand campaigns.
+The founder portrait is used by the local development fixture; the source
+portfolio remains the canonical asset origin until the files are imported into
+Sanity.
 
-**To unblock, the founder should provide one of:** a PDF/export of the Canva
-site, a full-page screenshot set, or the project list as text (title, client,
-category, year, description, imagery) for each work sample.
+The portfolio describes Pamela as a Creative Marketing and Virtual Support
+Strategist and lists social media management, strategy and content planning,
+scheduling, caption writing, reporting, graphic design, social graphics,
+carousel posts, brand assets, presentation decks, Airtable, ClickUp, Notion,
+SOP creation, workflow organisation and project coordination.
 
-Until then, Pamela is represented on the Studio page from the approved founder
-positioning in the directive (Co-Founder & Creative Marketing; disciplines:
-Creative Marketing, Social Media Management, Instagram Management, Canva Graphic
-Design, Content Planning). No Pamela projects are fabricated.
+One verified development entry, **Social Media Design Collection**, replaces a
+fictional selected-work fixture. Its summary is adapted directly from the
+portfolio's statement that the work spans food, beauty, wellness and marketing.
+Client-specific names, years, outcomes and metrics remain intentionally absent.
+
+### Flags for founder review
+
+- Confirm which individual pieces may be published as named case studies.
+- Provide preferred project/client titles, dates and short summaries.
+- Confirm client permission and asset rights before any Sanity document is
+  marked published.
+- Provide original exports where available; Canva's public website assets are
+  screen-quality derivatives rather than guaranteed source masters.
 
 ---
 
@@ -108,4 +121,4 @@ Design, Content Planning). No Pamela projects are fabricated.
   testimonials - development fixtures only; never real MAVARI work.
 - The "10+ years" experience line and any unverified client claims - pending
   founder confirmation.
-- Pamela's projects - pending an accessible export of the Canva portfolio.
+- Unverified client names, dates, outcomes and metrics from either portfolio.
