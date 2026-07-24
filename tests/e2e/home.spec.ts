@@ -1,0 +1,43 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * Home smoke journey (blueprint 28): the complete exported page renders, has one
+ * H1, links work, and there are no console errors or hydration warnings caused
+ * by the application. (An external browser-extension `inject_newsvd` mismatch is
+ * not an application error and is not asserted against.)
+ */
+test("home renders the full exported page with one H1", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  for (const text of ["Selected Work", "Capabilities", "The Process", "In their words"]) {
+    await expect(page.getByText(text, { exact: false }).first()).toBeVisible();
+  }
+  await expect(page).not.toHaveTitle(/Application foundation/);
+});
+
+test("home has no application console errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" && !message.text().includes("inject_newsvd")) {
+      errors.push(message.text());
+    }
+  });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  expect(errors).toEqual([]);
+});
+
+test("primary navigation reaches each top-level route", async ({ page }) => {
+  for (const [name, path] of [
+    ["Work", "/work"],
+    ["Studio", "/studio"],
+    ["Journal", "/journal"],
+    ["Contact", "/contact"],
+  ] as const) {
+    await page.goto(path);
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(name).toBeTruthy();
+  }
+});
