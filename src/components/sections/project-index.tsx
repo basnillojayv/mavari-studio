@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/site/reveal";
-import { type ProjectFixture } from "@/data/dev-fixtures";
+import { type ProjectFixture } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 /**

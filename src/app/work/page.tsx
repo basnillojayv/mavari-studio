@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageHero } from "@/components/sections/page-hero";
 import { ProjectIndex } from "@/components/sections/project-index";
-import { projects } from "@/data/dev-fixtures";
+import { getProjects } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
  * alternating project index. Projects are development fixtures, not real
  * clients (see src/data/dev-fixtures.ts).
  */
-export default function WorkPage() {
+export default async function WorkPage() {
+  const projects = await getProjects();
   return (
     <>
       <SiteHeader />

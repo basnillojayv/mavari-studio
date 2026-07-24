@@ -1,151 +1,135 @@
 /**
  * ============================================================================
- * DEVELOPMENT FIXTURE - NOT PRODUCTION-APPROVED CONTENT
+ * DEVELOPMENT FIXTURES + APPROVED CONTENT (single data module)
  * ============================================================================
  *
- * Single, clearly-named home for the Claude Design export's MOCK content
- * (projects, testimonials, journal posts) used to render the exported pages
- * during development. None of the names, quotes, companies, or posts below are
- * real or approved; they must NOT ship to production (blueprint 10 Decision 005,
- * blueprint 15 sec 9 - MUST NOT publish fictional case studies, testimonials, or
- * team members).
+ * The one place mock and interim content lives, shaped to the planned Sanity
+ * response models (blueprint 15) so Sprint 3 swaps GROQ queries in behind the
+ * access layer (src/data/content.ts) without changing any component.
  *
- * Shapes are view models aligned to the planned Sanity schema (blueprint 15):
- * `project` (sec 4.1), `testimonial` (sec 4.4), `journalPost` (sec 4.3). Sprint 3
- * replaces these arrays with typed GROQ queries + mappers that return the same
- * view-model shape, so the presentation components do not change.
+ * Two kinds of content live here, clearly labelled:
+ *  - APPROVED: services, engagement models, founders, studio story/values.
+ *    Real, on-brand content adapted to MAVARI's editorial tone. Not fabricated.
+ *  - MOCK (prototype, NOT production-approved): projects, testimonials, journal
+ *    entries taken from the Claude Design export. These must be replaced by
+ *    verified content (Sanity / founder-portfolio migration) before launch
+ *    (blueprint 10 Decision 005, blueprint 15 sec 9).
  *
- * Non-ASCII characters use \u escapes so the source file stays plain ASCII while
- * rendering correctly.
+ * Non-ASCII characters use \u escapes so the source stays plain ASCII.
  * ============================================================================
  */
 
-/** Maps from Sanity `project` (blueprint 15 sec 4.1). */
+/* ------------------------------------------------------------------ projects */
+
+/** Maps from Sanity `project` (blueprint 15 sec 4.1). MOCK until migration. */
 export interface ProjectFixture {
-  /** project._id */
   id: string;
-  /** project.slug.current -> /work/{slug} once detail routes exist (blueprint 15 sec 6) */
   slug: string;
-  /** Accessible single-string title (screen readers, aria, Work index). */
   title: string;
-  /** Authored two-line display groups for the home Selected Work cards. */
   titleLines: string[];
-  /** Derived from project.services[] titles, joined for display. */
   category: string;
-  /** project.year */
   year: string;
-  /** project.summary (80-180 chars in production). */
   summary: string;
-  /** Exported media ratio for the Work index (blueprint 12 sec 7.3). */
   aspect: "wide" | "tall";
-  /** project.featured - drives the homepage Selected Work subset. */
   featured: boolean;
-  /** project.heroImage.alt - the image asset comes from Sanity later. */
   imageAlt: string;
+  /** Optional attribution (blueprint project model extension). */
+  leadCreative?: "jayvee" | "pamela" | "collaboration";
 }
 
-/** Maps from Sanity `testimonial` (blueprint 15 sec 4.4). */
-export interface TestimonialFixture {
-  id: string;
-  quote: string;
-  authorName: string;
-  authorRole: string;
-  company: string;
-  /** Only consent === "approved" testimonials are ever returned publicly. */
-  consent: "approved";
-}
-
-/** Maps from Sanity `journalPost` (blueprint 15 sec 4.3). */
-export interface JournalPostFixture {
-  id: string;
-  slug: string;
-  category: string;
-  title: string;
-  format: string;
-  readingTimeMinutes: number;
-  imageAlt: string;
-}
-
-/** Prototype projects. The Work index shows all; the homepage shows featured. */
 export const projects: ProjectFixture[] = [
   {
     id: "fixture-project-1",
     slug: "nordstrom-and-co",
     title: "Nordstr\u00f6m & Co.",
     titleLines: ["Nordstr\u00f6m", "& Co."],
-    category: "Branding \u00b7 Website",
+    category: "Brand Identity \u00b7 Website Design",
     year: "2026",
     summary: "A heritage furniture maker, reintroduced to a new generation.",
     aspect: "wide",
     featured: true,
     imageAlt: "",
+    leadCreative: "collaboration",
   },
   {
     id: "fixture-project-2",
     slug: "atelier-nine",
     title: "Atelier Nine",
     titleLines: ["Atelier", "Nine"],
-    category: "Automation \u00b7 Systems",
+    category: "GoHighLevel Automation",
     year: "2025",
     summary: "Quiet operational tooling for a growing design practice.",
     aspect: "tall",
     featured: true,
     imageAlt: "",
+    leadCreative: "jayvee",
   },
   {
     id: "fixture-project-3",
     slug: "form-and-field",
     title: "Form & Field",
     titleLines: ["Form", "& Field"],
-    category: "Marketing \u00b7 Content",
+    category: "Creative Marketing",
     year: "2025",
     summary: "An editorial content engine for a landscape studio.",
     aspect: "tall",
     featured: true,
     imageAlt: "",
+    leadCreative: "pamela",
   },
   {
     id: "fixture-project-4",
     slug: "kinhouse",
     title: "Kinhouse",
     titleLines: ["Kinhouse"],
-    category: "Branding \u00b7 Packaging",
+    category: "Brand Identity \u00b7 Canva Graphic Design",
     year: "2024",
     summary: "Warm, tactile identity for a small-batch homeware label.",
     aspect: "wide",
     featured: false,
     imageAlt: "",
+    leadCreative: "collaboration",
   },
   {
     id: "fixture-project-5",
     slug: "meridian",
     title: "Meridian",
     titleLines: ["Meridian"],
-    category: "Website \u00b7 Automation",
+    category: "Website Design \u00b7 Web Development",
     year: "2024",
     summary: "A considered digital home for an architecture firm.",
     aspect: "tall",
     featured: false,
     imageAlt: "",
+    leadCreative: "jayvee",
   },
   {
     id: "fixture-project-6",
     slug: "ore-coffee",
     title: "\u00d6re Coffee",
     titleLines: ["\u00d6re", "Coffee"],
-    category: "Branding \u00b7 Marketing",
+    category: "Brand Identity \u00b7 Social Media Management",
     year: "2023",
     summary: "Scandinavian calm for a specialty roaster.",
     aspect: "tall",
     featured: false,
     imageAlt: "",
+    leadCreative: "pamela",
   },
 ];
 
-/** Homepage Selected Work subset (max 3 featured - blueprint 15 sec 7). */
-export const featuredProjects: ProjectFixture[] = projects.filter((project) => project.featured);
+/* -------------------------------------------------------------- testimonials */
 
-/** Prototype testimonials (consent-gated in production - blueprint 15 Decision 003). */
+/** Maps from Sanity `testimonial` (blueprint 15 sec 4.4). MOCK. */
+export interface TestimonialFixture {
+  id: string;
+  quote: string;
+  authorName: string;
+  authorRole: string;
+  company: string;
+  consent: "approved";
+}
+
 export const testimonials: TestimonialFixture[] = [
   {
     id: "fixture-testimonial-1",
@@ -165,7 +149,22 @@ export const testimonials: TestimonialFixture[] = [
   },
 ];
 
-/** Prototype journal posts (max 3 on the homepage - blueprint 15 sec 7). */
+/* ------------------------------------------------------------------- journal */
+
+/** Maps from Sanity `journalPost` (blueprint 15 sec 4.3). MOCK metadata. */
+export interface JournalPostFixture {
+  id: string;
+  slug: string;
+  category: string;
+  title: string;
+  format: string;
+  readingTimeMinutes: number;
+  year: string;
+  excerpt: string;
+  featured: boolean;
+  imageAlt: string;
+}
+
 export const journalPosts: JournalPostFixture[] = [
   {
     id: "fixture-post-1",
@@ -174,6 +173,9 @@ export const journalPosts: JournalPostFixture[] = [
     title: "On restraint as a design strategy",
     format: "Essay",
     readingTimeMinutes: 6,
+    year: "2026",
+    excerpt: "Why doing less is the hardest, and most valuable, discipline a studio can practise.",
+    featured: true,
     imageAlt: "",
   },
   {
@@ -183,6 +185,9 @@ export const journalPosts: JournalPostFixture[] = [
     title: "Why we stay: the case for long-term partners",
     format: "Note",
     readingTimeMinutes: 4,
+    year: "2026",
+    excerpt: "A brand is tended, not delivered. A note on staying past the launch.",
+    featured: false,
     imageAlt: "",
   },
   {
@@ -192,6 +197,269 @@ export const journalPosts: JournalPostFixture[] = [
     title: "Type as architecture",
     format: "Essay",
     readingTimeMinutes: 5,
+    year: "2025",
+    excerpt: "How typography carries the structure, rhythm and weight of a brand.",
+    featured: false,
     imageAlt: "",
   },
+  {
+    id: "fixture-post-4",
+    slug: "designing-the-quiet-parts",
+    category: "Process",
+    title: "Designing the quiet parts",
+    format: "Note",
+    readingTimeMinutes: 3,
+    year: "2025",
+    excerpt: "The empty states, the transitions, the details no one is meant to notice.",
+    featured: false,
+    imageAlt: "",
+  },
+  {
+    id: "fixture-post-5",
+    slug: "a-palette-drawn-from-nature",
+    category: "Colour",
+    title: "A palette drawn from nature",
+    format: "Essay",
+    readingTimeMinutes: 4,
+    year: "2025",
+    excerpt: "Linen, navy, sand and olive - where the MAVARI palette comes from.",
+    featured: false,
+    imageAlt: "",
+  },
+  {
+    id: "fixture-post-6",
+    slug: "movement-you-feel-not-see",
+    category: "Motion",
+    title: "Movement you feel, not see",
+    format: "Note",
+    readingTimeMinutes: 3,
+    year: "2024",
+    excerpt: "Motion as a quiet servant of hierarchy, never a decoration.",
+    featured: false,
+    imageAlt: "",
+  },
+  {
+    id: "fixture-post-7",
+    slug: "notes-from-a-slow-year",
+    category: "Studio",
+    title: "Notes from a slow year",
+    format: "Essay",
+    readingTimeMinutes: 7,
+    year: "2024",
+    excerpt: "On working slowly, with a handful of clients, and why it compounds.",
+    featured: false,
+    imageAlt: "",
+  },
+];
+
+/* --------------------------------------------------- services (APPROVED) --- */
+
+/**
+ * Maps from Sanity `service` (blueprint 15 sec 4.2). APPROVED nine-service list
+ * (blueprint 12 sec 7.5). Deliverables are descriptive scope, not claims.
+ */
+export interface ServiceContent {
+  id: string;
+  slug: string;
+  title: string;
+  shortDescription: string;
+  deliverables: string[];
+  order: number;
+  active: true;
+}
+
+export const services: ServiceContent[] = [
+  {
+    id: "service-website-design",
+    slug: "website-design",
+    title: "Website Design",
+    shortDescription: "Considered, editorial websites designed to last a decade.",
+    deliverables: ["Art direction", "Responsive layouts", "Design systems", "Prototypes"],
+    order: 1,
+    active: true,
+  },
+  {
+    id: "service-web-development",
+    slug: "web-development",
+    title: "Web Development",
+    shortDescription: "Fast, accessible builds on a modern, maintainable stack.",
+    deliverables: ["Next.js builds", "CMS integration", "Performance & SEO", "Ongoing care"],
+    order: 2,
+    active: true,
+  },
+  {
+    id: "service-brand-identity",
+    slug: "brand-identity",
+    title: "Brand Identity",
+    shortDescription: "Identities built to last, with room to grow.",
+    deliverables: ["Strategy & positioning", "Logo systems", "Guidelines", "Rollout"],
+    order: 3,
+    active: true,
+  },
+  {
+    id: "service-creative-marketing",
+    slug: "creative-marketing",
+    title: "Creative Marketing",
+    shortDescription: "Quiet, editorial campaigns that earn attention.",
+    deliverables: ["Content & editorial", "Campaigns", "Email", "Landing pages"],
+    order: 4,
+    active: true,
+  },
+  {
+    id: "service-social-media-management",
+    slug: "social-media-management",
+    title: "Social Media Management",
+    shortDescription: "A consistent, on-brand presence, tended over time.",
+    deliverables: ["Content planning", "Scheduling", "Community", "Reporting"],
+    order: 5,
+    active: true,
+  },
+  {
+    id: "service-instagram-management",
+    slug: "instagram-management",
+    title: "Instagram Management",
+    shortDescription: "A considered Instagram presence, handled end to end.",
+    deliverables: ["Grid design", "Reels & stories", "Captions", "Growth care"],
+    order: 6,
+    active: true,
+  },
+  {
+    id: "service-canva-graphic-design",
+    slug: "canva-graphic-design",
+    title: "Canva Graphic Design",
+    shortDescription: "On-brand graphics and templates your team can reuse.",
+    deliverables: ["Templates", "Social graphics", "Print collateral", "Brand kits"],
+    order: 7,
+    active: true,
+  },
+  {
+    id: "service-gohighlevel-automation",
+    slug: "gohighlevel-automation",
+    title: "GoHighLevel Automation",
+    shortDescription: "Smart systems that do the quiet, repetitive work.",
+    deliverables: ["Workflow design", "Integrations", "Pipelines", "Maintenance"],
+    order: 8,
+    active: true,
+  },
+  {
+    id: "service-sanity-cms",
+    slug: "sanity-cms",
+    title: "Sanity CMS",
+    shortDescription: "Editable, structured content without the mess.",
+    deliverables: ["Schema design", "Studio setup", "Query layer", "Editor training"],
+    order: 9,
+    active: true,
+  },
+];
+
+/* ------------------------------------------- engagement models (APPROVED) -- */
+
+export interface EngagementModel {
+  id: string;
+  title: string;
+  description: string;
+  items: string[];
+  highlighted: boolean;
+}
+
+export const engagementModels: EngagementModel[] = [
+  {
+    id: "engagement-project",
+    title: "Project",
+    description: "For a defined piece of work.",
+    items: ["Fixed scope & timeline", "One discipline", "Full handover", "30-day support"],
+    highlighted: false,
+  },
+  {
+    id: "engagement-partner",
+    title: "Partner",
+    description: "For the long term.",
+    items: ["Rolling engagement", "All disciplines", "Priority studio time", "Quarterly planning"],
+    highlighted: true,
+  },
+  {
+    id: "engagement-advisory",
+    title: "Advisory",
+    description: "For teams who build in-house.",
+    items: ["Monthly guidance", "Design reviews", "Systems & tokens", "On-call studio"],
+    highlighted: false,
+  },
+];
+
+/* --------------------------------------------------- founders (APPROVED) --- */
+
+/**
+ * Founder profiles (blueprint 15 sec 4.6 person/author). Roles and disciplines
+ * are approved source material adapted to MAVARI's editorial tone; no
+ * exaggeration. Portraits require approved founder photography (pending) - never
+ * stock or AI-generated. Attribution keys match the project `leadCreative` field.
+ */
+export interface FounderProfile {
+  id: string;
+  attributionKey: "jayvee" | "pamela";
+  name: string;
+  role: string;
+  disciplines: string[];
+  bio: string;
+  portraitAlt: string;
+}
+
+export const founders: FounderProfile[] = [
+  {
+    id: "founder-jayvee",
+    attributionKey: "jayvee",
+    name: "Jayvee Basnillo",
+    role: "Co-Founder & Creative Director",
+    disciplines: [
+      "Website Design",
+      "UI/UX",
+      "Frontend Development",
+      "Brand Identity",
+      "Sanity CMS",
+    ],
+    bio: "Jayvee leads design and build - brand identity, websites, and the systems that hold them together, from first sketch to a maintainable, accessible product.",
+    portraitAlt: "Portrait of Jayvee Basnillo",
+  },
+  {
+    id: "founder-pamela",
+    attributionKey: "pamela",
+    name: "Pamela Basnillo",
+    role: "Co-Founder & Creative Marketing",
+    disciplines: [
+      "Creative Marketing",
+      "Social Media Management",
+      "Instagram Management",
+      "Canva Graphic Design",
+      "Content Planning",
+    ],
+    bio: "Pamela leads marketing and story - campaigns, social, and the everyday presence that keeps a brand alive and speaking clearly to the people it is for.",
+    portraitAlt: "Portrait of Pamela Basnillo",
+  },
+];
+
+/* --------------------------------------------- studio story + values ------- */
+
+/** Studio narrative (APPROVED editorial brand copy; no fabricated facts). */
+export const studioStory = {
+  eyebrow: "Our story",
+  headingLines: [
+    "MAVARI is one husband-and-wife",
+    "studio, with two complementary",
+    "hands on every brand.",
+  ],
+  faintLastLine: false,
+  paragraphs: [
+    "MAVARI is a boutique creative studio that helps growing businesses build, market, and manage their digital presence - and then stays to tend it. We are not a vendor delivering files, but a creative partner invested in the long arc of a brand.",
+    "We work slowly and with care, with a handful of clients we believe in, in a way that looks inevitable - timeless rather than trendy, useful as well as beautiful. Our faith shapes how we work: with honesty, patience, and genuine care for the people we partner with.",
+  ],
+} as const;
+
+/** Studio values (APPROVED editorial values from the export). */
+export const studioValues: { title: string; description: string }[] = [
+  { title: "Craft", description: "Every detail is visible, because it is." },
+  { title: "Partnership", description: "We invest in relationships before projects." },
+  { title: "Clarity", description: "We remove until only the essential remains." },
+  { title: "Warmth", description: "Human, considered, and generous." },
+  { title: "Longevity", description: "We design for years, not seasons." },
+  { title: "Restraint", description: "We do less, but better." },
 ];

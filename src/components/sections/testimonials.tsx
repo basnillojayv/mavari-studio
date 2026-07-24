@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/site/reveal";
-import { testimonials } from "@/data/dev-fixtures";
+import { type TestimonialFixture } from "@/data/content";
 
 /**
  * Testimonials - the exported centered quote stack (blueprint 12 sec 7.2).
@@ -9,7 +9,7 @@ import { testimonials } from "@/data/dev-fixtures";
  * are NOT real; production only returns consent-approved testimonials from Sanity
  * (blueprint 15 Decision 003). Uses figure/blockquote/figcaption semantics.
  */
-export function Testimonials() {
+export function Testimonials({ testimonials }: { testimonials: TestimonialFixture[] }) {
   return (
     <section className="py-[clamp(90px,10vw,140px)]">
       <Container size="editorial" className="max-w-[1100px]">

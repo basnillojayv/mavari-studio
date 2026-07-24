@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/site/reveal";
-import { featuredProjects, type ProjectFixture } from "@/data/dev-fixtures";
+import { type ProjectFixture } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 /**
@@ -59,7 +59,7 @@ function WorkRow({
   );
 }
 
-export function SelectedWork() {
+export function SelectedWork({ projects }: { projects: ProjectFixture[] }) {
   return (
     <section id="work" className="pb-[100px]">
       <Container>
@@ -71,7 +71,7 @@ export function SelectedWork() {
             All projects
           </Link>
         </Reveal>
-        {featuredProjects.map((project, index) => (
+        {projects.map((project, index) => (
           <WorkRow key={project.id} project={project} index={index} flip={index % 2 === 1} />
         ))}
       </Container>
