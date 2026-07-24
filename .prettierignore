@@ -1,0 +1,9 @@
+.next
+node_modules
+blueprints
+coverage
+playwright-report
+test-results
+src/sanity/extract.json
+src/sanity/types.generated.ts
+MAVARI Design System.zip
