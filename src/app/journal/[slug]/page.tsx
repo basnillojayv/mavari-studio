@@ -11,6 +11,8 @@ import { getJournalPostBySlug, getJournalSlugs } from "@/data/content";
 
 type ArticlePageProps = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const slugs = await getJournalSlugs();
   return slugs.map((slug) => ({ slug }));

@@ -18,6 +18,8 @@ const LEAD_CREATIVE_LABEL: Record<string, string> = {
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const slugs = await getProjectSlugs();
   return slugs.map((slug) => ({ slug }));

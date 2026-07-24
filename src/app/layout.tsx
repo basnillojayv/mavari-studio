@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(publicEnvironment.NEXT_PUBLIC_SITE_URL),
   title: {
     default: "MAVARI Creative Studio",
-    template: "%s — MAVARI Creative Studio",
+    template: "%s \u2014 MAVARI Creative Studio",
   },
   description,
   openGraph: {

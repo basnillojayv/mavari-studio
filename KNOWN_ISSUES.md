@@ -1,96 +1,92 @@
-# Known Pre-Deployment Blockers
+# Known Issues & Pre-Launch Requirements
 
 **Status:** open
 **Last updated:** 2026-07-24
+**Branch:** `sprint-2-design-foundation` (not merged, not deployed)
 
-Issues that MUST be resolved before this site is deployed to production. Do not
-paper over the symptoms with placeholder pages or invented content; resolve the
-underlying work. The canonical link destinations below are intentional and must
-not be changed to avoid the temporary 404s.
+Everything not requiring unavailable external access has been implemented,
+verified and committed. The items below need credentials, founder-approved
+content, or a browser/CI environment before launch. Nothing is masked with
+placeholder pages or invented content.
 
-## Blockers
+## 1. Missing credentials (code complete; supply env values - see docs/SANITY_SETUP.md)
 
-### 0. Display font (Agatha) does not render; headings fall back to a serif
+- **Sanity** - schemas, Studio structure, client and typed GROQ queries are done;
+  the site serves development fixtures until `NEXT_PUBLIC_SANITY_PROJECT_ID` +
+  tokens are set and `USING_DEV_FIXTURES` is switched off in
+  `src/data/content.ts`.
+- **Resend** - the enquiry route and adapter are complete; without
+  `RESEND_API_KEY` / `RESEND_FROM_EMAIL` / `RESEND_TO_EMAIL` submissions are
+  accepted but not emailed (safe local behaviour). Needs a verified sending
+  domain and an approved recipient before real delivery.
+- **Analytics** - GA4 loads only in production with `NEXT_PUBLIC_GA_MEASUREMENT_ID`
+  and consent granted. A **consent UI** is still required before launch (consent
+  currently defaults to denied). Vercel Analytics is a one-line add
+  (`@vercel/analytics`).
+- **Site URL** - set `NEXT_PUBLIC_SITE_URL` to the real origin for canonical
+  URLs, sitemap and robots. No production domain is assumed.
 
-The Agatha heading face (`Fonts/agatha-serif-font/agatha.otf`) is Fontself Maker
-output that Chrome's OpenType Sanitizer rejects; the browser then silently uses a
-metrics-adjusted serif, so headings render as a generic serif rather than Agatha.
-Rebuilding it into a clean WOFF2 (CFF desubroutinized, DSIG dropped) did not clear
-it. Body/UI (Geist) is unaffected. Resolution: supply an OTS-clean, web-ready
-Agatha (WOFF2/TTF), or run a proper CFF->glyf (TrueType outline) conversion via a
-font compiler (e.g. fontmake), then re-verify in a browser. Until then every
-page's headings show the fallback serif; this is a single centralized fix.
+## 2. Display font (Agatha) - needs a browser confirmation
 
-### 1. Primary route pages not implemented (currently 404)
+The source `agatha.otf` is Fontself output that Chrome's OTS rejects; headings
+then fall back to a serif. It has been rebuilt to a TrueType-`glyf` WOFF2 via
+`scripts/build-agatha-font.py` (the most OTS-lenient format). This could not be
+pixel-verified here (the Chrome automation extension is unavailable). **Please
+hard-refresh and confirm headings render in Agatha.** If they still fall back,
+supply a web-ready Agatha (WOFF2/TTF) from the foundry.
 
-Top-level routes still linked from the nav/CTAs but not yet built. `/` and `/work`
-are implemented.
+## 3. Content pending founder approval / migration
 
-| Route       | Linked from                                       | Blueprint  |
-| ----------- | ------------------------------------------------- | ---------- |
-| `/studio`   | header/footer nav, "About the studio"             | 12 sec 7.4 |
-| `/journal`  | header/footer nav, Journal cards, "Read all"      | 12 sec 7.6 |
-| `/contact`  | header/footer nav, every "Start a project" action | 12 sec 7.7 |
-| `/services` | Capabilities "Explore"                            | 12 sec 7.5 |
+- **Projects, testimonials, journal entries** are development fixtures from the
+  Claude export (`src/data/dev-fixtures.ts`), clearly marked not production. They
+  are replaced by verified content per `docs/PORTFOLIO_MIGRATION.md` before launch.
+- **Jayvee's portfolio** (17 real projects) is inventoried and mapped; each needs
+  a founder-verified client/year/summary and confirmed asset rights before import.
+  The source "10+ years of experience" claim is unverified - do not publish as-is.
+- **Pamela's portfolio** (Canva) could not be read programmatically (client-side
+  render); a founder-provided export is required. Her Studio presence uses the
+  approved positioning only.
+- **Founder portraits** are placeholders. Use approved founder photography only -
+  never stock or AI-generated.
+- **Contact response-time promise** ("two working days") is the export's copy;
+  confirm and move it to Sanity `globalSettings`.
+- **Studio media / project / journal imagery** are stone placeholders pending CMS
+  images; the immersive band is a flat navy surface (no gradient, Decision 006).
+- **Privacy notice** is a draft describing actual data practices; needs legal
+  review and the confirmed legal entity + retention periods.
+- Unverified footer contact data (Stockholm, hello@mavari.studio) is intentionally
+  omitted pending `globalSettings`.
 
-Detail routes are also pending: `/work/{slug}` (project cards) and `/journal/{slug}`
-(blueprint 15 sec 6). Keep destinations as-is; build the routes before deployment.
+## 4. Testing not fully executed here
 
-### 2. Enquiry panel not implemented
+- **Unit tests run and pass** (Vitest: enquiry schema + content access layer).
+- **Playwright E2E, axe accessibility, and four-viewport visual-regression** specs
+  are authored and typechecked but **not executed** in this environment (they need
+  `npx playwright install` and a running server; visual baselines must be generated
+  and reviewed in a consistent environment). No claim is made that axe or visual
+  regression has passed. Accessibility to date is verified structurally + by the
+  authored axe suite awaiting a run.
 
-The exported "Start a project" action opens a slide-in enquiry panel (blueprint
-11 sec 5.3, `EnquiryPanel`) backed by the lead pipeline (blueprint 24). It is out
-of the current scope, so every "Start a project" action links to `/contact`
-instead. Build the panel (or the Contact route) before deployment.
+## 5. Provisional / deferred (documented, not blocking)
 
-## Content not production-approved (must be replaced before launch)
-
-- **Development fixtures.** Selected Work, Testimonials, and the Journal teaser
-  render mock content from `src/data/home-fixtures.ts` (the export's prototype
-  data - "Nordstrom & Co.", "Elin Nordstrom", etc.). It is NOT real and must be
-  replaced by Sanity queries in Sprint 3 (blueprint 15 secs 4.1 / 4.3 / 4.4;
-  MUST NOT publish fictional case studies or testimonials).
-- **Capabilities disciplines.** The four home capability groupings are the
-  export's prototype buckets (blueprint 10 Decision 005), shown for layout only.
-  The Services page uses the approved nine-service list (blueprint 12 sec 7.5).
-- **Imagery is placeholder.** Selected Work and Journal media are the exported
-  stone blocks, and the immersive band is a flat navy surface (no gradient, per
-  blueprint 13 Decision 006) - all await Sanity images.
-- **Omitted unverified data.** The exported footer "Stockholm - Est. 2026" and
-  `hello@mavari.studio` are intentionally NOT shown; they must come from the
-  Sanity `globalSettings` singleton once verified (blueprint 11 sec 5.2,
-  blueprint 15 sec 5.1).
-
-## Provisional, pending design approval
-
-- **Mobile navigation.** The export has no authored mobile menu. Below `lg` the
-  header uses a provisional accessible disclosure (blueprint 11 Decision 005):
-  button semantics, `aria-expanded` / `aria-controls`, Escape-to-close, focus
-  move-in and return, a simple focus trap, and body-scroll lock, with no
-  speculative animation. It needs final design sign-off. It is also
-  JS-dependent: with JavaScript disabled the mobile menu will not open (the
-  desktop nav is CSS-visible without JS).
-
-## Deferred exported motion (progressive enhancements, not yet built)
-
-Implemented: scroll reveal (no-JS/reduced-motion safe), header scroll-solidify,
-animated underline, and card hover-zoom. Not yet implemented: the intro curtain,
-custom cursor, parallax, the scroll-progress bar, and per-line ("Lines") heading
-reveals. All are optional enhancements (blueprint 13); the page is complete and
-readable without them.
-
-## Testing gaps
-
-- **Automated accessibility and visual-regression testing are not wired**
-  (blueprint 28). Verification to date is structural (headings, labels, roles,
-  landmarks) plus the production build; axe and four-viewport
-  (375 / 768 / 1280 / 1440) visual-regression coverage remain outstanding. This
-  work does **not** claim automated axe or visual-regression coverage.
+- **Mobile navigation** is a provisional accessible disclosure (the export has no
+  authored mobile menu): button semantics, `aria-expanded`/`aria-controls`,
+  Escape-to-close, focus move-in/return, focus trap, body-scroll lock, no
+  speculative animation. Pending final design sign-off (blueprint 11 Decision 005).
+  It is JS-dependent (no-JS mobile users cannot open it).
+- **Enquiry slide-in panel** (blueprint 11 sec 5.3) is not built; all "Start a
+  project" actions link to `/contact` (which exists).
+- **Deferred exported motion**: intro curtain, custom cursor, parallax, scroll
+  progress bar, and per-line heading reveals. Implemented: scroll reveal
+  (no-JS/reduced-motion safe), header scroll-solidify, animated underline, card
+  hover-zoom.
+- **Service detail routes** (`/services/[slug]`) are intentionally not built
+  (blueprint 20 Decision 002 - no thin SEO pages).
 
 ## Notes
 
-- The hydration warning observed in dev (an `inject_newsvd` attribute on
-  `<body>`) is injected by an external browser extension, not by the application;
-  the server HTML is clean. React's hydration diagnostics are intentionally
-  preserved (no `suppressHydrationWarning`) so genuine future mismatches stay
-  visible.
+- The dev-only `inject_newsvd` hydration warning is injected by an external browser
+  extension, not the app. `suppressHydrationWarning` is intentionally NOT used so
+  genuine hydration problems stay visible.
+- The in-memory enquiry rate limiter is best-effort; production needs a durable
+  shared store (KV/Redis).
