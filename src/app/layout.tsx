@@ -6,8 +6,10 @@ import { publicEnvironment } from "@/lib/env";
 import "./globals.css";
 
 // Agatha display face. The source OTF (Fontself Maker output) is rejected by
-// Chrome's OpenType Sanitizer and silently falls back to a serif, so it is
-// rebuilt into a clean, OTS-safe WOFF2 (CFF desubroutinized, DSIG dropped).
+// Chrome's OpenType Sanitizer and silently falls back to a serif. It is rebuilt
+// into a WOFF2 with TrueType (glyf) outlines converted from the original CFF via
+// cu2qu, with the DSIG table dropped - the most OTS-lenient format. See
+// scripts/build-agatha-font.py and KNOWN_ISSUES.md.
 const agata = localFont({
   src: "./fonts/agata.woff2",
   variable: "--font-agata",
