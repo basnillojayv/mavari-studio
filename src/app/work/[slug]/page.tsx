@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Container } from "@/components/ui/container";
 import { Breadcrumb } from "@/components/content/breadcrumb";
+import { Button } from "@/components/ui/button";
+import { EditorialSplit } from "@/components/ui/editorial-split";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Section } from "@/components/ui/section";
 import { getProjectBySlug, getProjectSlugs } from "@/data/content";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +23,43 @@ const LEAD_CREATIVE_LABEL: Record<string, string> = {
 };
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
+
+const portableTextComponents: PortableTextComponents = {
+  block: {
+    h2: ({ children }) => (
+      <h2 className="text-navy mt-[clamp(42px,6vw,72px)] mb-5 text-[clamp(2rem,4vw,3.4rem)] leading-[1.04] tracking-[-0.02em] first:mt-0">
+        {children}
+      </h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className="text-navy mt-10 mb-4 text-[clamp(1.5rem,2.5vw,2.25rem)] leading-[1.1]">
+        {children}
+      </h3>
+    ),
+    normal: ({ children }) => (
+      <p className="text-text-muted mb-5 max-w-[40em] text-[16px] leading-[1.75] last:mb-0">
+        {children}
+      </p>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className="border-sand-400 text-navy font-display my-10 border-l pl-6 text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.2]">
+        {children}
+      </blockquote>
+    ),
+  },
+  list: {
+    bullet: ({ children }) => (
+      <ul className="text-text-muted my-6 list-disc space-y-2 pl-5 text-[16px] leading-[1.7]">
+        {children}
+      </ul>
+    ),
+    number: ({ children }) => (
+      <ol className="text-text-muted my-6 list-decimal space-y-2 pl-5 text-[16px] leading-[1.7]">
+        {children}
+      </ol>
+    ),
+  },
+};
 
 // Keep post-build Sanity publishing and draft preview routable. Missing or
 // archived slugs still resolve through the shared getter and call notFound().
@@ -45,6 +87,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
+  const gallery = (project.gallery ?? []).filter((image) => image.src !== project.imageSrc);
 
   return (
     <>
@@ -74,6 +117,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <span className="text-navy">{LEAD_CREATIVE_LABEL[project.leadCreative]}</span>
               </p>
             )}
+            {project.projectUrl && (
+              <Button asChild variant="secondary" size="lg" className="mt-8">
+                <a href={project.projectUrl} target="_blank" rel="noreferrer">
+                  Visit published website
+                  <ArrowUpRight size={17} strokeWidth={1.5} />
+                </a>
+              </Button>
+            )}
           </Container>
         </section>
         <section className="pb-[clamp(60px,7vw,110px)]">
@@ -93,19 +144,110 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 className="object-cover"
               />
             </div>
-            <div className="mx-auto mt-[clamp(60px,8vw,110px)] max-w-[var(--layout-reading)]">
-              <p className="text-text-muted text-[16px] leading-[1.7]">
-                The full case study for this project is authored in the CMS. This page renders its
-                verified summary and attribution; the detailed story and imagery are pending.
-              </p>
-              <Link
-                href="/work"
-                className="mv-underline text-navy mt-8 inline-flex items-center gap-[9px] text-[13px]"
-              >
-                <ArrowLeft className="mv-arrow" size={16} strokeWidth={1.5} />
-                Back to all work
-              </Link>
-            </div>
+          </Container>
+        </section>
+        {project.body && project.body.length > 0 && (
+          <Section tone="paper">
+            <Container size="editorial">
+              <EditorialSplit ratio="label-content">
+                <Eyebrow number="01" rule tone="olive">
+                  Case study
+                </Eyebrow>
+                <div className="max-w-[var(--layout-reading)]">
+                  <PortableText value={project.body} components={portableTextComponents} />
+                </div>
+              </EditorialSplit>
+            </Container>
+          </Section>
+        )}
+        {(project.contribution?.length || project.creditLine || project.clientName) && (
+          <Section tone="inverse" spacing="compact">
+            <Container size="editorial">
+              <EditorialSplit ratio="label-content">
+                <Eyebrow number="02" rule tone="on-dark">
+                  Project details
+                </Eyebrow>
+                <div className="grid gap-10 md:grid-cols-2">
+                  {project.contribution && project.contribution.length > 0 && (
+                    <div>
+                      <h2 className="text-text-on-dark text-[clamp(1.6rem,2.8vw,2.4rem)]">
+                        Contribution
+                      </h2>
+                      <ul className="border-line-on-dark mt-5 border-t">
+                        {project.contribution.map((item) => (
+                          <li
+                            key={item}
+                            className="border-line-on-dark text-text-on-dark-muted border-b py-3 text-[14px]"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div>
+                    <h2 className="text-text-on-dark text-[clamp(1.6rem,2.8vw,2.4rem)]">Context</h2>
+                    <dl className="border-line-on-dark mt-5 border-t text-[14px]">
+                      {project.clientName && (
+                        <div className="border-line-on-dark grid grid-cols-[110px_1fr] gap-4 border-b py-3">
+                          <dt className="text-text-on-dark-muted">Organization</dt>
+                          <dd className="text-text-on-dark">{project.clientName}</dd>
+                        </div>
+                      )}
+                      {project.creditLine && (
+                        <div className="border-line-on-dark grid grid-cols-[110px_1fr] gap-4 border-b py-3">
+                          <dt className="text-text-on-dark-muted">Credit</dt>
+                          <dd className="text-text-on-dark">{project.creditLine}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </div>
+                </div>
+              </EditorialSplit>
+            </Container>
+          </Section>
+        )}
+        {gallery.length > 0 && (
+          <Section spacing="compact">
+            <Container>
+              <Eyebrow number="03" rule tone="olive">
+                Project gallery
+              </Eyebrow>
+              <div className="mt-[clamp(32px,5vw,64px)] space-y-[clamp(24px,4vw,48px)]">
+                {gallery.map((image, index) => (
+                  <div
+                    key={`${image.src}-${index}`}
+                    className={cn(
+                      "relative overflow-hidden bg-stone-300",
+                      image.aspect === "tall"
+                        ? "mx-auto aspect-[4/5] max-w-[760px]"
+                        : image.aspect === "square"
+                          ? "mx-auto aspect-square max-w-[900px]"
+                          : "aspect-[16/10]",
+                    )}
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes={image.aspect === "tall" ? "760px" : "100vw"}
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+        <section className="py-[clamp(60px,7vw,100px)]">
+          <Container size="reading">
+            <Link
+              href="/work"
+              className="mv-underline text-navy inline-flex items-center gap-[9px] text-[13px]"
+            >
+              <ArrowLeft className="mv-arrow" size={16} strokeWidth={1.5} />
+              Back to all work
+            </Link>
           </Container>
         </section>
       </main>

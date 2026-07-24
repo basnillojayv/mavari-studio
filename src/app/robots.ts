@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { publicEnvironment } from "@/lib/env";
+import { USING_DEV_FIXTURES } from "@/data/content";
 
 /**
  * Robots (blueprint 20 sec 8, blueprint 25). Allow crawling of public routes;
@@ -12,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/specimen"],
+      disallow: ["/api/", "/specimen", ...(USING_DEV_FIXTURES ? ["/journal"] : [])],
     },
     sitemap: `${base}/sitemap.xml`,
   };

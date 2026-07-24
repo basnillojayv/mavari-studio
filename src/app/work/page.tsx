@@ -12,9 +12,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * Work - the exported Work page (blueprint 12 sec 7.3): page hero over an
- * alternating project index. Projects are development fixtures, not real
- * clients (see src/data/dev-fixtures.ts).
+ * Work - the owner-approved Work page (blueprint 12 sec 7.3): page hero over a
+ * responsive, filtered project tile index. Projects are verified founder-portfolio records;
+ * attribution remains secondary and no pre-MAVARI organization is presented as
+ * a MAVARI client (see docs/PORTFOLIO_MIGRATION.md).
  */
 export default async function WorkPage() {
   const [hero, projects] = await Promise.all([getPageContent("workIndexPage"), getProjects()]);

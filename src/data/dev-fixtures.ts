@@ -10,10 +10,12 @@
  * Two kinds of content live here, clearly labelled:
  *  - APPROVED: services, engagement models, founders, studio story/values.
  *    Real, on-brand content adapted to MAVARI's editorial tone. Not fabricated.
- *  - MOCK (prototype, NOT production-approved): projects, testimonials, journal
- *    entries taken from the Claude Design export. These must be replaced by
- *    verified content (Sanity / founder-portfolio migration) before launch
- *    (blueprint 10 Decision 005, blueprint 15 sec 9).
+ *  - MIGRATED: projects audited from the founders' published portfolio sites.
+ *    Their visuals and names are verified; founder/client/agency permissions
+ *    still require final review before production publishing.
+ *  - MOCK (prototype, NOT production-approved): journal entries taken from the
+ *    Claude Design export. These must be replaced before launch (blueprint 10
+ *    Decision 005, blueprint 15 sec 9).
  *
  * Non-ASCII characters use \u escapes so the source stays plain ASCII.
  * ============================================================================
@@ -21,7 +23,7 @@
 
 /* ------------------------------------------------------------------ projects */
 
-/** Maps from Sanity `project` (blueprint 15 sec 4.1). MOCK until migration. */
+/** Maps from Sanity `project` (blueprint 15 sec 4.1). */
 export interface ProjectFixture {
   id: string;
   slug: string;
@@ -36,6 +38,47 @@ export interface ProjectFixture {
   imageAlt: string;
   /** Optional attribution (blueprint project model extension). */
   leadCreative?: "jayvee" | "pamela" | "collaboration";
+  clientName?: string;
+  projectUrl?: string;
+  creditLine?: string;
+  contribution?: string[];
+  body?: ProjectBodyBlock[];
+  gallery?: ProjectGalleryImage[];
+}
+
+export interface ProjectBodyBlock {
+  _type: "block";
+  _key: string;
+  style: "normal" | "h2";
+  markDefs: [];
+  children: [
+    {
+      _type: "span";
+      _key: string;
+      text: string;
+      marks: [];
+    },
+  ];
+}
+
+export interface ProjectGalleryImage {
+  src: string;
+  alt: string;
+  aspect?: "wide" | "tall" | "square";
+}
+
+function projectBlock(
+  key: string,
+  style: ProjectBodyBlock["style"],
+  text: string,
+): ProjectBodyBlock {
+  return {
+    _type: "block",
+    _key: key,
+    style,
+    markDefs: [],
+    children: [{ _type: "span", _key: `${key}-span`, text, marks: [] }],
+  };
 }
 
 export const projects: ProjectFixture[] = [
@@ -44,57 +87,560 @@ export const projects: ProjectFixture[] = [
     slug: "harbor-institute",
     title: "Harbor Institute",
     titleLines: ["Harbor", "Institute"],
-    category: "Website Design \u00b7 Web Development",
+    category: "Website Design \u00b7 UI/UX",
     year: "",
-    summary: "Website design work presented in Jayvee's founder portfolio.",
+    summary:
+      "An education-focused website concept presented through a coordinated system of clear, structured desktop page layouts.",
     aspect: "wide",
     featured: true,
-    imageSrc: "/projects/jayvee/harbor-institute.jpg",
+    imageSrc: "/projects/jayvee/web-concepts/harbor-institute.jpg",
     imageAlt: "Harbor Institute website design presented across desktop layouts",
     leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+    contribution: ["Website design concept", "UI/UX direction", "Desktop page system"],
+    body: [
+      projectBlock("harbor-1", "h2", "A structured digital concept"),
+      projectBlock(
+        "harbor-2",
+        "normal",
+        "The founder portfolio presents Harbor Institute as a coordinated family of desktop pages. The work is led by clear content hierarchy, repeatable modules, and a restrained visual language suited to an education-focused organization.",
+      ),
+      projectBlock("harbor-3", "h2", "Designed as one system"),
+      projectBlock(
+        "harbor-4",
+        "normal",
+        "Rather than treating each screen as an isolated composition, the concept carries navigation, typography, image treatment, and section rhythm across the page set. That consistency is the central strength of the work shown.",
+      ),
+    ],
+    gallery: [
+      {
+        src: "/projects/jayvee/web-concepts/harbor-institute.jpg",
+        alt: "Harbor Institute desktop website layouts arranged as a complete page system",
+        aspect: "wide",
+      },
+    ],
   },
   {
     id: "fixture-project-2",
     slug: "people-for-housing",
     title: "People for Housing",
     titleLines: ["People for", "Housing"],
-    category: "Website Design \u00b7 Web Development",
+    category: "Website Design \u00b7 UI/UX",
     year: "",
-    summary: "Website design work presented in Jayvee's founder portfolio.",
+    summary:
+      "A housing-focused website concept pairing direct public-service messaging with a structured, approachable interface.",
     aspect: "wide",
     featured: true,
-    imageSrc: "/projects/jayvee/people-for-housing.jpg",
+    imageSrc: "/projects/jayvee/web-concepts/people-for-housing.jpg",
     imageAlt: "People for Housing website design presented across desktop layouts",
     leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+    contribution: [
+      "Website design concept",
+      "Information hierarchy",
+      "Responsive design direction",
+    ],
+    body: [
+      projectBlock("housing-1", "h2", "Making public information easier to follow"),
+      projectBlock(
+        "housing-2",
+        "normal",
+        "People for Housing is presented as a civic-minded website concept with direct messaging, prominent action pathways, and an interface designed to make a complex public issue feel more approachable.",
+      ),
+      projectBlock("housing-3", "h2", "Clarity before decoration"),
+      projectBlock(
+        "housing-4",
+        "normal",
+        "The visible design work prioritizes readable sections, repeated content patterns, and a confident campaign voice. The result is a concept that communicates urgency without losing structure or usability.",
+      ),
+    ],
+    gallery: [
+      {
+        src: "/projects/jayvee/web-concepts/people-for-housing.jpg",
+        alt: "People for Housing desktop website layouts showing campaign messaging and page structure",
+        aspect: "wide",
+      },
+    ],
   },
   {
     id: "fixture-project-3",
-    slug: "social-media-design-collection",
-    title: "Social Media Design Collection",
-    titleLines: ["Social Media", "Design Collection"],
-    category: "Creative Marketing \u00b7 Canva Graphic Design",
+    slug: "vietrise",
+    title: "VietRISE",
+    titleLines: ["VietRISE"],
+    category: "Website Design \u00b7 Web Development",
     year: "",
     summary:
-      "Selected social media graphics for businesses and brands across food, beauty, wellness, and marketing.",
+      "A community-focused website production contribution supporting programs, campaigns, resources, events, and ways to act.",
     aspect: "wide",
-    featured: true,
-    imageSrc: "/projects/pamela/social-media-design.jpg",
-    imageAlt: "A social media campaign design featuring food photography and editorial typography",
-    leadCreative: "pamela",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/vietrise.jpg",
+    imageAlt: "VietRISE website homepage shown in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "VietRISE",
+    projectUrl: "https://vietrise.org/",
+    creditLine:
+      "Founder portfolio contribution \u00b7 Lead creative: Jayvee \u00b7 Site managed by The Meraki Collective",
+    contribution: [
+      "Website production contribution",
+      "WordPress and Elementor implementation",
+      "Responsive page templates",
+    ],
+    body: [
+      projectBlock("vietrise-1", "h2", "A digital home for public action"),
+      projectBlock(
+        "vietrise-2",
+        "normal",
+        "VietRISE organizes alongside working-class Vietnamese and immigrant communities in Orange County. Its website brings mission, programs, campaigns, events, resources, and participation pathways into one navigable public system.",
+      ),
+      projectBlock("vietrise-3", "h2", "Founder work, carried forward honestly"),
+      projectBlock(
+        "vietrise-4",
+        "normal",
+        "Jayvee's founder portfolio presents VietRISE as a website production project. MAVARI includes it as selected founder work, preserves the published site credit, and does not present the organization as a MAVARI client engagement.",
+      ),
+    ],
+    gallery: [
+      {
+        src: "/projects/jayvee/websites/vietrise.jpg",
+        alt: "VietRISE homepage with community imagery, programs, and calls to action",
+        aspect: "wide",
+      },
+    ],
   },
   {
     id: "fixture-project-4",
+    slug: "food-brand-social-refresh",
+    title: "Food Brand Social Refresh",
+    titleLines: ["Food Brand", "Social Refresh"],
+    category: "Creative Marketing \u00b7 Social Media Management",
+    year: "",
+    summary:
+      "An Instagram content refresh bringing a familiar food brand into a more cohesive direction aligned with its evolving business.",
+    aspect: "wide",
+    featured: true,
+    imageSrc: "/projects/pamela/food-brand-social-refresh-source.jpg",
+    imageAlt: "A grid of coordinated food-brand Instagram graphics and promotional posts",
+    leadCreative: "pamela",
+    clientName: "Client name withheld",
+    creditLine: "Selected founder work \u00b7 Lead creative: Pamela",
+    contribution: ["Content direction", "Instagram visual system", "Canva graphic design"],
+    body: [
+      projectBlock("food-1", "h2", "Refreshing a familiar feed"),
+      projectBlock(
+        "food-2",
+        "normal",
+        "Pamela's source portfolio describes the work as a visual refresh for a well-loved brand moving in a new business direction. The selected posts bring promotions, products, and seasonal messages into a more recognizable Instagram presence.",
+      ),
+      projectBlock("food-3", "h2", "A system, not isolated posts"),
+      projectBlock(
+        "food-4",
+        "normal",
+        "The strongest through-line is consistency: repeated type treatments, a controlled colour palette, food-led photography, and flexible templates that let different messages still feel like one brand.",
+      ),
+    ],
+    gallery: [
+      {
+        src: "/projects/pamela/food-brand-social-refresh-source.jpg",
+        alt: "Food-brand social refresh showing coordinated Instagram posts",
+        aspect: "wide",
+      },
+      {
+        src: "/projects/pamela/sg-social-campaign-collection-source.jpg",
+        alt: "Additional social campaign graphics created for a Singapore-based client",
+        aspect: "wide",
+      },
+    ],
+  },
+  {
+    id: "fixture-project-5",
+    slug: "be-a-blessing-brand-identity",
+    title: "Be a Blessing",
+    titleLines: ["Be a", "Blessing"],
+    category: "Brand Identity \u00b7 Canva Graphic Design",
+    year: "",
+    summary:
+      "A calm identity concept built around a leaf-and-bird mark, an earthy olive palette, and a restrained editorial mood board.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/pamela/be-a-blessing-brand-identity.jpg",
+    imageAlt:
+      "Be a Blessing brand identity board with logo, colour palette, typography, and mood board",
+    leadCreative: "pamela",
+    creditLine: "Selected founder work \u00b7 Lead creative: Pamela",
+    contribution: ["Logo direction", "Colour palette", "Typography selection", "Mood board"],
+    body: [
+      projectBlock("blessing-1", "h2", "An identity built around calm growth"),
+      projectBlock(
+        "blessing-2",
+        "normal",
+        "The Be a Blessing concept combines a simple bird-and-leaf symbol with quiet typography and an olive-led palette. The visual direction is warm and reflective without becoming ornate.",
+      ),
+      projectBlock("blessing-3", "h2", "From mark to atmosphere"),
+      projectBlock(
+        "blessing-4",
+        "normal",
+        "The accompanying mood board extends the identity beyond the logo through natural textures, soft neutrals, deep greens, and editorial imagery. Together, the elements establish a coherent starting point for future brand applications.",
+      ),
+    ],
+    gallery: [
+      {
+        src: "/projects/pamela/be-a-blessing-brand-identity.jpg",
+        alt: "Be a Blessing logo applications, palette, typography, and visual mood board",
+        aspect: "wide",
+      },
+    ],
+  },
+  {
+    id: "fixture-project-6",
+    slug: "occcopico",
+    title: "OCCCOPICO",
+    titleLines: ["OCCCOPICO"],
+    category: "Website Design \u00b7 UI/UX",
+    year: "",
+    summary:
+      "A multi-page website design concept presented in Jayvee's founder portfolio and migrated with its original visual evidence.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/web-concepts/occcopico.jpg",
+    imageAlt: "OCCCOPICO website design presented across desktop layouts",
+    leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-7",
+    slug: "sierra-lobo",
+    title: "Sierra Lobo",
+    titleLines: ["Sierra Lobo"],
+    category: "Website Design \u00b7 UI/UX",
+    year: "",
+    summary:
+      "A multi-page website design concept presented in Jayvee's founder portfolio and migrated with its original visual evidence.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/web-concepts/sierra-lobo.jpg",
+    imageAlt: "Sierra Lobo website design presented across desktop layouts",
+    leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-8",
+    slug: "lenahan-law",
+    title: "Lenahan Law",
+    titleLines: ["Lenahan", "Law"],
+    category: "Website Design \u00b7 UI/UX",
+    year: "",
+    summary:
+      "A legal-sector website design concept presented in Jayvee's founder portfolio and preserved as selected founder work.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/web-concepts/lenahan-law.jpg",
+    imageAlt: "Lenahan Law website design presented across desktop layouts",
+    leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-9",
+    slug: "regent",
+    title: "Regent",
+    titleLines: ["Regent"],
+    category: "Website Design \u00b7 UI/UX",
+    year: "",
+    summary:
+      "A multi-page website design concept presented in Jayvee's founder portfolio and migrated with its original visual evidence.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/web-concepts/regent.jpg",
+    imageAlt: "Regent website design presented across desktop layouts",
+    leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-10",
     slug: "happening-now-with-hammer",
     title: "Happening Now with Hammer",
     titleLines: ["Happening Now", "with Hammer"],
-    category: "Website Design",
+    category: "Website Design \u00b7 UI/UX",
     year: "",
-    summary: "Website design work presented in Jayvee's founder portfolio.",
+    summary:
+      "A media-focused website design concept presented in Jayvee's founder portfolio and preserved as selected founder work.",
     aspect: "wide",
     featured: false,
-    imageSrc: "/projects/jayvee/happening-now-with-hammer.jpg",
+    imageSrc: "/projects/jayvee/web-concepts/happening-now-with-hammer.jpg",
     imageAlt: "Happening Now with Hammer website design presented across desktop layouts",
     leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-11",
+    slug: "oc-mecca",
+    title: "OC MECCA",
+    titleLines: ["OC MECCA"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "A website production contribution for a multi-ethnic community collaborative, organizing programs, services, and resources.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/oc-mecca.jpg",
+    imageAlt: "OC MECCA website homepage shown in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "OC MECCA",
+    projectUrl: "https://ocmecca.org/",
+    creditLine:
+      "Founder portfolio contribution \u00b7 Lead creative: Jayvee \u00b7 Published site credits Excelsior Creative",
+  },
+  {
+    id: "fixture-project-12",
+    slug: "asian-american-museum-great-park",
+    title: "Asian American Museum at Great Park",
+    titleLines: ["Asian American Museum", "at Great Park"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "A museum website production contribution presenting vision, cultural pillars, events, media, and donation pathways.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/aa-museum-gp.jpg",
+    imageAlt: "Asian American Museum at Great Park website homepage in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "Asian American Museum at Great Park",
+    projectUrl: "https://aamuseumgp.org/",
+    creditLine:
+      "Founder portfolio contribution \u00b7 Lead creative: Jayvee \u00b7 Published site credits Excelsior Creative",
+  },
+  {
+    id: "fixture-project-13",
+    slug: "strata-expanse",
+    title: "Strata Expanse",
+    titleLines: ["Strata", "Expanse"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "Corporate website production work presented in Jayvee's founder portfolio and migrated with the original site capture.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/strata-expanse.jpg",
+    imageAlt: "Strata Expanse website homepage shown in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "Strata Expanse",
+    projectUrl: "https://strataexpanse.com/",
+    creditLine: "Founder portfolio contribution \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-14",
+    slug: "anaheim-community-foundation",
+    title: "Anaheim Community Foundation",
+    titleLines: ["Anaheim Community", "Foundation"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "Foundation website production work presented in Jayvee's founder portfolio and migrated with the original site capture.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/anaheim-community-foundation.jpg",
+    imageAlt: "Anaheim Community Foundation website homepage in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "Anaheim Community Foundation",
+    projectUrl: "https://anaheimcf.org/",
+    creditLine: "Founder portfolio contribution \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-15",
+    slug: "devoted-to-design-foundation",
+    title: "Devoted to Design Foundation",
+    titleLines: ["Devoted to Design", "Foundation"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "Foundation website production work presented in Jayvee's founder portfolio and migrated with the original site capture.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/devoted-to-design-foundation.jpg",
+    imageAlt: "Devoted to Design Foundation website homepage in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "Devoted to Design Foundation",
+    projectUrl: "https://devotedtodesignfoundation.org/",
+    creditLine: "Founder portfolio contribution \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-16",
+    slug: "oc-fellows",
+    title: "OC Fellows",
+    titleLines: ["OC Fellows"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "Nonprofit website production work presented in Jayvee's founder portfolio and migrated with the original site capture.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/oc-fellows.jpg",
+    imageAlt: "OC Fellows website homepage shown in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "OC Fellows",
+    projectUrl: "https://ocfellows.org/",
+    creditLine: "Founder portfolio contribution \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-17",
+    slug: "terrorism-law",
+    title: "Terrorism Law",
+    titleLines: ["Terrorism", "Law"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "Legal-sector website production work presented in Jayvee's founder portfolio and migrated with the original site capture.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/terrorism-law.jpg",
+    imageAlt: "Terrorism Law website homepage shown in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "Terrorism Law",
+    projectUrl: "https://terrorismlaw.com/",
+    creditLine: "Founder portfolio contribution \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-18",
+    slug: "susan-choi-law",
+    title: "Susan Choi Law",
+    titleLines: ["Susan Choi", "Law"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "Legal-sector website production work presented in Jayvee's founder portfolio and migrated with the original site capture.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/susan-choi-law.jpg",
+    imageAlt: "Susan Choi Law website homepage shown in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "Susan Choi Law",
+    projectUrl: "https://susanchoi.law/",
+    creditLine: "Founder portfolio contribution \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-19",
+    slug: "mkc-law",
+    title: "MKC Law",
+    titleLines: ["MKC Law"],
+    category: "Website Design \u00b7 Web Development",
+    year: "",
+    summary:
+      "Legal-sector website production work presented in Jayvee's founder portfolio and migrated with the original site capture.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/websites/mkc-law.jpg",
+    imageAlt: "MKC Law website homepage shown in a desktop browser capture",
+    leadCreative: "jayvee",
+    clientName: "MKC Law",
+    projectUrl: "https://mkc-law.com/",
+    creditLine: "Founder portfolio contribution \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-20",
+    slug: "kaur-migration-social-campaigns",
+    title: "Kaur Migration Social Campaigns",
+    titleLines: ["Kaur Migration", "Social Campaigns"],
+    category: "Creative Marketing \u00b7 Canva Graphic Design",
+    year: "",
+    summary:
+      "A coordinated collection of migration-services social graphics presented in Jayvee's founder portfolio across five campaign designs.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/social/kaur-migration-01.jpg",
+    imageAlt: "Kaur Migration social media campaign design",
+    leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+    gallery: [
+      {
+        src: "/projects/jayvee/social/kaur-migration-01.jpg",
+        alt: "Kaur Migration social campaign design one",
+        aspect: "wide",
+      },
+      {
+        src: "/projects/jayvee/social/kaur-migration-02.jpg",
+        alt: "Kaur Migration social campaign design two",
+        aspect: "wide",
+      },
+      {
+        src: "/projects/jayvee/social/kaur-migration-03.jpg",
+        alt: "Kaur Migration social campaign design three",
+        aspect: "wide",
+      },
+      {
+        src: "/projects/jayvee/social/kaur-migration-04.jpg",
+        alt: "Kaur Migration social campaign design four",
+        aspect: "wide",
+      },
+      {
+        src: "/projects/jayvee/social/kaur-migration-05.jpg",
+        alt: "Kaur Migration social campaign design five",
+        aspect: "wide",
+      },
+    ],
+  },
+  {
+    id: "fixture-project-21",
+    slug: "community-education-australia-social-design",
+    title: "Community Education Australia",
+    titleLines: ["Community Education", "Australia"],
+    category: "Creative Marketing \u00b7 Canva Graphic Design",
+    year: "",
+    summary:
+      "A social campaign design for an education organization, migrated from Jayvee's founder portfolio with its original visual evidence.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/social/community-education-australia.jpg",
+    imageAlt: "Community Education Australia social media campaign design",
+    leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-22",
+    slug: "elite-training-institute-social-design",
+    title: "Elite Training Institute",
+    titleLines: ["Elite Training", "Institute"],
+    category: "Creative Marketing \u00b7 Canva Graphic Design",
+    year: "",
+    summary:
+      "A social campaign design for a training organization, migrated from Jayvee's founder portfolio with its original visual evidence.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/jayvee/social/elite-training-institute.jpg",
+    imageAlt: "Elite Training Institute social media campaign design",
+    leadCreative: "jayvee",
+    creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
+  },
+  {
+    id: "fixture-project-23",
+    slug: "sg-social-campaign-collection",
+    title: "Singapore Social Campaign Collection",
+    titleLines: ["Singapore Social", "Campaign Collection"],
+    category: "Social Media Management \u00b7 Canva Graphic Design",
+    year: "",
+    summary:
+      "A varied set of campaign graphics for a Singapore-based client, spanning recognition posts, events, education, and promotions.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/pamela/sg-social-campaign-collection-source.jpg",
+    imageAlt: "A collection of social campaign graphics created for a Singapore-based client",
+    leadCreative: "pamela",
+    clientName: "Client name withheld",
+    creditLine: "Selected founder work \u00b7 Lead creative: Pamela",
+  },
+  {
+    id: "fixture-project-24",
+    slug: "post-ads-collection",
+    title: "Post Ads Collection",
+    titleLines: ["Post Ads", "Collection"],
+    category: "Creative Marketing \u00b7 Canva Graphic Design",
+    year: "",
+    summary:
+      "Selected promotional graphics across wellness, beauty, coaching, real estate, food, retail, and personal-brand categories.",
+    aspect: "wide",
+    featured: false,
+    imageSrc: "/projects/pamela/post-ads-collection-source.jpg",
+    imageAlt: "A collection of promotional social graphics across several industries",
+    leadCreative: "pamela",
+    creditLine: "Selected founder work \u00b7 Lead creative: Pamela",
   },
 ];
 
@@ -423,6 +969,8 @@ export interface FounderProfile {
   bio: string;
   portraitSrc: string;
   portraitAlt: string;
+  instagramUrl?: string;
+  instagramHandle?: string;
 }
 
 export const founders: FounderProfile[] = [
@@ -441,6 +989,8 @@ export const founders: FounderProfile[] = [
     bio: "Jayvee leads design and build - brand identity, websites, and the systems that hold them together, from first sketch to a maintainable, accessible product.",
     portraitSrc: "/founders/jayvee-basnillo.png",
     portraitAlt: "Portrait of Jayvee Basnillo",
+    instagramUrl: "https://www.instagram.com/jaiivii/",
+    instagramHandle: "@jaiivii",
   },
   {
     id: "founder-pamela",
@@ -457,6 +1007,8 @@ export const founders: FounderProfile[] = [
     bio: "Pamela leads marketing and story - campaigns, social, and the everyday presence that keeps a brand alive and speaking clearly to the people it is for.",
     portraitSrc: "/founders/pamela-basnillo.jpg",
     portraitAlt: "Portrait of Pamela Basnillo",
+    instagramUrl: "https://www.instagram.com/pamsiepixie3o/",
+    instagramHandle: "@pamsiepixie3o",
   },
 ];
 

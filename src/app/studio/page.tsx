@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -7,6 +6,7 @@ import { PageHero, PageHeroLines } from "@/components/sections/page-hero";
 import { StudioStory } from "@/components/sections/studio-story";
 import { ValuesGrid } from "@/components/sections/values-grid";
 import { FoundersGrid } from "@/components/sections/founders-grid";
+import { StudioMedia } from "@/components/sections/studio-media";
 import { getFounders, getPageContent, getStudioContent } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -38,16 +38,7 @@ export default async function StudioPage() {
           title={<PageHeroLines lines={hero.heroLines} />}
           lead={hero.lead}
         />
-        <div className="relative h-[70svh] w-full overflow-hidden bg-stone-300" role="presentation">
-          <Image
-            src="/projects/jayvee/happening-now-with-hammer.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover"
-          />
-        </div>
+        <StudioMedia />
         <StudioStory story={story} />
         <ValuesGrid values={values} />
         <FoundersGrid founders={founders} />

@@ -6,10 +6,12 @@ import { PageHero, PageHeroLines } from "@/components/sections/page-hero";
 import { JournalFeature } from "@/components/sections/journal-feature";
 import { JournalGrid } from "@/components/sections/journal-grid";
 import { getFeaturedJournalPost, getJournalPosts, getPageContent } from "@/data/content";
+import { USING_DEV_FIXTURES } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Journal",
   description: "Notes on craft, restraint and building brands for the long term.",
+  robots: USING_DEV_FIXTURES ? { index: false, follow: false } : undefined,
 };
 
 /**

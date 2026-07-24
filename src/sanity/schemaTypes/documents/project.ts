@@ -58,6 +58,21 @@ export const project = defineType({
       group: "content",
       validation: (rule) => rule.required(),
     }),
+    defineField({
+      name: "clientName",
+      title: "Client / organization name",
+      type: "string",
+      group: "content",
+      description:
+        "Optional public display name. Use “Client name withheld” when the source portfolio intentionally keeps it private.",
+    }),
+    defineField({
+      name: "projectUrl",
+      title: "Published project URL",
+      type: "url",
+      group: "content",
+      validation: (rule) => rule.uri({ scheme: ["https"] }),
+    }),
     defineField({ name: "featured", type: "boolean", group: "content", initialValue: false }),
     defineField({ name: "sortOrder", type: "number", group: "content" }),
     defineField({
@@ -96,6 +111,22 @@ export const project = defineType({
       type: "string",
       group: "attribution",
       options: { list: LEAD_CREATIVE_OPTIONS as unknown as { title: string; value: string }[] },
+    }),
+    defineField({
+      name: "creditLine",
+      title: "Public credit line",
+      type: "string",
+      group: "attribution",
+      description:
+        "Public-facing founder, collaborator, or agency credit. Preserve published credits for pre-MAVARI founder work.",
+    }),
+    defineField({
+      name: "contribution",
+      title: "Contribution",
+      type: "array",
+      group: "attribution",
+      of: [{ type: "string" }],
+      validation: (rule) => rule.unique(),
     }),
 
     // Migration metadata (internal only - exclude from public queries)

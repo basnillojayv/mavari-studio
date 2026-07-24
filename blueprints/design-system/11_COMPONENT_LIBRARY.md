@@ -3,7 +3,7 @@
 # Component Library
 
 **Document:** 11_COMPONENT_LIBRARY.md  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Approved for implementation  
 **Owner:** MAVARI Creative Studio  
 **Last Updated:** 2026-07-24  
@@ -162,7 +162,7 @@ The exported modal is a centered paper panel up to `520px`, with navy scrim at 4
 - Fixed at the top with `z-index: 40`.
 - Inner maximum width `1320px`.
 - Padding `22px` vertically and shared page gutters horizontally.
-- Wordmark height `19px`.
+- Wordmark height `25px` (owner-approved 30% increase from the exported `19px`).
 - Geist navigation `13.5px` with fluid `18–34px` gaps.
 - After 60px scroll: linen at 82% opacity, 12px blur, subtle saturation, and hairline bottom border.
 - Desktop action: primary small “Start a project”.
@@ -208,7 +208,7 @@ Implement these compositions; do not invent alternative layouts:
 | ------------------- | ----------------------------------------------------------- |
 | HomeHero            | full viewport, large two-line display, lead and two actions |
 | Manifesto           | 220px label rail plus 2.4fr statement                       |
-| SelectedWork        | alternating wide image and 34% text                         |
+| SelectedWork        | three-case-study pinned editorial sequence                   |
 | CapabilitiesList    | numbered four-column editorial rows                         |
 | ProcessSection      | navy four-step three-column rows                            |
 | ImmersiveMediaBand  | 82vh full-width media with flat scrim and display line      |
@@ -216,7 +216,7 @@ Implement these compositions; do not invent alternative layouts:
 | JournalTeaser       | responsive three-card grid                                  |
 | StudioTeaser        | label rail plus statement/link                              |
 | PageHero            | eyebrow, two-line display, optional lead                    |
-| ProjectIndex        | alternating `1.4fr / 0.9fr` media/text rows                 |
+| ProjectIndex        | regular responsive tile grid with a top filter bar          |
 | StudioStory         | 220px label rail plus narrow prose                          |
 | StatsBand           | inverse responsive stat grid                                |
 | ValuesGrid          | auto-fit minimum 240px                                      |
@@ -315,6 +315,10 @@ Component examples use neutral typed data; fictional names, projects, locations,
 ## Decision 005 — Mobile navigation requires approval
 
 The export has no authored mobile menu composition. Engineering must not invent one silently.
+
+## Decision 006 — Work tiles and homepage case-study stage are owner-approved
+
+The owner explicitly replaced the alternating Work index with a filterable tile grid and requested the three homepage projects to read as case studies. The implementation keeps square geometry, hairlines, approved ratios, and accessible source order.
 
 # 13. Related Documents
 

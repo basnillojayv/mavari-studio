@@ -91,6 +91,13 @@ return {
 - Add automated checks for canonical/robots/title on key routes.
 - Verify social images at 1200×630.
 - Submit sitemap to relevant search tools after launch.
+- Root metadata supplies a generated 1200×630 Open Graph/Twitter image, app icon,
+  and Apple icon from approved MAVARI colours and copy.
+- Root JSON-LD uses `ProfessionalService`, the verified founders, supplied Instagram
+  profiles, and approved service knowledge only. It omits address, reviews, price,
+  telephone, and other unverified facts.
+- Fixture Journal routes are no-index, disallowed in robots, and excluded from the
+  sitemap until published Sanity articles replace them.
 
 # 10. Decision Log
 
@@ -105,6 +112,11 @@ Prototype content cannot enter metadata.
 ## Decision 003 — Environment index control
 
 Only the production domain is indexable.
+
+## Decision 004 — Fixture editorial content is not discoverable
+
+The Journal implementation remains available for CMS work, but export-derived
+mock articles cannot enter navigation, the sitemap, or search results.
 
 # 11. Related Documents
 

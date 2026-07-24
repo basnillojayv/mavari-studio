@@ -26,6 +26,8 @@ import {
 
 export type {
   ProjectFixture,
+  ProjectBodyBlock,
+  ProjectGalleryImage,
   TestimonialFixture,
   JournalPostFixture,
   ServiceContent,

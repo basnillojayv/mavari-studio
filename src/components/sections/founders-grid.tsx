@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -41,6 +42,17 @@ export function FoundersGrid({ founders }: { founders: FounderProfile[] }) {
               <p className="text-text-muted mt-4 max-w-[26em] text-[15px] leading-[1.6]">
                 {founder.bio}
               </p>
+              {founder.instagramUrl && founder.instagramHandle && (
+                <a
+                  href={founder.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mv-underline text-navy mt-4 inline-flex items-center gap-2 text-[13px]"
+                >
+                  {founder.instagramHandle}
+                  <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.5} />
+                </a>
+              )}
               <ul className="mt-4 flex list-none flex-wrap gap-2 p-0">
                 {founder.disciplines.map((discipline) => (
                   <li key={discipline}>

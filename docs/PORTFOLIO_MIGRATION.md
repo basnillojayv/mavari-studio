@@ -1,124 +1,196 @@
+# MAVARI Creative Studio
+
 # Founder Portfolio Migration Inventory
 
-**Status:** public-asset audit complete for both founders; content approval and rights review pending
-**Last updated:** 2026-07-24
-
-Both founder portfolios are treated as **content sources only** - never visual
-sources. The Claude Design export remains the sole visual source of truth. Work
-belongs to the unified MAVARI portfolio and is organised by project / category /
-service, not by founder. Optional `leadCreative` attribution (jayvee / pamela /
-collaboration) stays visually secondary (schema: `project.leadCreative`).
-
-**Nothing here has been imported to Sanity or published.** These projects replace
-the fictional export fixtures (`src/data/dev-fixtures.ts`) only after (a) Sanity
-credentials exist, (b) each project has founder-verified title/client/year/
-summary, and (c) client permission and asset rights are confirmed
-(`project.assetRightsStatus = confirmed`).
+**Version:** 1.0
+**Status:** Implemented locally; founder and rights review required before launch
+**Owner:** MAVARI Creative Studio
+**Audit Date:** 2026-07-24
 
 ---
 
-## 1. Jayvee Basnillo - https://jayvee-basnillo-portfolio.vercel.app
+## 1. Overview
 
-The source portfolio is already Sanity-backed (project `l2zrlhv6`); imagery is on
-the Sanity CDN, so best-quality assets are available for migration.
+This document records the work migrated from the founders' existing portfolio sites into one
+MAVARI portfolio. It distinguishes verified source material, public project groupings, selected
+case studies, published-site credits, and source work that remains intentionally excluded.
 
-### Projects found (17) - all "Web Design" unless noted
+Sources audited:
 
-| Title                     | Category (as listed) | Suggested MAVARI service(s)     |
-| ------------------------- | -------------------- | ------------------------------- |
-| Harbor Institute          | Web Design           | Website Design, Web Development |
-| People for Housing        | Web Design           | Website Design, Web Development |
-| Happening Now with Hammer | Web Design           | Website Design                  |
-| Regent                    | Web Design           | Website Design                  |
-| OCCCOPICO                 | Web Design           | Website Design                  |
-| Lenahan Law               | Web Design           | Website Design                  |
-| Sierra Lobo               | Web Design           | Website Design                  |
-| VietRise                  | Community            | Website Design                  |
-| OC MECCA                  | Community            | Website Design                  |
-| AA Museum GP              | Museum               | Website Design                  |
-| Strata Expanse            | Corporate            | Website Design                  |
-| Anaheim CF                | Foundation           | Website Design                  |
-| Devoted to Design         | Foundation           | Website Design                  |
-| OC Fellows                | Non-Profit           | Website Design                  |
-| Terrorism Law             | Legal                | Website Design                  |
-| Susan Choi Law            | Legal                | Website Design                  |
-| MKC Law                   | Legal                | Website Design                  |
+- Jayvee Basnillo: <https://jayvee-basnillo-portfolio.vercel.app/>
+- Pamela Basnillo: <https://basnillopamela.my.canva.site/pamela-portfolio>
 
-- **Lead creative:** `jayvee` (adjust to `collaboration` where Pamela contributed).
-- **Assets:** logo, profile/designer photos, and 7 project showcase images on the
-  Sanity CDN (`cdn.sanity.io/images/l2zrlhv6/...`), plus 10 WordPress mshot
-  screenshots. Prefer the Sanity CDN originals; re-shoot/replace mshots.
+The source portfolios remain evidence of founder work. Migration does not retroactively turn every
+organization into a MAVARI client.
 
-### Skills / tools listed (source material for services + person disciplines)
+### Presentation decision
 
-WordPress, Elementor (+ Pro), Crocoblock (JetEngine/JetElements), Figma,
-Photoshop, Illustrator, Canva, Adobe XD, HTML/CSS/JavaScript, GitHub, Vercel,
-Next.js, Sanity, Payload CMS, AI tooling (ChatGPT, Cursor, Claude/Claude Code),
-UX/UI, brand & visual design, logo/print/social design.
+The Work route presents the complete founder portfolio as a filterable tile grid grouped into Case Studies, Websites, Brand Identity, and Marketing & Social. The homepage is intentionally narrower: Harbor Institute, People for Housing, and Food Brand Social Refresh are the three featured case-study narratives, representing work led by both Jayvee and Pamela.
 
-### Roles claimed (source): Graphic/Web Designer, WordPress Elementor Builder, AI Web Developer, Strategic Designer, Web Architect.
+## 2. Objectives
 
-### Flags for founder review (do not publish as-is)
+- Consolidate both founder portfolios under one studio identity.
+- Preserve the approved MAVARI service taxonomy.
+- Credit Jayvee, Pamela, collaborators, and published agencies honestly.
+- Publish five evidence-based case studies without invented metrics or outcomes.
+- Retain the complete approved visual inventory in local project assets and Sanity-ready data.
 
-- **Missing per-project data:** client name, year, and a summary (80-180 chars)
-  are absent for every project - required before publishing (blueprint 15 sec 4.1).
-- **Experience claim:** the source bio states "10+ years of experience." This is
-  an unverified capability/experience claim - confirm before any public copy uses
-  it (the current MAVARI founder copy deliberately omits a year count).
-- **Client permission / asset rights** are unconfirmed for all 17 projects.
-- Some titles are ambiguous (e.g. "OCCCOPICO", "AA Museum GP") - confirm the
-  correct public project name.
+## 3. Public Portfolio Inventory
 
----
+### 3.1 In-depth case studies
 
-## 2. Pamela Basnillo - https://basnillopamela.my.canva.site/pamela-portfolio
+| Project                   | Category                                     | Lead creative | Evidence                           | Public context                                        |
+| ------------------------- | -------------------------------------------- | ------------- | ---------------------------------- | ----------------------------------------------------- |
+| Harbor Institute          | Website Design · UI/UX                       | Jayvee        | Founder portfolio design board     | Selected founder work                                 |
+| People for Housing        | Website Design · UI/UX                       | Jayvee        | Founder portfolio design board     | Selected founder work                                 |
+| VietRISE                  | Website Design · Web Development             | Jayvee        | Founder portfolio + live website   | Founder contribution; published site credit preserved |
+| Food Brand Social Refresh | Creative Marketing · Social Media Management | Pamela        | Canva portfolio case-study section | Client name withheld                                  |
+| Be a Blessing             | Brand Identity · Canva Graphic Design        | Pamela        | Canva portfolio identity board     | Selected founder work                                 |
 
-The Canva bootstrap payload exposes 186 raster assets plus several video
-variants. The audit recovered the public founder portrait and work samples
-covering social graphics, food, beauty, wellness, events and brand campaigns.
-The founder portrait is used by the local development fixture; the source
-portfolio remains the canonical asset origin until the files are imported into
-Sanity.
+### 3.2 Website design concepts
 
-The portfolio describes Pamela as a Creative Marketing and Virtual Support
-Strategist and lists social media management, strategy and content planning,
-scheduling, caption writing, reporting, graphic design, social graphics,
-carousel posts, brand assets, presentation decks, Airtable, ClickUp, Notion,
-SOP creation, workflow organisation and project coordination.
+| Project                   | Category               | Lead creative | Public treatment |
+| ------------------------- | ---------------------- | ------------- | ---------------- |
+| OCCCOPICO                 | Website Design · UI/UX | Jayvee        | Catalog project  |
+| Sierra Lobo               | Website Design · UI/UX | Jayvee        | Catalog project  |
+| Lenahan Law               | Website Design · UI/UX | Jayvee        | Catalog project  |
+| Regent                    | Website Design · UI/UX | Jayvee        | Catalog project  |
+| Happening Now with Hammer | Website Design · UI/UX | Jayvee        | Catalog project  |
 
-One verified development entry, **Social Media Design Collection**, replaces a
-fictional selected-work fixture. Its summary is adapted directly from the
-portfolio's statement that the work spans food, beauty, wellness and marketing.
-Client-specific names, years, outcomes and metrics remain intentionally absent.
+### 3.3 Published website contributions
 
-### Flags for founder review
+| Project                             | Category                         | Lead creative | Published URL / credit note                                |
+| ----------------------------------- | -------------------------------- | ------------- | ---------------------------------------------------------- |
+| OC MECCA                            | Website Design · Web Development | Jayvee        | <https://ocmecca.org/>; site credits Excelsior Creative    |
+| Asian American Museum at Great Park | Website Design · Web Development | Jayvee        | <https://aamuseumgp.org/>; site credits Excelsior Creative |
+| Strata Expanse                      | Website Design · Web Development | Jayvee        | <https://strataexpanse.com/>                               |
+| Anaheim Community Foundation        | Website Design · Web Development | Jayvee        | <https://anaheimcf.org/>                                   |
+| Devoted to Design Foundation        | Website Design · Web Development | Jayvee        | <https://devotedtodesignfoundation.org/>                   |
+| OC Fellows                          | Website Design · Web Development | Jayvee        | <https://ocfellows.org/>                                   |
+| Terrorism Law                       | Website Design · Web Development | Jayvee        | <https://terrorismlaw.com/>                                |
+| Susan Choi Law                      | Website Design · Web Development | Jayvee        | <https://susanchoi.law/>                                   |
+| MKC Law                             | Website Design · Web Development | Jayvee        | <https://mkc-law.com/>                                     |
 
-- Confirm which individual pieces may be published as named case studies.
-- Provide preferred project/client titles, dates and short summaries.
-- Confirm client permission and asset rights before any Sanity document is
-  marked published.
-- Provide original exports where available; Canva's public website assets are
-  screen-quality derivatives rather than guaranteed source masters.
+VietRISE appears in the in-depth list and is not duplicated here. Its live site names The Meraki
+Collective as site manager; MAVARI preserves that context.
 
----
+### 3.4 Social, marketing, and brand collections
 
-## 3. Migration plan
+| Project group                        | Category                                       | Lead creative | Source assets represented                                                         |
+| ------------------------------------ | ---------------------------------------------- | ------------- | --------------------------------------------------------------------------------- |
+| Kaur Migration Social Campaigns      | Creative Marketing · Canva Graphic Design      | Jayvee        | Five campaign graphics                                                            |
+| Community Education Australia        | Creative Marketing · Canva Graphic Design      | Jayvee        | One campaign graphic                                                              |
+| Elite Training Institute             | Creative Marketing · Canva Graphic Design      | Jayvee        | One campaign graphic                                                              |
+| Singapore Social Campaign Collection | Social Media Management · Canva Graphic Design | Pamela        | Recognition, event, education, and promotion samples                              |
+| Post Ads Collection                  | Creative Marketing · Canva Graphic Design      | Pamela        | Wellness, beauty, coaching, real estate, food, retail, and personal-brand samples |
 
-1. Enter Sanity credentials (`docs/SANITY_SETUP.md`).
-2. Create the two founder `person` documents (kind = founder) with approved
-   roles, disciplines, bios, and **approved photography** (never stock/AI).
-3. For each verified project: create a `project` with services references, year,
-   summary, hero image, `leadCreative`, `migrationSource`, `originalPortfolioUrl`,
-   `contentReviewStatus = needs-review`, `assetRightsStatus = unconfirmed`.
-4. Set `status = published` only once content is reviewed and rights confirmed.
-5. Flip `USING_DEV_FIXTURES` off (src/data/content.ts) so the site reads Sanity;
-   the fictional export fixtures then fall out of use.
-6. De-duplicate any overlapping projects; keep one MAVARI project per engagement.
+The food-brand refresh and Be a Blessing identity are listed separately as in-depth case studies.
 
-## 4. Excluded / not migrated
+## 4. Source Material Not Published as Services
 
-- The export's fictional projects (Nordstrom & Co., Atelier Nine, etc.) and
-  testimonials - development fixtures only; never real MAVARI work.
-- The "10+ years" experience line and any unverified client claims - pending
-  founder confirmation.
-- Unverified client names, dates, outcomes and metrics from either portfolio.
+Pamela's source portfolio also contains short-form video/reel samples and virtual-assistance
+support. These remain documented in the source audit but are not published as MAVARI project
+categories because:
+
+- videography is an explicitly removed MAVARI service;
+- virtual assistance is not in the approved nine-service taxonomy;
+- publishing either as a primary work category would blur the current studio positioning.
+
+This is a scope decision, not a judgement on the quality of the source work.
+
+### 4.1 Founder-owned studio imagery
+
+The owners explicitly supplied their public Instagram profiles as an approved source for additional
+studio imagery:
+
+- Jayvee: <https://www.instagram.com/jaiivii/>
+- Pamela: <https://www.instagram.com/pamsiepixie3o/>
+
+Three locally stored images are used on the Studio page: a couple portrait from Nami Island, a
+Sydney Harbour portrait, and Pamela in hanbok against palace architecture. They communicate the
+human partnership and the visual attention shaped by travel; they do not market travel as a
+service. Child-inclusive images were reviewed but intentionally not published.
+
+## 5. Best Practices
+
+- Use “selected founder work” or “founder portfolio contribution” for pre-MAVARI projects.
+- Preserve visible agency/studio credits from live project sites.
+- Keep client names withheld where Pamela's source portfolio does not identify them.
+- Treat every screenshot as visual evidence, not proof of business results.
+- Move launch-approved project records and original assets into Sanity before production.
+
+## 6. Rules
+
+- MUST NOT describe every migrated organization as a MAVARI client.
+- MUST NOT invent conversion, reach, engagement, revenue, or performance results.
+- MUST keep `Lead Creative` secondary to the MAVARI studio identity.
+- MUST map public categories to approved MAVARI services.
+- MUST retain alt text and source/rights metadata during the Sanity migration.
+- MUST obtain founder confirmation for client and agency permissions before production launch.
+- MUST NOT expose migration metadata or private contact details in public queries.
+
+## 7. Examples
+
+Approved:
+
+> Founder portfolio contribution · Lead creative: Jayvee · Published site credits Excelsior
+> Creative
+
+Not approved:
+
+> MAVARI designed and launched the complete website for this client.
+
+The second statement is not supported unless the engagement and credit scope are confirmed.
+
+## 8. Implementation Notes
+
+- The public work index uses the owner-approved regular tile grid with a sticky filter rail.
+- The Case Studies filter contains only the five records with source-backed narrative blocks.
+- The homepage still returns exactly three featured projects, matching the CMS layout limit.
+- Five records include verified narrative blocks and project-detail metadata for in-depth case
+  studies.
+- Remaining records use concise, source-backed summaries and can receive fuller stories after
+  founder review.
+- Project images live under `public/projects/jayvee/` and `public/projects/pamela/`.
+- Founder-owned Studio imagery lives under `public/founders/instagram/`; public Instagram CDN URLs
+  are never used at runtime.
+- Sanity fields support client/organization name, project URL, public credit line, contribution,
+  Portable Text body, and gallery images.
+
+## 9. Decision Log
+
+### Decision 001 — Five case studies
+
+Five provides a balanced initial set: three Jayvee-led digital projects and two Pamela-led
+marketing/identity projects.
+
+### Decision 002 — Collections consolidate repeated samples
+
+Repeated Kaur Migration graphics and Pamela's grouped campaign boards are represented as coherent
+project collections rather than dozens of near-duplicate records.
+
+### Decision 003 — Filtered tile index
+
+Owner direction supersedes the exported alternating work list. The persistent filter rail includes
+All Work, Case Studies, Websites, Brand Identity, and Marketing & Social.
+
+### Decision 004 — Removed services stay excluded
+
+Short-form video/reels and virtual-assistance work remain source-only until the owners explicitly
+change MAVARI's approved service scope.
+
+### Decision 005 — Studio imagery can come from founder social profiles
+
+Founder-owned, publicly supplied images may support the Studio narrative after visual review. Keep
+local copies, accurate alt text, and source notes; do not publish minors or treat personal travel as
+a deliverable.
+
+## 10. Related Documents
+
+- `blueprints/branding/05_COPYWRITING_GUIDELINES.md`
+- `blueprints/design-system/12_LAYOUT_SYSTEM.md`
+- `blueprints/cms/15_CONTENT_MODELS.md`
+- `blueprints/cms/17_CONTENT_WORKFLOWS.md`
+- `blueprints/cms/18_QUERY_DATA_LAYER.md`
+- `blueprints/performance/31_MEDIA_FONTS.md`
+- `blueprints/ai/40_IMPLEMENTATION_CHECKLIST.md`

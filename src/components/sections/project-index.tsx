@@ -1,85 +1,171 @@
-import Link from "next/link";
+"use client";
+
+import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
-import { Reveal } from "@/components/site/reveal";
 import { type ProjectFixture } from "@/data/content";
+import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-/**
- * ProjectIndex - the exported Work index (blueprint 12 sec 7.3): alternating
- * 1.4fr/0.9fr media/text rows, wide (16/11) or tall (4/5) media per project.
- * Projects come from the centralized content layer. Founder-owned portfolio
- * imagery is used in development and is replaced by Sanity image data.
- */
-function ProjectRow({ project, index }: { project: ProjectFixture; index: number }) {
-  const number = String(index + 1).padStart(2, "0");
-  const flip = index % 2 === 1;
-  return (
-    <Reveal>
-      <Link
-        href={`/work/${project.slug}`}
-        aria-label={`${project.title} - view project`}
-        className={cn(
-          "mv-card group grid grid-cols-1 items-center gap-[clamp(24px,4vw,64px)] py-[clamp(40px,6vw,80px)]",
-          flip ? "lg:grid-cols-[0.9fr_1.4fr]" : "lg:grid-cols-[1.4fr_0.9fr]",
-        )}
-      >
-        <div
-          className={cn(
-            "mv-media relative overflow-hidden bg-stone-300",
-            flip ? "lg:order-2" : "lg:order-1",
-            project.aspect === "tall" ? "aspect-[4/5]" : "aspect-[16/11]",
-          )}
-        >
-          <Image
-            src={project.imageSrc}
-            alt={project.imageAlt}
-            fill
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            priority={index === 0}
-            className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.015]"
-          />
-        </div>
-        <div className={flip ? "lg:order-1" : "lg:order-2"}>
-          <div aria-hidden className="font-display text-sand-500 text-[20px]">
-            {number}
-          </div>
-          <h2 className="font-display text-navy mt-[10px] mb-[14px] text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.02] tracking-[-0.02em]">
-            {project.title}
-          </h2>
-          <p className="text-text-muted mb-4 max-w-[26em] text-[16px] leading-[1.6]">
-            {project.summary}
-          </p>
-          <div className="text-text-muted text-[11.5px] tracking-[0.16em] uppercase">
-            {project.category}
-            {project.year && (
-              <>
-                {" "}
-                <span aria-hidden>&middot;</span> {project.year}
-              </>
-            )}
-          </div>
-          <span className="mv-underline text-navy mt-5 inline-flex items-center gap-[9px] text-[13px]">
-            View project
-            <ArrowUpRight className="mv-arrow" size={16} strokeWidth={1.5} />
-          </span>
-        </div>
-      </Link>
-    </Reveal>
-  );
+type FilterId = "all" | "case-studies" | "websites" | "brand" | "marketing";
+
+const FILTERS: readonly { id: FilterId; label: string }[] = [
+  { id: "all", label: "All work" },
+  { id: "case-studies", label: "Case studies" },
+  { id: "websites", label: "Websites" },
+  { id: "brand", label: "Brand identity" },
+  { id: "marketing", label: "Marketing & social" },
+];
+
+function projectFilter(project: ProjectFixture): Exclude<FilterId, "all" | "case-studies"> {
+  if (project.category.includes("Website")) return "websites";
+  if (project.category.includes("Brand Identity")) return "brand";
+  return "marketing";
 }
 
+function isCaseStudy(project: ProjectFixture) {
+  return Boolean(project.body?.length);
+}
+
+function matchesFilter(project: ProjectFixture, filter: FilterId) {
+  if (filter === "all") return true;
+  if (filter === "case-studies") return isCaseStudy(project);
+  return projectFilter(project) === filter;
+}
+
+function leadLabel(project: ProjectFixture) {
+  if (project.leadCreative === "jayvee") return "Jayvee";
+  if (project.leadCreative === "pamela") return "Pamela";
+  if (project.leadCreative === "collaboration") return "Collaboration";
+  return "MAVARI";
+}
+
+/** Owner-approved regular editorial tile grid with in-page filters. All
+ * projects remain in the initial server render; filtering is enhancement. */
 export function ProjectIndex({ projects }: { projects: ProjectFixture[] }) {
+  const [activeFilter, setActiveFilter] = React.useState<FilterId>("all");
+  const reduceMotion = useReducedMotion();
+  const orderedProjects = React.useMemo(
+    () => [...projects].sort((a, b) => Number(isCaseStudy(b)) - Number(isCaseStudy(a))),
+    [projects],
+  );
+  const filteredProjects = React.useMemo(
+    () => orderedProjects.filter((project) => matchesFilter(project, activeFilter)),
+    [activeFilter, orderedProjects],
+  );
+
+  const counts = React.useMemo(
+    () =>
+      Object.fromEntries(
+        FILTERS.map(({ id }) => [
+          id,
+          id === "all" ? projects.length : projects.filter((p) => matchesFilter(p, id)).length,
+        ]),
+      ) as Record<FilterId, number>,
+    [projects],
+  );
+
   return (
-    <section className="pb-10">
-      <Container>
-        <div className="border-line-hairline border-t">
-          {projects.map((project, index) => (
-            <ProjectRow key={project.id} project={project} index={index} />
-          ))}
-        </div>
+    <section className="pb-[clamp(80px,9vw,130px)]">
+      <div className="border-line-hairline bg-linen/95 sticky top-[73px] z-30 border-y backdrop-blur-[12px]">
+        <Container>
+          <div
+            className="flex min-h-[72px] items-center gap-7 overflow-x-auto"
+            aria-label="Filter work"
+          >
+            {FILTERS.map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                aria-pressed={activeFilter === filter.id}
+                aria-controls="work-project-grid"
+                onClick={() => setActiveFilter(filter.id)}
+                className={cn(
+                  "font-interface text-text-muted relative min-h-11 shrink-0 text-[13px] transition-colors duration-[var(--duration-base)]",
+                  activeFilter === filter.id && "text-navy",
+                )}
+              >
+                {filter.label} <span className="text-text-muted ml-1">{counts[filter.id]}</span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "bg-navy absolute inset-x-0 bottom-0 h-px origin-left transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)]",
+                    activeFilter === filter.id ? "scale-x-100" : "scale-x-0",
+                  )}
+                />
+              </button>
+            ))}
+            <span className="sr-only" aria-live="polite">
+              Showing {filteredProjects.length} projects
+            </span>
+          </div>
+        </Container>
+      </div>
+
+      <Container className="pt-[clamp(44px,6vw,80px)]">
+        <motion.div
+          id="work-project-grid"
+          layout={!reduceMotion}
+          className="grid grid-cols-1 gap-x-[clamp(20px,3vw,42px)] gap-y-[clamp(44px,6vw,78px)] sm:grid-cols-2 xl:grid-cols-3"
+        >
+          <AnimatePresence initial={false} mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <motion.article
+                layout={!reduceMotion}
+                key={project.id}
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: 12 }}
+                transition={{ duration: reduceMotion ? 0 : 0.52, ease: EASE_OUT }}
+              >
+                <Link
+                  href={`/work/${project.slug}`}
+                  aria-label={`${project.title} - view project`}
+                  className="mv-card group block"
+                >
+                  <div className="mv-media bg-surface-sunken relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={project.imageSrc}
+                      alt={project.imageAlt}
+                      fill
+                      sizes="(min-width: 1280px) 29vw, (min-width: 640px) 46vw, 100vw"
+                      priority={index < 3 && activeFilter === "all"}
+                      className="object-cover object-top"
+                    />
+                    {isCaseStudy(project) && (
+                      <span className="bg-linen text-navy absolute top-4 left-4 px-3 py-2 text-[10px] tracking-[0.16em] uppercase">
+                        Case study
+                      </span>
+                    )}
+                  </div>
+                  <div className="border-line-hairline border-t pt-5">
+                    <div className="flex items-start justify-between gap-5">
+                      <h2 className="text-navy text-[clamp(1.65rem,2.4vw,2.35rem)] leading-[1.04]">
+                        {project.title}
+                      </h2>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="mv-arrow text-navy mt-1 shrink-0"
+                        size={18}
+                        strokeWidth={1.5}
+                      />
+                    </div>
+                    <p className="text-text-muted mt-3 text-[11.5px] tracking-[0.14em] uppercase">
+                      {project.category}
+                    </p>
+                    <p className="text-text-muted mt-2 text-[12.5px]">
+                      Lead creative: {leadLabel(project)}
+                    </p>
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </Container>
     </section>
   );

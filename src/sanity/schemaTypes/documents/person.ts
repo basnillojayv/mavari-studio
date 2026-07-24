@@ -66,6 +66,7 @@ export const person = defineType({
           fields: [
             defineField({ name: "platform", type: "string" }),
             defineField({ name: "url", type: "url" }),
+            defineField({ name: "handle", type: "string" }),
           ],
         },
       ],

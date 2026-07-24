@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { ParallaxMedia } from "@/components/site/parallax-media";
+
 /**
  * MediaBand - the exported immersive media band (blueprint 12 sec 7.2): an 82vh
  * full-width band with a display line. Per blueprint 13 Decision 006 the exported
@@ -13,13 +15,15 @@ export function MediaBand() {
       aria-label="Beautiful. Useful. Thoughtful."
       className="bg-surface-inverse-deep relative h-[82svh] overflow-hidden"
     >
-      <Image
-        src="/projects/jayvee/people-for-housing.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover"
-      />
+      <ParallaxMedia>
+        <Image
+          src="/projects/jayvee/people-for-housing.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      </ParallaxMedia>
       <div className="bg-navy/70 absolute inset-0" aria-hidden />
       <div className="absolute inset-x-[var(--layout-gutter)] bottom-14">
         <h2 className="text-text-on-dark max-w-[16em] text-[clamp(2rem,4.6vw,4.4rem)] leading-[1.05] tracking-[-0.02em]">

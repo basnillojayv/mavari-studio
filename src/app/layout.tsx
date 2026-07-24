@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 import { Analytics } from "@/components/site/analytics";
+import { ConsentBanner } from "@/components/site/consent-banner";
+import { IntroCurtain } from "@/components/site/intro-curtain";
 import { ScrollProgress } from "@/components/site/scroll-progress";
+import { StructuredData } from "@/components/site/structured-data";
 import { publicEnvironment } from "@/lib/env";
 import "./globals.css";
 
@@ -59,12 +62,20 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${agata.variable} ${geist.variable}`}>
       <body>
+        <StructuredData />
+        <IntroCurtain />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
         <ScrollProgress />
         {children}
         <Analytics />
+        <ConsentBanner
+          enabled={
+            process.env.NODE_ENV === "production" &&
+            Boolean(publicEnvironment.NEXT_PUBLIC_GA_MEASUREMENT_ID)
+          }
+        />
       </body>
     </html>
   );

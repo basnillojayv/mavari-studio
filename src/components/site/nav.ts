@@ -9,7 +9,7 @@ export type NavItem = { label: string; href: string };
 
 export const PRIMARY_NAV: readonly NavItem[] = [
   { label: "Work", href: "/work" },
+  { label: "Services", href: "/services" },
   { label: "Studio", href: "/studio" },
-  { label: "Journal", href: "/journal" },
   { label: "Contact", href: "/contact" },
 ];

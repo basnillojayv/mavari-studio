@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PRIMARY_NAV } from "@/components/site/nav";
 import { Reveal } from "@/components/site/reveal";
+import { PrivacyChoicesButton } from "@/components/site/consent-banner";
 
 /**
  * SiteFooter - the exported global CTA footer (blueprint 11 sec 5.2): full navy
@@ -45,17 +46,38 @@ export function SiteFooter() {
         </div>
 
         <div className="border-line-on-dark mt-[90px] flex flex-wrap justify-between gap-[30px] border-t pt-[26px]">
-          <nav aria-label="Footer" className="flex flex-wrap gap-6">
-            {PRIMARY_NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
+          <div className="flex flex-wrap gap-x-8 gap-y-4">
+            <nav aria-label="Footer" className="flex flex-wrap gap-6">
+              {PRIMARY_NAV.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="mv-underline text-text-on-dark-muted text-xs tracking-wide"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label="Social media" className="flex flex-wrap gap-6">
+              <a
+                href="https://www.instagram.com/jaiivii/"
+                target="_blank"
+                rel="noreferrer"
                 className="mv-underline text-text-on-dark-muted text-xs tracking-wide"
               >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+                Jayvee on Instagram
+              </a>
+              <a
+                href="https://www.instagram.com/pamsiepixie3o/"
+                target="_blank"
+                rel="noreferrer"
+                className="mv-underline text-text-on-dark-muted text-xs tracking-wide"
+              >
+                Pamela on Instagram
+              </a>
+              <PrivacyChoicesButton />
+            </nav>
+          </div>
           <p className="text-text-on-dark-muted text-[11.5px] tracking-[0.14em] uppercase">
             &copy; 2026 MAVARI Creative Studio
           </p>

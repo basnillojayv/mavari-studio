@@ -17,16 +17,23 @@ export function Analytics() {
 
   return (
     <>
+      <Script id="ga-consent-default" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          var savedConsent = window.localStorage.getItem('mavari:analytics-consent');
+          gtag('consent', 'default', {
+            analytics_storage: savedConsent === 'granted' ? 'granted' : 'denied'
+          });
+        `}
+      </Script>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
         strategy="afterInteractive"
       />
       <Script id="ga-init" strategy="afterInteractive">
         {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('consent', 'default', { analytics_storage: 'denied' });
           gtag('config', '${measurementId}', { anonymize_ip: true });
         `}
       </Script>

@@ -34,7 +34,17 @@ export const allProjectsQuery = defineQuery(`
 
 export const projectBySlugQuery = defineQuery(`
   *[_type == "project" && status == "published" && slug.current == $slug][0]{
-    ${PROJECT_CARD}, "body": body
+    ${PROJECT_CARD},
+    clientName,
+    projectUrl,
+    creditLine,
+    contribution,
+    body,
+    "gallery": gallery[]{
+      "src": asset->url,
+      "alt": alt,
+      "aspect": "wide"
+    }
   }
 `);
 
@@ -90,7 +100,9 @@ export const servicesQuery = defineQuery(`
 export const foundersQuery = defineQuery(`
   *[_type == "person" && kind == "founder" && active == true] | order(order asc){
     "id": _id, attributionKey, name, role, disciplines, bio,
-    "portraitSrc": portrait.asset->url, "portraitAlt": portrait.alt
+    "portraitSrc": portrait.asset->url, "portraitAlt": portrait.alt,
+    "instagramUrl": socialLinks[platform match "instagram"][0].url,
+    "instagramHandle": socialLinks[platform match "instagram"][0].handle
   }
 `);
 

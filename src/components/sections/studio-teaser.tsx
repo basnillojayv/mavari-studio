@@ -18,7 +18,7 @@ export function StudioTeaser() {
       <Container size="editorial">
         <EditorialSplit ratio="label">
           <Reveal>
-            <Eyebrow number="06" rule>
+            <Eyebrow number="05" rule>
               The Studio
             </Eyebrow>
           </Reveal>

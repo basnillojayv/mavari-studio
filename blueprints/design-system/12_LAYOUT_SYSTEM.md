@@ -3,7 +3,7 @@
 # Layout System
 
 **Document:** 12_LAYOUT_SYSTEM.md  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Approved for implementation  
 **Owner:** MAVARI Creative Studio  
 **Last Updated:** 2026-07-24  
@@ -144,19 +144,23 @@ Order is fixed:
 5. Process
 6. Immersive media band
 7. Testimonials
-8. Journal teaser
-9. Studio teaser
-10. Global CTA footer
+8. Studio teaser
+9. Global CTA footer
+
+The Journal teaser is included only when real, founder-approved posts are published from Sanity.
+Development-fixture articles must not enter the public navigation or homepage.
 
 ## 7.3 Work
 
-Page hero followed by a top hairline and alternating project rows. Media and copy swap order each row. Wide media uses `16/11`; portrait media uses `4/5`.
+Page hero followed by a sticky top filter rail and a regular project tile grid. The filter choices are All Work, Case Studies, Websites, Brand Identity, and Marketing & Social. Evidence-backed case studies sort first and receive a visible badge; the remaining work forms the complete portfolio archive. Tiles use `4/3` media and flow as one column below `640px`, two columns from `640px`, and three columns from `1280px`. This owner-approved direction supersedes the exported alternating rows; it is not a masonry or bento layout.
 
 ## 7.4 Studio
 
-Page hero, `70vh` full-width media, story composition, inverse stats, values grid, team grid, and sunken timeline.
+Page hero, inverse founder-owned media composition, story composition, values grid, and balanced two-founder grid.
 
-The team and timeline content in the export is placeholder content; the geometry is approved.
+The media composition may use founder-owned couple, travel, architecture, and culture imagery to
+show how life informs the work. Travel is context only and must never be represented as a service.
+The fictional team, stats, and timeline from the export remain excluded.
 
 ## 7.5 Services
 
@@ -277,6 +281,28 @@ Small screens receive one-column reflow and fluid type/space, not a compressed d
 ## Decision 005 — Approved services replace prototype buckets
 
 The four prototype labels demonstrate row layout only. The production list comes from the approved business scope.
+
+## Decision 006 — Work index changes to filtered tiles
+
+Explicit owner direction on 2026-07-24 replaces the alternating `1.4fr / 0.9fr` Work rows with a regular, accessible tile grid and persistent filter rail. The homepage remains the editorial case-study experience.
+
+## Decision 007 — Case studies are distinct from the archive
+
+Explicit owner direction on 2026-07-25 adds a Case Studies filter and visible card badges. A project
+qualifies only when it contains source-backed narrative content; visual work without adequate
+evidence remains a catalog project.
+
+## Decision 008 — Founder-owned imagery replaces unrelated studio media
+
+The Studio media band uses approved images from the founders' public Instagram profiles. Locally
+stored copies prevent expiring social-CDN URLs. Child-inclusive images are not published, and every
+used image keeps an accurate subject/location description.
+
+## Decision 009 — Fixture Journal content stays out of public discovery
+
+Until Sanity contains real approved posts, Journal is removed from primary/footer navigation and
+the homepage, excluded from the sitemap, and disallowed from indexing. The route remains available
+for local content review and CMS implementation.
 
 # 15. Related Documents
 

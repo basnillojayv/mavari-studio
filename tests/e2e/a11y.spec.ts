@@ -1,7 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const ROUTES = ["/", "/work", "/services", "/studio", "/journal", "/contact", "/privacy"];
+const ROUTES = [
+  "/",
+  "/work",
+  "/work/food-brand-social-refresh",
+  "/services",
+  "/studio",
+  "/journal",
+  "/contact",
+  "/privacy",
+];
 
 /**
  * Automated accessibility (blueprint 26 / 28): axe WCAG 2.0/2.1 A + AA across the

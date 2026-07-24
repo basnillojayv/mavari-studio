@@ -59,6 +59,11 @@ Testing protects the approved design, content contracts, critical enquiries, acc
 
 All exported pages at `375×812`, `768×1024`, `1280×860`, and `1440×1000`, plus component states and reduced motion.
 
+The initial committed baselines cover the highest-change surfaces: homepage
+above the fold, Work hierarchy/filter rail, and the complete Studio founder-media
+composition. Playwright stores separate Darwin snapshots for mobile, tablet,
+desktop, wide, and reduced-motion projects.
+
 # 4. Content Fixtures
 
 Include:
@@ -103,6 +108,9 @@ Home → Work → Project → Start a project → validation → successful subm
 - Run a small smoke set on every pull request and full visual suite on relevant changes.
 - Store test artifacts for failed CI runs.
 - Add link checking and Lighthouse/axe gates to preview QA.
+- Treat Darwin baselines as locally approved. A Linux CI runner must create a
+  separately reviewed platform baseline; never silently replace one platform
+  with another.
 
 # 9. Decision Log
 
@@ -117,6 +125,12 @@ The design export is detailed enough that appearance is a functional contract.
 ## Decision 003 — Manual accessibility remains
 
 Automation cannot prove keyboard, screen-reader, or motion quality alone.
+
+## Decision 004 — Focused cross-viewport baselines ship first
+
+Fifteen baselines cover three critical surfaces across five Playwright projects.
+Add further routes when their real Sanity content stabilizes so snapshots protect
+intentional design rather than temporary fixtures.
 
 # 10. Related Documents
 

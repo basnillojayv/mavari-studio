@@ -49,6 +49,9 @@ Do not treat button clicks alone as leads.
 - Keep consent state separate from marketing subscription.
 - Document retention and deletion settings.
 - Exclude internal/staging traffic where practical.
+- Default `analytics_storage` to denied. Persist only `granted` or `denied` in
+  local storage; never store form data in the consent record.
+- Keep a persistent Privacy Choices control so a visitor can revise the decision.
 
 # 6. Best Practices
 
@@ -83,6 +86,11 @@ track("enquiry_submit", {
 - Add analytics debug mode without production console noise.
 - Verify events in a staging property before production.
 - Tie dashboard metrics back to documented success metrics.
+- The production banner renders only when a GA measurement ID exists. It offers
+  Accept Analytics and Necessary Only, links to the privacy notice, updates
+  Google Consent Mode, and can be reopened from the footer.
+- Vercel Analytics remains optional. Do not install it with `--force` while its
+  optional Svelte/Vite peers conflict with the current Sanity toolchain.
 
 # 10. Decision Log
 
@@ -97,6 +105,16 @@ Opening a form is intent, not a completed lead.
 ## Decision 003 — No session replay by default
 
 It is unnecessary for phase one and increases privacy risk.
+
+## Decision 004 — Consent is denied by default
+
+GA may load in production when configured, but analytics storage remains denied
+until the visitor actively accepts it. Necessary-only use remains fully functional.
+
+## Decision 005 — Dependency integrity before a second provider
+
+Vercel Analytics is deferred until it resolves cleanly with the Sanity/Vite graph.
+Ignoring peer conflicts for an optional second analytics provider is not justified.
 
 # 11. Related Documents
 

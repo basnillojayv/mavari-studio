@@ -12,10 +12,28 @@ test("home renders the full exported page with one H1", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   // Note: the testimonials section is hidden while there are no consent-approved
   // testimonials, so it is not asserted here.
-  for (const text of ["Selected Work", "Capabilities", "The Process", "From the Journal"]) {
+  for (const text of ["Selected Case Studies", "Capabilities", "The Process", "The Studio"]) {
     await expect(page.getByText(text, { exact: false }).first()).toBeVisible();
   }
   await expect(page).not.toHaveTitle(/Application foundation/);
+});
+
+test("work filters the portfolio tile grid", async ({ page }) => {
+  await page.goto("/work");
+  const filter = page.getByRole("button", { name: /Marketing & social/ });
+  await expect(filter).toHaveAttribute("aria-pressed", "false");
+  await filter.click();
+  await expect(filter).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#work-project-grid article")).toHaveCount(6);
+  await expect(page.getByRole("heading", { name: "Food Brand Social Refresh" })).toBeVisible();
+});
+
+test("work separates evidence-backed case studies from the full archive", async ({ page }) => {
+  await page.goto("/work");
+  const filter = page.getByRole("button", { name: /Case studies/ });
+  await filter.click();
+  await expect(page.locator("#work-project-grid article")).toHaveCount(5);
+  await expect(page.getByText("Case study", { exact: true })).toHaveCount(5);
 });
 
 test("home has no application console errors", async ({ page }) => {
@@ -33,8 +51,8 @@ test("home has no application console errors", async ({ page }) => {
 test("primary navigation reaches each top-level route", async ({ page }) => {
   for (const [name, path] of [
     ["Work", "/work"],
+    ["Services", "/services"],
     ["Studio", "/studio"],
-    ["Journal", "/journal"],
     ["Contact", "/contact"],
   ] as const) {
     await page.goto(path);

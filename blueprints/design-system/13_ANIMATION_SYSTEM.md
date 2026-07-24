@@ -3,11 +3,11 @@
 # Animation System
 
 **Document:** 13_ANIMATION_SYSTEM.md  
-**Version:** 1.0  
+**Version:** 1.2  
 **Status:** Approved for implementation  
 **Owner:** MAVARI Creative Studio  
 **Last Updated:** 2026-07-24  
-**Source of Truth:** Claude Design `site.css`, `mavari-site.jsx`, and motion guideline
+**Source of Truth:** Claude Design `site.css`, `mavari-site.jsx`, motion guideline, and owner-selected The Bend Club interaction reference (behavior and pacing only)
 
 ---
 
@@ -55,13 +55,13 @@ Use `easeOut` for entrances and reveals. Use `easeStandard` for stateful movemen
 | Property         | Value                                  |
 | ---------------- | -------------------------------------- |
 | Surface          | full viewport navy                     |
-| Mark             | linen icon, 110px high                 |
+| Mark             | linen icon, 88px high                  |
 | Mark entrance    | opacity `0→1`, y `14→0`, `1000–1100ms` |
-| Hold/end trigger | approximately `1350ms` after mount     |
-| Curtain exit     | y `0→-101%`, `1000ms`, ease-out        |
-| Curtain fade     | `700ms`, 200ms delay                   |
+| Exit trigger     | approximately `900ms` after mount      |
+| Curtain exit     | y `0→-101%`, `850ms`, ease-out         |
+| Total lifecycle  | approximately `1850ms`                 |
 
-Run once per session at most, never on client-side route transitions, and never for reduced motion. The page content must exist underneath and remain accessible.
+Run once on every full document load, never on client-side route transitions, and never for reduced motion. The page content must exist underneath and remain accessible. Use the approved wordmark once; do not repeat its built-in “Creative Studio” line as a second text label.
 
 ## 5.2 Standard Reveal
 
@@ -180,6 +180,14 @@ The export uses:
 
 This is optional progressive enhancement. It must be disabled for coarse pointers, reduced motion, forced colors, and any environment where it obscures the native cursor. The native cursor must never be hidden.
 
+## 5.15 Scroll-emphasis statement
+
+An editorial statement may progress from `0.16` opacity to full opacity word by word as the section travels from roughly 88% to 38% of the viewport. The accessible heading remains one coherent string. Without JavaScript and for reduced motion, every word is fully opaque.
+
+## 5.16 Pinned case-study sequence
+
+The three homepage case studies may form one pinned desktop stage over approximately `320svh`. Each step reveals the next image using a vertical clip-path and swaps the associated text with opacity and a short `translateY`. The stage is enabled only at `1024px` and above when reduced motion is not requested. Mobile, reduced-motion, and no-JavaScript experiences render the same projects as a complete vertical stack.
+
 # 6. Page and Route Transitions
 
 The export defines an initial intro but no route-transition choreography. Production must not invent full-page wipes or transition overlays.
@@ -284,7 +292,7 @@ The server-rendered initial state should be visible. Hydration must not briefly 
 - `LineReveal` requires a visually split representation plus a single accessible text node.
 - Use Framer Motion’s `useReducedMotion`; pair it with CSS media queries for pre-hydration safety.
 - Use `motion/react` APIs compatible with the installed Framer Motion version.
-- Capture the intro-session flag in `sessionStorage`; failure to access storage should simply skip persistence.
+- Keep the intro in the root layout so it runs on a full load but does not replay during App Router navigation.
 
 # 14. Decision Log
 
@@ -307,6 +315,19 @@ Its exported appearance is documented, but accessibility and device capability d
 ## Decision 005 — Flat scrim replaces gradient overlay
 
 The sole exported gradient conflicts with the system-wide no-gradient rule and is normalized to a flat scrim.
+
+## Decision 006 — External interaction reference is adapted, not cloned
+
+The owner selected The Bend Club for entrance and scroll pacing. MAVARI adopts the interaction principles—session entrance, word emphasis, pinned clip transitions, and staggered tiles—using MAVARI assets, type, colour, geometry, content, accessibility rules, and approved easing. No third-party copy, imagery, or source code is copied.
+
+## Decision 007 — Entrance replays on full refresh
+
+The owner expects the entrance to remain reviewable and visible. It therefore runs on every full page load or hard refresh, while remaining disabled for reduced motion and client-side route changes.
+
+## Decision 008 — Entrance is shortened for repeat visits
+
+The production timing is capped at roughly 1.85 seconds. This keeps the Bend Club-inspired sense of
+occasion while reducing the delay before the already-rendered homepage becomes visible.
 
 # 15. Related Documents
 
