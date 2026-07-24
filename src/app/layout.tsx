@@ -3,8 +3,11 @@ import localFont from "next/font/local";
 
 import "./globals.css";
 
+// Agatha display face. The source OTF (Fontself Maker output) is rejected by
+// Chrome's OpenType Sanitizer and silently falls back to a serif, so it is
+// rebuilt into a clean, OTS-safe WOFF2 (CFF desubroutinized, DSIG dropped).
 const agata = localFont({
-  src: "./fonts/agata.otf",
+  src: "./fonts/agata.woff2",
   variable: "--font-agata",
   weight: "400",
   style: "normal",
