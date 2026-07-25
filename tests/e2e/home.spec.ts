@@ -32,8 +32,8 @@ test("work separates evidence-backed case studies from the full archive", async 
   await page.goto("/work");
   const filter = page.getByRole("button", { name: /Case studies/ });
   await filter.click();
-  await expect(page.locator("#work-project-grid article")).toHaveCount(5);
-  await expect(page.getByText("Case study", { exact: true })).toHaveCount(5);
+  await expect(page.locator("#work-project-grid article")).toHaveCount(10);
+  await expect(page.getByText("Case study", { exact: true })).toHaveCount(10);
 });
 
 test("home has no application console errors", async ({ page }) => {

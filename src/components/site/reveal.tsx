@@ -12,13 +12,32 @@ import { cn } from "@/lib/utils";
  * (blueprint 13 sec 8). Pair with a below-the-fold placement so arming never
  * flashes already-painted content.
  */
-export type RevealProps = React.HTMLAttributes<HTMLDivElement> & {
+const variantClasses = {
+  up: "",
+  left: "mv-reveal--left",
+  right: "mv-reveal--right",
+  scale: "mv-reveal--scale",
+} as const;
+
+export type RevealProps = React.HTMLAttributes<HTMLElement> & {
   /** Stagger delay in milliseconds, e.g. index * 80 for a grid. */
   delay?: number;
+  /** Pre-reveal offset direction. Defaults to the 30px rise. */
+  variant?: keyof typeof variantClasses;
+  /** Render as a different element, e.g. "li" inside a list. */
+  as?: React.ElementType;
 };
 
-export function Reveal({ delay = 0, className, style, children, ...props }: RevealProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
+export function Reveal({
+  delay = 0,
+  variant = "up",
+  as: Component = "div",
+  className,
+  style,
+  children,
+  ...props
+}: RevealProps) {
+  const ref = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
     const el = ref.current;
@@ -47,13 +66,13 @@ export function Reveal({ delay = 0, className, style, children, ...props }: Reve
   }, []);
 
   return (
-    <div
+    <Component
       ref={ref}
-      className={cn("mv-reveal", className)}
+      className={cn("mv-reveal", variantClasses[variant], className)}
       style={{ transitionDelay: `${delay}ms`, ...style }}
       {...props}
     >
       {children}
-    </div>
+    </Component>
   );
 }

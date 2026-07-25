@@ -12,6 +12,7 @@ import { Breadcrumb } from "@/components/content/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { EditorialSplit } from "@/components/ui/editorial-split";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/ui/section";
 import { getProjectBySlug, getProjectSlugs } from "@/data/content";
 import { cn } from "@/lib/utils";
@@ -88,6 +89,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
   const gallery = (project.gallery ?? []).filter((image) => image.src !== project.imageSrc);
+  const process = project.process ?? [];
+  const outcomes = project.outcomes ?? [];
+
+  // Sections are conditional per project, so eyebrow numbers are counted at
+  // render rather than hard-coded - a project without a case-study body still
+  // reads 01, 02, 03 down the page.
+  let sectionNumber = 0;
+  const nextNumber = () => String(++sectionNumber).padStart(2, "0");
 
   return (
     <>
@@ -132,7 +141,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div
               className={cn(
                 "relative w-full overflow-hidden bg-stone-300",
-                project.aspect === "tall" ? "aspect-[4/5] max-w-[760px]" : "aspect-[16/10]",
+                // The project mockups are all ~4/3; the previous 16/10 box cropped
+                // 18% of their height. The max-width keeps the hero at roughly its
+                // former height while showing the whole design.
+                project.aspect === "tall"
+                  ? "aspect-[4/5] max-w-[760px]"
+                  : "mx-auto aspect-[4/3] max-w-[980px]",
               )}
             >
               <Image
@@ -140,7 +154,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 alt={project.imageAlt}
                 fill
                 priority
-                sizes={project.aspect === "tall" ? "760px" : "100vw"}
+                sizes={project.aspect === "tall" ? "760px" : "(min-width: 1024px) 980px, 100vw"}
                 className="object-cover"
               />
             </div>
@@ -150,12 +164,79 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Section tone="paper">
             <Container size="editorial">
               <EditorialSplit ratio="label-content">
-                <Eyebrow number="01" rule tone="olive">
+                <Eyebrow number={nextNumber()} rule tone="olive">
                   Case study
                 </Eyebrow>
-                <div className="max-w-[var(--layout-reading)]">
+                <Reveal className="max-w-[var(--layout-reading)]">
                   <PortableText value={project.body} components={portableTextComponents} />
+                </Reveal>
+              </EditorialSplit>
+            </Container>
+          </Section>
+        )}
+        {process.length > 0 && (
+          <Section tone="inverse">
+            <Container size="editorial">
+              <EditorialSplit ratio="label-content">
+                <Eyebrow number={nextNumber()} rule tone="on-dark">
+                  How we made it
+                </Eyebrow>
+                <div>
+                  <Reveal>
+                    <h2 className="text-text-on-dark max-w-[14em] text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.06]">
+                      The working method behind this project.
+                    </h2>
+                  </Reveal>
+                  <ol className="border-line-on-dark mt-[clamp(32px,4vw,52px)] border-t">
+                    {process.map((step, index) => (
+                      <Reveal
+                        key={step.number}
+                        as="li"
+                        delay={index * 80}
+                        className="border-line-on-dark grid grid-cols-1 gap-2 border-b py-[clamp(22px,2.6vw,32px)] sm:grid-cols-[64px_minmax(0,10em)_1fr] sm:items-baseline sm:gap-8"
+                      >
+                        <span
+                          aria-hidden
+                          className="text-text-on-dark-muted font-interface text-xs tracking-[0.18em]"
+                        >
+                          {step.number}
+                        </span>
+                        <h3 className="text-text-on-dark text-[clamp(1.3rem,2vw,1.75rem)] leading-[1.15]">
+                          {step.title}
+                        </h3>
+                        <p className="text-text-on-dark-muted max-w-[38em] text-[15px] leading-[1.7]">
+                          {step.description}
+                        </p>
+                      </Reveal>
+                    ))}
+                  </ol>
                 </div>
+              </EditorialSplit>
+            </Container>
+          </Section>
+        )}
+        {/* paper, not sand: the olive eyebrow only clears WCAG AA contrast on the
+            paper surface (olive on sand measures 4.1:1). */}
+        {outcomes.length > 0 && (
+          <Section tone="paper" spacing="compact">
+            <Container size="editorial">
+              <EditorialSplit ratio="label-content">
+                <Eyebrow number={nextNumber()} rule tone="olive">
+                  What it produced
+                </Eyebrow>
+                <ul className="grid gap-x-10 gap-y-0 sm:grid-cols-2">
+                  {outcomes.map((outcome, index) => (
+                    <Reveal
+                      key={outcome}
+                      as="li"
+                      delay={index * 80}
+                      variant="left"
+                      className="border-line-soft text-navy border-b py-[clamp(18px,2.2vw,26px)] text-[clamp(1.05rem,1.5vw,1.25rem)] leading-[1.4]"
+                    >
+                      {outcome}
+                    </Reveal>
+                  ))}
+                </ul>
               </EditorialSplit>
             </Container>
           </Section>
@@ -164,7 +245,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Section tone="inverse" spacing="compact">
             <Container size="editorial">
               <EditorialSplit ratio="label-content">
-                <Eyebrow number="02" rule tone="on-dark">
+                <Eyebrow number={nextNumber()} rule tone="on-dark">
                   Project details
                 </Eyebrow>
                 <div className="grid gap-10 md:grid-cols-2">
@@ -210,30 +291,31 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {gallery.length > 0 && (
           <Section spacing="compact">
             <Container>
-              <Eyebrow number="03" rule tone="olive">
+              <Eyebrow number={nextNumber()} rule tone="olive">
                 Project gallery
               </Eyebrow>
               <div className="mt-[clamp(32px,5vw,64px)] space-y-[clamp(24px,4vw,48px)]">
                 {gallery.map((image, index) => (
-                  <div
+                  <Reveal
                     key={`${image.src}-${index}`}
+                    variant="scale"
                     className={cn(
                       "relative overflow-hidden bg-stone-300",
                       image.aspect === "tall"
                         ? "mx-auto aspect-[4/5] max-w-[760px]"
                         : image.aspect === "square"
                           ? "mx-auto aspect-square max-w-[900px]"
-                          : "aspect-[16/10]",
+                          : "mx-auto aspect-[4/3] max-w-[980px]",
                     )}
                   >
                     <Image
                       src={image.src}
                       alt={image.alt}
                       fill
-                      sizes={image.aspect === "tall" ? "760px" : "100vw"}
+                      sizes={image.aspect === "tall" ? "760px" : "(min-width: 1024px) 980px, 100vw"}
                       className="object-cover"
                     />
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </Container>

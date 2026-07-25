@@ -17,10 +17,14 @@ const leadLabels = {
   collaboration: "Collaboration",
 } as const;
 
-/** Three evidence-based founder case studies presented as a progressive scroll
- * story. Mobile, reduced-motion, and no-JavaScript render a complete card stack. */
+/** Maximum case studies the scroll story pages through. */
+const MAX_CASE_STUDIES = 10;
+
+/** Evidence-based founder case studies presented as a progressive scroll story:
+ * the section holds one viewport of scroll per study while the panel stays
+ * pinned. Mobile, reduced-motion, and no-JavaScript render a complete card stack. */
 export function SelectedWork({ projects }: { projects: ProjectFixture[] }) {
-  const caseStudies = projects.slice(0, 3);
+  const caseStudies = projects.slice(0, MAX_CASE_STUDIES);
   const section = React.useRef<HTMLElement>(null);
   const [enhanced, setEnhanced] = React.useState(false);
   const [active, setActive] = React.useState(0);
@@ -48,15 +52,17 @@ export function SelectedWork({ projects }: { projects: ProjectFixture[] }) {
     <section
       ref={section}
       id="work"
-      className={cn(
-        "bg-surface-inverse-deep text-text-on-dark relative",
-        enhanced && "lg:h-[320svh]",
-      )}
+      className="bg-surface-inverse-deep text-text-on-dark relative"
+      // One viewport of scroll per case study. `enhanced` is already gated on
+      // lg + no-preference, so the tall track never applies on mobile.
+      style={enhanced ? { height: `${caseStudies.length * 100}svh` } : undefined}
     >
       <Container
         className={cn(
           "py-[clamp(80px,9vw,130px)]",
-          enhanced && "lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:py-10",
+          // pt clears the 73px fixed site header, which the pinned panel would
+          // otherwise sit under for the whole length of the scroll track.
+          enhanced && "lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:pt-[100px] lg:pb-10",
         )}
       >
         <div className="border-line-on-dark flex flex-wrap items-end justify-between gap-6 border-b pb-5">
@@ -96,7 +102,12 @@ export function SelectedWork({ projects }: { projects: ProjectFixture[] }) {
               >
                 <div
                   className={cn(
-                    "mv-media bg-navy-800 relative aspect-[4/5] overflow-hidden sm:aspect-[16/10] lg:aspect-[4/5] lg:max-h-[68svh]",
+                    // 4/3 matches the project mockups' natural ~1.31 ratio, so the
+                    // full width of each design stays visible. The max-height is
+                    // the pinned panel's own budget (viewport less the heading
+                    // block, top offset, progress rule and padding) - without it
+                    // the media outgrows the track and gets clipped at the bottom.
+                    "mv-media bg-navy-800 relative aspect-[4/3] overflow-hidden lg:max-h-[calc(100svh-330px)]",
                     enhanced && "transition-[clip-path] duration-[900ms] ease-[var(--ease-out)]",
                   )}
                   style={

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { ParallaxMedia } from "@/components/site/parallax-media";
+import { Reveal } from "@/components/site/reveal";
 
 /**
  * MediaBand - the exported immersive media band (blueprint 12 sec 7.2): an 82vh
@@ -25,11 +26,11 @@ export function MediaBand() {
         />
       </ParallaxMedia>
       <div className="bg-navy/70 absolute inset-0" aria-hidden />
-      <div className="absolute inset-x-[var(--layout-gutter)] bottom-14">
+      <Reveal className="absolute inset-x-[var(--layout-gutter)] bottom-14">
         <h2 className="text-text-on-dark max-w-[16em] text-[clamp(2rem,4.6vw,4.4rem)] leading-[1.05] tracking-[-0.02em]">
           Beautiful. Useful. Thoughtful.
         </h2>
-      </div>
+      </Reveal>
     </section>
   );
 }

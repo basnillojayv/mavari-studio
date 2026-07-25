@@ -24,7 +24,7 @@ const PROJECT_CARD = `
 
 export const featuredProjectsQuery = defineQuery(`
   *[_type == "project" && status == "published" && featured == true]
-    | order(sortOrder asc, year desc)[0...3]{ ${PROJECT_CARD} }
+    | order(sortOrder asc, year desc)[0...10]{ ${PROJECT_CARD} }
 `);
 
 export const allProjectsQuery = defineQuery(`

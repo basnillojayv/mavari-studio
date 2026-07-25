@@ -118,7 +118,10 @@ export function ProjectIndex({ projects }: { projects: ProjectFixture[] }) {
                 layout={!reduceMotion}
                 key={project.id}
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
+                // Scroll-triggered rather than on-mount, so tiles below the fold
+                // reveal as they are reached instead of finishing unseen.
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                 exit={reduceMotion ? undefined : { opacity: 0, y: 12 }}
                 transition={{ duration: reduceMotion ? 0 : 0.52, ease: EASE_OUT }}
               >

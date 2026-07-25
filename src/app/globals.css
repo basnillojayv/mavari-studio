@@ -331,6 +331,18 @@
         opacity 1s var(--ease-out),
         transform 1s var(--ease-out);
     }
+    /* Directional variants. Same observer and timing as the base fade-up; only
+       the pre-reveal offset changes, so a section can lead its media in from
+       one edge while its copy rises. */
+    .mv-reveal--left.is-armed {
+      transform: translateX(-26px);
+    }
+    .mv-reveal--right.is-armed {
+      transform: translateX(26px);
+    }
+    .mv-reveal--scale.is-armed {
+      transform: scale(0.965);
+    }
     .mv-reveal.is-armed.is-visible {
       opacity: 1;
       transform: none;

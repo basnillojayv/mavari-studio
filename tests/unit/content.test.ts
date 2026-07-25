@@ -23,8 +23,12 @@ describe("content access layer", () => {
     expect(joined).not.toMatch(/photograph|videograph|travel/);
   });
 
-  it("returns three featured projects for the homepage", async () => {
-    expect((await getFeaturedProjects()).length).toBe(3);
+  it("returns ten featured projects for the homepage scroll story", async () => {
+    const featured = await getFeaturedProjects();
+    expect(featured.length).toBe(10);
+    // The homepage flip book pages through case studies, so every featured
+    // project must have an authored case study behind its "read more" link.
+    expect(featured.every((project) => project.body?.length)).toBe(true);
   });
 
   it("returns the complete categorized founder portfolio", async () => {
@@ -36,12 +40,16 @@ describe("content access layer", () => {
     expect(projects.some((project) => project.leadCreative === "pamela")).toBe(true);
   });
 
-  it("publishes five evidence-based case studies without invented result fields", async () => {
+  it("publishes ten evidence-based case studies without invented result fields", async () => {
     const caseStudies = (await getProjects()).filter(
       (project) => project.body && project.body.length > 0,
     );
-    expect(caseStudies).toHaveLength(5);
+    expect(caseStudies).toHaveLength(10);
     expect(caseStudies.every((project) => project.contribution?.length)).toBe(true);
+    // Each case study carries the method and outcome content the detail page
+    // renders as its "How we made it" and "What it produced" sections.
+    expect(caseStudies.every((project) => project.process?.length)).toBe(true);
+    expect(caseStudies.every((project) => project.outcomes?.length)).toBe(true);
   });
 
   it("only returns consent-approved testimonials", async () => {
