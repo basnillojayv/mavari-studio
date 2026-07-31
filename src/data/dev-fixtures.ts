@@ -139,12 +139,35 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Frame", description: "Map the audiences, decisions, and content groups the website must support." },
-      { number: "02", title: "Structure", description: "Turn the content hierarchy into a page family with repeatable sections and clear pathways." },
-      { number: "03", title: "Design", description: "Build the typography, image treatment, spacing, and components as one visual system." },
-      { number: "04", title: "Refine", description: "Review the complete page set for rhythm, consistency, and ease of navigation." },
+      {
+        number: "01",
+        title: "Frame",
+        description: "Map the audiences, decisions, and content groups the website must support.",
+      },
+      {
+        number: "02",
+        title: "Structure",
+        description:
+          "Turn the content hierarchy into a page family with repeatable sections and clear pathways.",
+      },
+      {
+        number: "03",
+        title: "Design",
+        description:
+          "Build the typography, image treatment, spacing, and components as one visual system.",
+      },
+      {
+        number: "04",
+        title: "Refine",
+        description:
+          "Review the complete page set for rhythm, consistency, and ease of navigation.",
+      },
     ],
-    outcomes: ["A coordinated multi-page interface", "Clearer information hierarchy", "Reusable patterns for future content"],
+    outcomes: [
+      "A coordinated multi-page interface",
+      "Clearer information hierarchy",
+      "Reusable patterns for future content",
+    ],
     gallery: [
       {
         src: "/projects/jayvee/web-concepts/harbor-institute.jpg",
@@ -196,12 +219,36 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Listen", description: "Define the public question, intended audiences, and actions the campaign needs to support." },
-      { number: "02", title: "Prioritize", description: "Separate essential messages from supporting context and organize them into a clear journey." },
-      { number: "03", title: "Prototype", description: "Test page hierarchy, calls to action, and campaign modules before polishing the visual layer." },
-      { number: "04", title: "Systemize", description: "Create reusable patterns so new updates remain consistent and easy to publish." },
+      {
+        number: "01",
+        title: "Listen",
+        description:
+          "Define the public question, intended audiences, and actions the campaign needs to support.",
+      },
+      {
+        number: "02",
+        title: "Prioritize",
+        description:
+          "Separate essential messages from supporting context and organize them into a clear journey.",
+      },
+      {
+        number: "03",
+        title: "Prototype",
+        description:
+          "Test page hierarchy, calls to action, and campaign modules before polishing the visual layer.",
+      },
+      {
+        number: "04",
+        title: "Systemize",
+        description:
+          "Create reusable patterns so new updates remain consistent and easy to publish.",
+      },
     ],
-    outcomes: ["Direct campaign messaging", "Visible participation pathways", "A flexible public-information system"],
+    outcomes: [
+      "Direct campaign messaging",
+      "Visible participation pathways",
+      "A flexible public-information system",
+    ],
     gallery: [
       {
         src: "/projects/jayvee/web-concepts/people-for-housing.jpg",
@@ -256,12 +303,36 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Audit", description: "Review the approved layouts, content types, and publishing needs before production begins." },
-      { number: "02", title: "Model", description: "Translate recurring content into reusable sections and manageable page templates." },
-      { number: "03", title: "Build", description: "Implement responsive layouts in WordPress and Elementor with consistent behavior." },
-      { number: "04", title: "Verify", description: "Check content flow, responsive states, links, and editor usability across the site." },
+      {
+        number: "01",
+        title: "Audit",
+        description:
+          "Review the approved layouts, content types, and publishing needs before production begins.",
+      },
+      {
+        number: "02",
+        title: "Model",
+        description:
+          "Translate recurring content into reusable sections and manageable page templates.",
+      },
+      {
+        number: "03",
+        title: "Build",
+        description:
+          "Implement responsive layouts in WordPress and Elementor with consistent behavior.",
+      },
+      {
+        number: "04",
+        title: "Verify",
+        description:
+          "Check content flow, responsive states, links, and editor usability across the site.",
+      },
     ],
-    outcomes: ["Responsive page templates", "Reusable publishing sections", "A connected path from mission to participation"],
+    outcomes: [
+      "Responsive page templates",
+      "Reusable publishing sections",
+      "A connected path from mission to participation",
+    ],
     gallery: [
       {
         src: "/projects/jayvee/websites/vietrise.jpg",
@@ -310,12 +381,36 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Review", description: "Audit the existing feed, recurring content needs, and visual cues audiences already recognize." },
-      { number: "02", title: "Plan", description: "Build content pillars and a practical posting rhythm around business priorities." },
-      { number: "03", title: "Design", description: "Create a flexible Canva system with repeatable hierarchy, imagery, and brand treatments." },
-      { number: "04", title: "Evolve", description: "Review the grid as content is published and refine the system without losing continuity." },
+      {
+        number: "01",
+        title: "Review",
+        description:
+          "Audit the existing feed, recurring content needs, and visual cues audiences already recognize.",
+      },
+      {
+        number: "02",
+        title: "Plan",
+        description:
+          "Build content pillars and a practical posting rhythm around business priorities.",
+      },
+      {
+        number: "03",
+        title: "Design",
+        description:
+          "Create a flexible Canva system with repeatable hierarchy, imagery, and brand treatments.",
+      },
+      {
+        number: "04",
+        title: "Evolve",
+        description:
+          "Review the grid as content is published and refine the system without losing continuity.",
+      },
     ],
-    outcomes: ["A more cohesive Instagram presence", "Flexible Canva templates", "Consistent hierarchy across campaign types"],
+    outcomes: [
+      "A more cohesive Instagram presence",
+      "Flexible Canva templates",
+      "Consistent hierarchy across campaign types",
+    ],
     gallery: [
       {
         src: "/projects/pamela/food-brand-social-refresh-source.jpg",
@@ -369,12 +464,36 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Discover", description: "Clarify the brand's values, audience, tone, and the feeling it should leave behind." },
-      { number: "02", title: "Explore", description: "Develop visual territories through references, language, marks, and colour relationships." },
-      { number: "03", title: "Resolve", description: "Refine the strongest direction into a coherent logo, palette, typography, and image language." },
-      { number: "04", title: "Equip", description: "Organize the approved elements into a practical foundation for consistent future use." },
+      {
+        number: "01",
+        title: "Discover",
+        description:
+          "Clarify the brand's values, audience, tone, and the feeling it should leave behind.",
+      },
+      {
+        number: "02",
+        title: "Explore",
+        description:
+          "Develop visual territories through references, language, marks, and colour relationships.",
+      },
+      {
+        number: "03",
+        title: "Resolve",
+        description:
+          "Refine the strongest direction into a coherent logo, palette, typography, and image language.",
+      },
+      {
+        number: "04",
+        title: "Equip",
+        description:
+          "Organize the approved elements into a practical foundation for consistent future use.",
+      },
     ],
-    outcomes: ["A distinctive bird-and-leaf mark", "A restrained olive-led palette", "A coherent visual foundation"],
+    outcomes: [
+      "A distinctive bird-and-leaf mark",
+      "A restrained olive-led palette",
+      "A coherent visual foundation",
+    ],
     gallery: [
       {
         src: "/projects/pamela/be-a-blessing-brand-identity.jpg",
@@ -398,7 +517,11 @@ export const projects: ProjectFixture[] = [
     imageAlt: "OCCCOPICO website design presented across desktop layouts",
     leadCreative: "jayvee",
     creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
-    contribution: ["Website design concept", "Information architecture", "Program and impact storytelling"],
+    contribution: [
+      "Website design concept",
+      "Information architecture",
+      "Program and impact storytelling",
+    ],
     body: caseStudyBody("occcopico", [
       {
         heading: "Building belonging into the interface",
@@ -422,13 +545,43 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Listen", description: "Identify the communities, messages, and participation paths the site must represent." },
-      { number: "02", title: "Map", description: "Connect mission, impact, programs, and calls to action into a clear public journey." },
-      { number: "03", title: "Humanize", description: "Pair documentary imagery and accessible language with a confident visual hierarchy." },
-      { number: "04", title: "Systemize", description: "Build repeatable modules that can support new programs, stories, and campaigns." },
+      {
+        number: "01",
+        title: "Listen",
+        description:
+          "Identify the communities, messages, and participation paths the site must represent.",
+      },
+      {
+        number: "02",
+        title: "Map",
+        description:
+          "Connect mission, impact, programs, and calls to action into a clear public journey.",
+      },
+      {
+        number: "03",
+        title: "Humanize",
+        description:
+          "Pair documentary imagery and accessible language with a confident visual hierarchy.",
+      },
+      {
+        number: "04",
+        title: "Systemize",
+        description:
+          "Build repeatable modules that can support new programs, stories, and campaigns.",
+      },
     ],
-    outcomes: ["A people-first community narrative", "Clear program pathways", "Impact content connected to action"],
-    gallery: [{ src: "/projects/jayvee/web-concepts/occcopico.jpg", alt: "OCCCOPICO community website concept showing mission, programs, impact, and calls to action", aspect: "wide" }],
+    outcomes: [
+      "A people-first community narrative",
+      "Clear program pathways",
+      "Impact content connected to action",
+    ],
+    gallery: [
+      {
+        src: "/projects/jayvee/web-concepts/occcopico.jpg",
+        alt: "OCCCOPICO community website concept showing mission, programs, impact, and calls to action",
+        aspect: "wide",
+      },
+    ],
   },
   {
     id: "fixture-project-7",
@@ -445,7 +598,11 @@ export const projects: ProjectFixture[] = [
     imageAlt: "Sierra Lobo website design presented across desktop layouts",
     leadCreative: "jayvee",
     creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
-    contribution: ["Website design concept", "Capability architecture", "Editorial technology narrative"],
+    contribution: [
+      "Website design concept",
+      "Capability architecture",
+      "Editorial technology narrative",
+    ],
     body: caseStudyBody("sierra", [
       {
         heading: "Engineering authority without visual noise",
@@ -469,13 +626,43 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Decode", description: "Translate specialist services and audience needs into a clear communication hierarchy." },
-      { number: "02", title: "Architect", description: "Organize capabilities, history, proof points, and insights into distinct content systems." },
-      { number: "03", title: "Direct", description: "Create an image and typography language that feels advanced, credible, and restrained." },
-      { number: "04", title: "Stress-test", description: "Review dense technical content at page and component level for clarity and consistency." },
+      {
+        number: "01",
+        title: "Decode",
+        description:
+          "Translate specialist services and audience needs into a clear communication hierarchy.",
+      },
+      {
+        number: "02",
+        title: "Architect",
+        description:
+          "Organize capabilities, history, proof points, and insights into distinct content systems.",
+      },
+      {
+        number: "03",
+        title: "Direct",
+        description:
+          "Create an image and typography language that feels advanced, credible, and restrained.",
+      },
+      {
+        number: "04",
+        title: "Stress-test",
+        description:
+          "Review dense technical content at page and component level for clarity and consistency.",
+      },
     ],
-    outcomes: ["Clear technical capability pathways", "A credible aerospace visual direction", "Balanced heritage and current insight"],
-    gallery: [{ src: "/projects/jayvee/web-concepts/sierra-lobo.jpg", alt: "Sierra Lobo aerospace website concept showing capabilities, history, and industry insights", aspect: "wide" }],
+    outcomes: [
+      "Clear technical capability pathways",
+      "A credible aerospace visual direction",
+      "Balanced heritage and current insight",
+    ],
+    gallery: [
+      {
+        src: "/projects/jayvee/web-concepts/sierra-lobo.jpg",
+        alt: "Sierra Lobo aerospace website concept showing capabilities, history, and industry insights",
+        aspect: "wide",
+      },
+    ],
   },
   {
     id: "fixture-project-8",
@@ -492,7 +679,11 @@ export const projects: ProjectFixture[] = [
     imageAlt: "Lenahan Law website design presented across desktop layouts",
     leadCreative: "jayvee",
     creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
-    contribution: ["Website design concept", "Legal-services information hierarchy", "Conversion and trust design"],
+    contribution: [
+      "Website design concept",
+      "Legal-services information hierarchy",
+      "Conversion and trust design",
+    ],
     body: caseStudyBody("lenahan", [
       {
         heading: "Designing for an important decision",
@@ -516,13 +707,43 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Understand", description: "Map the visitor's questions, emotional context, and the evidence needed to establish trust." },
-      { number: "02", title: "Prioritize", description: "Arrange practice areas, firm story, attorney profiles, proof, and contact pathways by urgency." },
-      { number: "03", title: "Compose", description: "Balance editorial authority with personal imagery and concise calls to action." },
-      { number: "04", title: "Verify", description: "Review every page for readability, trust signals, and an unambiguous next step." },
+      {
+        number: "01",
+        title: "Understand",
+        description:
+          "Map the visitor's questions, emotional context, and the evidence needed to establish trust.",
+      },
+      {
+        number: "02",
+        title: "Prioritize",
+        description:
+          "Arrange practice areas, firm story, attorney profiles, proof, and contact pathways by urgency.",
+      },
+      {
+        number: "03",
+        title: "Compose",
+        description:
+          "Balance editorial authority with personal imagery and concise calls to action.",
+      },
+      {
+        number: "04",
+        title: "Verify",
+        description:
+          "Review every page for readability, trust signals, and an unambiguous next step.",
+      },
     ],
-    outcomes: ["A clearer consultation pathway", "Connected attorney and practice-area stories", "A credible, human legal presence"],
-    gallery: [{ src: "/projects/jayvee/web-concepts/lenahan-law.jpg", alt: "Lenahan Law website concept showing firm story, practice areas, team, and client proof", aspect: "wide" }],
+    outcomes: [
+      "A clearer consultation pathway",
+      "Connected attorney and practice-area stories",
+      "A credible, human legal presence",
+    ],
+    gallery: [
+      {
+        src: "/projects/jayvee/web-concepts/lenahan-law.jpg",
+        alt: "Lenahan Law website concept showing firm story, practice areas, team, and client proof",
+        aspect: "wide",
+      },
+    ],
   },
   {
     id: "fixture-project-9",
@@ -563,13 +784,43 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Segment", description: "Define the needs of prospects, homeowners, board members, and existing clients." },
-      { number: "02", title: "Route", description: "Design clear paths to services, support, portal access, proposals, and general enquiries." },
-      { number: "03", title: "Unify", description: "Bring service detail and trust content into one confident visual and component system." },
-      { number: "04", title: "Simplify", description: "Review the experience for duplicated choices, unclear labels, and unnecessary friction." },
+      {
+        number: "01",
+        title: "Segment",
+        description:
+          "Define the needs of prospects, homeowners, board members, and existing clients.",
+      },
+      {
+        number: "02",
+        title: "Route",
+        description:
+          "Design clear paths to services, support, portal access, proposals, and general enquiries.",
+      },
+      {
+        number: "03",
+        title: "Unify",
+        description:
+          "Bring service detail and trust content into one confident visual and component system.",
+      },
+      {
+        number: "04",
+        title: "Simplify",
+        description:
+          "Review the experience for duplicated choices, unclear labels, and unnecessary friction.",
+      },
     ],
-    outcomes: ["Clear routes for distinct audiences", "A structured service overview", "Trust content integrated throughout the journey"],
-    gallery: [{ src: "/projects/jayvee/web-concepts/regent.jpg", alt: "Regent association management website concept showing services, trust content, FAQ, and enquiry pathways", aspect: "wide" }],
+    outcomes: [
+      "Clear routes for distinct audiences",
+      "A structured service overview",
+      "Trust content integrated throughout the journey",
+    ],
+    gallery: [
+      {
+        src: "/projects/jayvee/web-concepts/regent.jpg",
+        alt: "Regent association management website concept showing services, trust content, FAQ, and enquiry pathways",
+        aspect: "wide",
+      },
+    ],
   },
   {
     id: "fixture-project-10",
@@ -586,7 +837,11 @@ export const projects: ProjectFixture[] = [
     imageAlt: "Happening Now with Hammer website design presented across desktop layouts",
     leadCreative: "jayvee",
     creditLine: "Selected founder work \u00b7 Lead creative: Jayvee",
-    contribution: ["Website design concept", "Media content architecture", "Episode and studio storytelling"],
+    contribution: [
+      "Website design concept",
+      "Media content architecture",
+      "Episode and studio storytelling",
+    ],
     body: caseStudyBody("hammer", [
       {
         heading: "A digital stage for an active show",
@@ -610,13 +865,43 @@ export const projects: ProjectFixture[] = [
       },
     ]),
     process: [
-      { number: "01", title: "Program", description: "Define the recurring content types, audience entry points, and publishing rhythm." },
-      { number: "02", title: "Sequence", description: "Order episodes, cast, partnerships, studio information, and enquiries by visitor intent." },
-      { number: "03", title: "Energize", description: "Create a bold visual system that supports video and personality without overpowering them." },
-      { number: "04", title: "Template", description: "Build repeatable content patterns so every new episode strengthens the same brand system." },
+      {
+        number: "01",
+        title: "Program",
+        description:
+          "Define the recurring content types, audience entry points, and publishing rhythm.",
+      },
+      {
+        number: "02",
+        title: "Sequence",
+        description:
+          "Order episodes, cast, partnerships, studio information, and enquiries by visitor intent.",
+      },
+      {
+        number: "03",
+        title: "Energize",
+        description:
+          "Create a bold visual system that supports video and personality without overpowering them.",
+      },
+      {
+        number: "04",
+        title: "Template",
+        description:
+          "Build repeatable content patterns so every new episode strengthens the same brand system.",
+      },
     ],
-    outcomes: ["Episodes prioritized for returning viewers", "Clear cast and studio narratives", "A repeatable media publishing system"],
-    gallery: [{ src: "/projects/jayvee/web-concepts/happening-now-with-hammer.jpg", alt: "Happening Now with Hammer media website concept showing episodes, partners, cast, studio, and contact", aspect: "wide" }],
+    outcomes: [
+      "Episodes prioritized for returning viewers",
+      "Clear cast and studio narratives",
+      "A repeatable media publishing system",
+    ],
+    gallery: [
+      {
+        src: "/projects/jayvee/web-concepts/happening-now-with-hammer.jpg",
+        alt: "Happening Now with Hammer media website concept showing episodes, partners, cast, studio, and contact",
+        aspect: "wide",
+      },
+    ],
   },
   {
     id: "fixture-project-11",
